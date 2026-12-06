@@ -16,7 +16,7 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
   onSelectRoom,
   onHoverRoom
 }) => {
-  const { scene } = useGLTF('/models/Map.glb');
+  const { scene } = useGLTF(`${import.meta.env.BASE_URL}models/Map.glb`);
   const clonedScene = useMemo(() => scene.clone(true), [scene]);
   const roomMeshesRef = useRef<Map<string, THREE.Mesh[]>>(new Map());
 
@@ -40,22 +40,64 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
 
         const nameLower = (mesh.name || '').toLowerCase();
         const parentNameLower = (mesh.parent?.name || '').toLowerCase();
+        const matNamesLower = Array.isArray(mesh.material)
+          ? mesh.material.map((m) => (m.name || '').toLowerCase()).join(' ')
+          : ((mesh.material as THREE.Material | undefined)?.name || '').toLowerCase();
 
-        // Check if mesh belongs to any room
+        // Check if mesh belongs to any room (by node name, parent name, or material name)
+        let matchedRoom = false;
         for (const room of ROOMS) {
           const isMatch = room.meshKeywords.some(
-            (kw) => nameLower.includes(kw) || parentNameLower.includes(kw)
+            (kw) =>
+              nameLower.includes(kw) ||
+              parentNameLower.includes(kw) ||
+              matNamesLower.includes(kw)
           );
 
           if (isMatch) {
-            // Store original material for restoring
+            matchedRoom = true;
+            mesh.castShadow = false;
+            mesh.receiveShadow = false;
+            mesh.renderOrder = 2;
             mesh.userData.roomId = room.id;
+            mesh.userData.roomColor = room.color;
+
+            // Preserve the GLB zone material color/opacity while ensuring clean transparency
+            const configureZoneMat = (mat: THREE.Material) => {
+              const std = mat as THREE.MeshStandardMaterial;
+              std.transparent = true;
+              if (std.opacity >= 0.99) std.opacity = 0.45;
+              std.depthWrite = false;
+              std.side = THREE.DoubleSide;
+              return std;
+            };
+
+            if (Array.isArray(mesh.material)) {
+              mesh.material = mesh.material.map(configureZoneMat);
+            } else if (mesh.material) {
+              mesh.material = configureZoneMat(mesh.material);
+            }
+
             mesh.userData.originalMaterial = mesh.material;
             const list = roomMap.get(room.id) || [];
             list.push(mesh);
             roomMap.set(room.id, list);
             break;
           }
+        }
+
+        // Add crisp architectural edge outlines to non-zone meshes (walls, shelves, furniture)
+        if (!matchedRoom && !mesh.userData.hasEdges && mesh.geometry) {
+          mesh.userData.hasEdges = true;
+          const edgesGeo = new THREE.EdgesGeometry(mesh.geometry, 28);
+          const edgesMat = new THREE.LineBasicMaterial({
+            color: 0x222222,
+            transparent: true,
+            opacity: 0.45
+          });
+          const edges = new THREE.LineSegments(edgesGeo, edgesMat);
+          edges.raycast = () => {};
+          mesh.add(edges);
         }
       }
     });
@@ -82,21 +124,24 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
             mesh.userData.highlightMaterial = new THREE.MeshStandardMaterial({
               color: new THREE.Color(colorHex),
               roughness: 0.3,
-              metalness: 0.2,
+              metalness: 0.1,
               emissive: emissiveColor,
               emissiveIntensity: isSelected ? 0.35 : 0.2,
               transparent: true,
-              opacity: 0.85
+              opacity: isSelected ? 0.7 : 0.6,
+              depthWrite: false,
+              side: THREE.DoubleSide
             });
           } else {
             mesh.userData.highlightMaterial.color.set(colorHex);
             mesh.userData.highlightMaterial.emissive.set(colorHex);
             mesh.userData.highlightMaterial.emissiveIntensity = isSelected ? 0.35 : 0.2;
+            mesh.userData.highlightMaterial.opacity = isSelected ? 0.7 : 0.6;
           }
 
           mesh.material = mesh.userData.highlightMaterial;
         } else {
-          // Restore original material
+          // Restore default translucent colored zone material
           mesh.material = mesh.userData.originalMaterial;
         }
       });
@@ -136,4 +181,4 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
   );
 };
 
-useGLTF.preload('/models/Map.glb');
+useGLTF.preload(`${import.meta.env.BASE_URL}models/Map.glb`);

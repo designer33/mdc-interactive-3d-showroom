@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useShowroom } from './hooks/useShowroom';
 import { ShowroomCanvas } from './components/showroom/ShowroomCanvas';
 import { ShowroomHeader } from './components/interface/ShowroomHeader';
-import { RoomNavigation } from './components/interface/RoomNavigation';
 import { ControlPanel } from './components/interface/ControlPanel';
 import { RoomDetailCard } from './components/interface/RoomDetailCard';
 import { RoomExplorationView } from './components/interface/RoomExplorationView';
@@ -101,16 +100,6 @@ export const App: React.FC = () => {
             onClose={() => selectRoom(null)}
           />
         )}
-
-        {/* Room Navigation Pill Bar */}
-        <div className="w-full flex justify-center">
-          <RoomNavigation
-            selectedRoomId={selectedRoomId}
-            language={language}
-            onSelectRoom={selectRoom}
-            onResetView={resetView}
-          />
-        </div>
 
         {/* Helpful Touch/Mouse Gestures Hint */}
         <div className="hidden sm:flex items-center gap-2 text-[11px] text-gray-500 glass-panel px-3 py-1 rounded-full border border-white/60 shadow-sm">

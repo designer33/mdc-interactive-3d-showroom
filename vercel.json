@@ -1,0 +1,4 @@
+{
+  "buildCommand": "npm run build && node -e \"require('fs').cpSync('mdc-html','dist/mdc-html',{recursive:true})\"",
+  "outputDirectory": "dist"
+}

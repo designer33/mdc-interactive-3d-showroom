@@ -1,0 +1,160 @@
+(function () {
+  var BOOTSTRAP_LTR = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css';
+  var BOOTSTRAP_RTL = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css';
+
+  var ROOM_NAMES = {
+    'living-room': { en: 'Living Room', ar: 'غرفة المعيشة' },
+    'dining-room': { en: 'Dining Room', ar: 'غرفة الطعام' },
+    'bedroom': { en: 'Bedroom', ar: 'غرفة النوم' },
+    'children-room': { en: 'Children Room', ar: 'غرفة الأطفال' },
+    'workspace': { en: 'Workspace', ar: 'مساحة العمل' },
+    'garden': { en: 'Garden', ar: 'الحديقة' }
+  };
+
+  var TRANSLATIONS = {
+    en: {
+      page_title_home: 'MDC - Home Furnishings',
+      page_title_details: 'Room Details - MDC - Home Furnishings',
+      promo_1: 'Get 10 - 15% off with MDC Friday Offer',
+      promo_2: 'Enjoy 10–15% OFF this Friday with MDC!',
+      promo_3: 'Make Your Friday Special – Save 10–15% with MDC!',
+      nav_home: 'Home',
+      nav_catalogue: 'Our Catalogue',
+      nav_new_arrivals: 'New Arrivals',
+      nav_new_badge: 'New',
+      hero_eyebrow: 'MAKE YOUR SPACE SPECIAL',
+      hero_title: 'Your Home. Your Style. Your Story.',
+      hero_desc: 'Discover furniture that brings comfort, elegance, and personality to every corner of your home.',
+      hero_btn_explore: 'Get Started',
+      hero_btn_shop: 'Shop by Room',
+      showroom_eyebrow: 'Interactive 3D Showroom',
+      showroom_title: 'Explore Our Store Layout',
+      showroom_desc: 'Navigate the 3D floor plan, click any room to inspect its furniture collection, or use the controls to zoom and rotate.',
+      breadcrumb_store: 'Store Layout',
+      details_products_title: 'Room Products',
+      product_fancy_chair: 'Fancy Chair',
+      product_classic_sofa: 'Classic Sofa',
+      product_antique_chair: 'Antique Chair',
+      product_modern_sofa: 'Modern Sofa',
+      product_comfort_sofa: 'Comfort Sofa',
+      product_wooden_sidetable: 'Wooden Sidetable',
+      details_settings_title: 'Room Settings',
+      style_art_deco: 'Art Deco',
+      style_modern: 'Modern Style',
+      style_classic: 'Classic Style'
+    },
+    ar: {
+      page_title_home: 'MDC - مفروشات المنزل',
+      page_title_details: 'تفاصيل الغرفة - MDC - مفروشات المنزل',
+      promo_1: 'احصل على خصم 10 - 15% مع عرض الجمعة من MDC',
+      promo_2: 'استمتع بخصم 10–15% هذا الجمعة مع MDC!',
+      promo_3: 'اجعل جمعتك مميزة – وفر 10–15% مع MDC!',
+      nav_home: 'الرئيسية',
+      nav_catalogue: 'كتالوج المنتجات',
+      nav_new_arrivals: 'وصل حديثاً',
+      nav_new_badge: 'جديد',
+      hero_eyebrow: 'اجعل مساحتك مميزة',
+      hero_title: 'منزلك. أسلوبك. حكايتك.',
+      hero_desc: 'اكتشف أثاثاً يجمع بين الراحة والأناقة واللمسة الشخصية في كل زاوية من زوايا منزلك.',
+      hero_btn_explore: 'ابدأ الآن',
+      hero_btn_shop: 'تسوق حسب الغرفة',
+      showroom_eyebrow: 'المعرض التفاعلي ثلاثي الأبعاد',
+      showroom_title: 'استكشف مخطط المعرض',
+      showroom_desc: 'تنقل في المخطط ثلاثي الأبعاد، واضغط على أي غرفة لاستعراض تشكيلتها أو استخدم أدوات التكبير والتدوير.',
+      breadcrumb_store: 'مخطط المعرض',
+      details_products_title: 'منتجات الغرفة',
+      product_fancy_chair: 'كرسي أنيق',
+      product_classic_sofa: 'كنبة كلاسيكية',
+      product_antique_chair: 'كرسي أنتيك',
+      product_modern_sofa: 'كنبة عصرية',
+      product_comfort_sofa: 'كنبة مريحة',
+      product_wooden_sidetable: 'طاولة جانبية خشبية',
+      details_settings_title: 'إعدادات الغرفة',
+      style_art_deco: 'آرت ديكو',
+      style_modern: 'النمط العصري',
+      style_classic: 'النمط الكلاسيكي'
+    }
+  };
+
+  function getSelectedRoomId() {
+    var params = new URLSearchParams(window.location.search);
+    var room = params.get('room');
+    return room && ROOM_NAMES[room] ? room : 'living-room';
+  }
+
+  function applyLanguage(lang, syncIframe) {
+    var isRtl = lang === 'ar';
+    var dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+
+    document.documentElement.lang = isRtl ? 'ar' : 'en';
+    document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+
+    var bsLink = document.getElementById('bootstrapCss');
+    if (bsLink) {
+      var targetHref = isRtl ? BOOTSTRAP_RTL : BOOTSTRAP_LTR;
+      if (bsLink.getAttribute('href') !== targetHref) {
+        bsLink.setAttribute('href', targetHref);
+      }
+    }
+
+    var elements = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < elements.length; i++) {
+      var el = elements[i];
+      var key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) {
+        el.textContent = dict[key];
+      }
+    }
+
+    var roomId = getSelectedRoomId();
+    var roomLabel = ROOM_NAMES[roomId][lang] || ROOM_NAMES[roomId].en;
+    var roomTitleEls = document.querySelectorAll('[data-room-title]');
+    for (var j = 0; j < roomTitleEls.length; j++) {
+      roomTitleEls[j].textContent = roomLabel;
+    }
+
+    var isDetailsPage = !!document.querySelector('.room-detail');
+    document.title = isDetailsPage
+      ? roomLabel + ' - ' + (isRtl ? 'MDC - مفروشات المنزل' : 'MDC - Home Furnishings')
+      : dict.page_title_home;
+
+    var toggleBtn = document.getElementById('langToggleBtn');
+    if (toggleBtn) {
+      toggleBtn.setAttribute('title', isRtl ? 'Switch to English' : 'التبديل إلى العربية');
+      toggleBtn.setAttribute('aria-label', isRtl ? 'Switch to English' : 'التبديل إلى العربية');
+    }
+
+    if (syncIframe) {
+      var iframe = document.getElementById('mdcShowroomIframe');
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage({ type: 'CHANGE_LANGUAGE', language: lang }, '*');
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var savedLang = localStorage.getItem('mdc_lang');
+    var currentLang = savedLang === 'ar' ? 'ar' : 'en';
+
+    // Ensure showroom iframe boots in the saved language
+    var iframe = document.getElementById('mdcShowroomIframe');
+    if (iframe) {
+      var baseSrc = 'showroom/index.html?embed=1&lang=' + currentLang;
+      if (iframe.getAttribute('src') !== baseSrc) {
+        iframe.setAttribute('src', baseSrc);
+      }
+    }
+
+    applyLanguage(currentLang, false);
+
+    var toggleBtn = document.getElementById('langToggleBtn');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        localStorage.setItem('mdc_lang', currentLang);
+        applyLanguage(currentLang, true);
+      });
+    }
+  });
+})();
