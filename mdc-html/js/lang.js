@@ -8,8 +8,7 @@
     'dining-room': { en: 'Dining', ar: 'منطقة الطعام' },
     'bedroom': { en: 'Bedroom', ar: 'غرفة النوم' },
     'children-room': { en: 'Children Room', ar: 'غرفة الأطفال' },
-    'prayer-room': { en: 'Prayer Room', ar: 'المصلى' },
-    'checkout': { en: 'Checkout', ar: 'الكاشير' },
+    'meeting-room': { en: 'Meeting Room', ar: 'غرفة الاجتماعات' },
     'workspace': { en: 'Workspace', ar: 'مساحة العمل' },
     'garden': { en: 'Garden', ar: 'الحديقة' }
   };
