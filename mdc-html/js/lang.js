@@ -4,9 +4,12 @@
 
   var ROOM_NAMES = {
     'living-room': { en: 'Living Room', ar: 'غرفة المعيشة' },
-    'dining-room': { en: 'Dining Room', ar: 'غرفة الطعام' },
+    'kids-area': { en: 'Kids Area', ar: 'منطقة الأطفال' },
+    'dining-room': { en: 'Dining', ar: 'منطقة الطعام' },
     'bedroom': { en: 'Bedroom', ar: 'غرفة النوم' },
     'children-room': { en: 'Children Room', ar: 'غرفة الأطفال' },
+    'prayer-room': { en: 'Prayer Room', ar: 'المصلى' },
+    'checkout': { en: 'Checkout', ar: 'الكاشير' },
     'workspace': { en: 'Workspace', ar: 'مساحة العمل' },
     'garden': { en: 'Garden', ar: 'الحديقة' }
   };

@@ -488,7 +488,7 @@ textarea:focus {
 }
 
 .showroom-iframe {
-  height: 75vh;
+  height: 85vh;
   min-height: 580px;
   max-height: 820px;
 }

@@ -1,7 +1,7 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { FloorPlanModel } from './FloorPlanModel';
-import { RoomHotspots } from './RoomHotspots';
+import { RoomHotspots, RoomLabelProjector } from './RoomHotspots';
 import { CameraController } from './CameraController';
 import { LoadingScreen } from './LoadingScreen';
 import { FLOOR_PLAN_CONFIG } from '../../data/rooms';
@@ -36,8 +36,16 @@ export const ShowroomCanvas: React.FC<ShowroomCanvasProps> = ({
   modelError,
   onRetry
 }) => {
+  const labelRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#F8F8F8]">
+    <div
+      className="relative w-full h-full overflow-hidden bg-[#F8F8F8]"
+      onPointerLeave={() => {
+        document.body.style.cursor = 'auto';
+        onHoverRoom(null);
+      }}
+    >
       <Canvas
         shadows
         dpr={[1, 2]}
@@ -50,7 +58,7 @@ export const ShowroomCanvas: React.FC<ShowroomCanvasProps> = ({
           position: FLOOR_PLAN_CONFIG.defaultCameraPosition,
           fov: 42,
           near: 0.5,
-          far: 800
+          far: 1000
         }}
         className="w-full h-full touch-none select-none"
       >
@@ -64,11 +72,11 @@ export const ShowroomCanvas: React.FC<ShowroomCanvasProps> = ({
           shadow-mapSize-width={2048}
           shadow-mapSize-height={2048}
           shadow-camera-near={10}
-          shadow-camera-far={400}
-          shadow-camera-left={-100}
-          shadow-camera-right={100}
-          shadow-camera-top={100}
-          shadow-camera-bottom={-100}
+          shadow-camera-far={500}
+          shadow-camera-left={-180}
+          shadow-camera-right={180}
+          shadow-camera-top={180}
+          shadow-camera-bottom={-180}
           shadow-bias={-0.0002}
         />
         <hemisphereLight
@@ -89,14 +97,7 @@ export const ShowroomCanvas: React.FC<ShowroomCanvasProps> = ({
             onSelectRoom={onSelectRoom}
             onHoverRoom={onHoverRoom}
           />
-          <RoomHotspots
-            selectedRoomId={selectedRoomId}
-            hoveredRoomId={hoveredRoomId}
-            language={language}
-            showLabels={showLabels}
-            onSelectRoom={onSelectRoom}
-            onHoverRoom={onHoverRoom}
-          />
+          <RoomLabelProjector labelRefs={labelRefs} showLabels={showLabels} />
         </Suspense>
 
         {/* Camera and Navigation Controller */}
@@ -108,6 +109,17 @@ export const ShowroomCanvas: React.FC<ShowroomCanvasProps> = ({
           zoomTrigger={zoomTrigger}
         />
       </Canvas>
+
+      {/* Projected 3D Room Tooltip Badges */}
+      <RoomHotspots
+        selectedRoomId={selectedRoomId}
+        hoveredRoomId={hoveredRoomId}
+        language={language}
+        showLabels={showLabels}
+        labelRefs={labelRefs}
+        onSelectRoom={onSelectRoom}
+        onHoverRoom={onHoverRoom}
+      />
 
       {/* Model Loading Screen Overlay */}
       <LoadingScreen

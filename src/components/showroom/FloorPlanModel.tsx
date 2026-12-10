@@ -86,18 +86,82 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
           }
         }
 
-        // Add crisp architectural edge outlines to non-zone meshes (walls, shelves, furniture)
-        if (!matchedRoom && !mesh.userData.hasEdges && mesh.geometry) {
-          mesh.userData.hasEdges = true;
-          const edgesGeo = new THREE.EdgesGeometry(mesh.geometry, 28);
-          const edgesMat = new THREE.LineBasicMaterial({
-            color: 0x222222,
-            transparent: true,
-            opacity: 0.45
-          });
-          const edges = new THREE.LineSegments(edgesGeo, edgesMat);
-          edges.raycast = () => {};
-          mesh.add(edges);
+        if (!matchedRoom) {
+          // Disable all raycasting on white, grey, and non-room areas so hover/click have zero effect
+          mesh.raycast = () => {};
+
+          const isGreyZone =
+            matNamesLower.includes('graphite') || matNamesLower.includes('m05');
+          const isDarkBorder =
+            matNamesLower.includes('m08') || matNamesLower.includes('m09');
+
+          const configureDeactivatedMat = (mat: THREE.Material) => {
+            const std = mat as THREE.MeshStandardMaterial;
+            const matName = (std.name || '').toLowerCase();
+
+            if (matName.includes('graphite') || matName.includes('m05')) {
+              std.color?.set('#8f959e');
+              std.roughness = 0.95;
+              std.metalness = 0;
+              std.transparent = true;
+              std.opacity = 0.46;
+              std.depthWrite = false;
+              std.side = THREE.DoubleSide;
+            } else if (matName.includes('m08') || matName.includes('m09')) {
+              std.transparent = true;
+              std.opacity = 0.35;
+              std.roughness = 0.95;
+              std.metalness = 0;
+            } else if (
+              !matName ||
+              matName.includes('<auto>') ||
+              (std.color && std.color.r > 0.85 && std.color.g > 0.85 && std.color.b > 0.85 && std.opacity >= 0.99)
+            ) {
+              // Muted deactivated off-white for white architectural/shelf areas
+              std.color?.set('#d8dce2');
+              std.roughness = 0.92;
+              std.metalness = 0;
+            } else if (std.transparent || std.opacity < 0.99) {
+              std.transparent = true;
+              std.depthWrite = false;
+              std.side = THREE.DoubleSide;
+            }
+
+            return std;
+          };
+
+          if (Array.isArray(mesh.material)) {
+            mesh.material = mesh.material.map(configureDeactivatedMat);
+          } else if (mesh.material) {
+            mesh.material = configureDeactivatedMat(mesh.material);
+          }
+
+          if (isGreyZone) {
+            mesh.castShadow = false;
+            mesh.receiveShadow = false;
+            mesh.renderOrder = 1;
+          }
+
+          // Add subtle deactivated edge outlines to non-instanced white architectural meshes
+          const isInstanced = (mesh as THREE.InstancedMesh).isInstancedMesh;
+          if (
+            !isInstanced &&
+            !isGreyZone &&
+            !isDarkBorder &&
+            !mesh.userData.hasEdges &&
+            mesh.geometry
+          ) {
+            mesh.userData.hasEdges = true;
+            const edgesGeo = new THREE.EdgesGeometry(mesh.geometry, 28);
+            const edgesMat = new THREE.LineBasicMaterial({
+              color: 0x8b9099,
+              transparent: true,
+              opacity: 0.22
+            });
+            const edges = new THREE.LineSegments(edgesGeo, edgesMat);
+            edges.raycast = () => {};
+            mesh.add(edges);
+          }
         }
       }
     });
@@ -152,14 +216,31 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
     <primitive
       object={clonedScene}
       onPointerOver={(e: any) => {
-        e.stopPropagation();
         let target = e.object;
         while (target && !target.userData?.roomId && target !== clonedScene) {
           target = target.parent;
         }
         if (target?.userData?.roomId) {
+          e.stopPropagation();
           document.body.style.cursor = 'pointer';
           onHoverRoom(target.userData.roomId);
+        } else {
+          document.body.style.cursor = 'auto';
+          onHoverRoom(null);
+        }
+      }}
+      onPointerMove={(e: any) => {
+        let target = e.object;
+        while (target && !target.userData?.roomId && target !== clonedScene) {
+          target = target.parent;
+        }
+        if (target?.userData?.roomId) {
+          e.stopPropagation();
+          document.body.style.cursor = 'pointer';
+          onHoverRoom(target.userData.roomId);
+        } else {
+          document.body.style.cursor = 'auto';
+          onHoverRoom(null);
         }
       }}
       onPointerOut={(e: any) => {
@@ -168,12 +249,12 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
         onHoverRoom(null);
       }}
       onClick={(e: any) => {
-        e.stopPropagation();
         let target = e.object;
         while (target && !target.userData?.roomId && target !== clonedScene) {
           target = target.parent;
         }
         if (target?.userData?.roomId) {
+          e.stopPropagation();
           onSelectRoom(target.userData.roomId);
         }
       }}
