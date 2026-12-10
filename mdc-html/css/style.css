@@ -472,10 +472,11 @@ textarea:focus {
 
 .max-height-690 {
   max-height: 690px;
+  min-height: 690px;
 }
 
 .bg-ccc {
-  background: #CCC;
+  background: #F0EBE8;
 }
 
 .store-layout-section {
