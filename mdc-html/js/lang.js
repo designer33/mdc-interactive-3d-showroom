@@ -13,6 +13,12 @@
     'garden': { en: 'Garden', ar: 'الحديقة' }
   };
 
+  var ROOM_IMAGES = {
+    'living-room': 'images/living-room.jpeg',
+    'dining-room': 'images/dining-room.jpeg',
+    'bedroom': 'images/bedroom.jpeg'
+  };
+
   var TRANSLATIONS = {
     en: {
       page_title_home: 'MDC - Home Furnishings',
@@ -117,6 +123,15 @@
     var roomTitleEls = document.querySelectorAll('[data-room-title]');
     for (var j = 0; j < roomTitleEls.length; j++) {
       roomTitleEls[j].textContent = roomLabel;
+    }
+
+    var roomImageSrc = ROOM_IMAGES[roomId] || 'images/map.png';
+    var roomImageEls = document.querySelectorAll('[data-room-image]');
+    for (var k = 0; k < roomImageEls.length; k++) {
+      if (roomImageEls[k].getAttribute('src') !== roomImageSrc) {
+        roomImageEls[k].setAttribute('src', roomImageSrc);
+      }
+      roomImageEls[k].setAttribute('alt', roomLabel);
     }
 
     var isDetailsPage = !!document.querySelector('.room-detail');
