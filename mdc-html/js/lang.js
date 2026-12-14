@@ -41,6 +41,7 @@
       showroom_title: 'Explore Our Store Layout',
       showroom_desc: 'Navigate the 3D floor plan, click any room to inspect its furniture collection, or use the controls to zoom and rotate.',
       breadcrumb_store: 'Store Layout',
+      back_to_showroom: 'Back to Showroom',
       details_products_title: 'Room Products',
       product_fancy_chair: 'Fancy Chair',
       product_classic_sofa: 'Classic Sofa',
@@ -74,6 +75,7 @@
       showroom_title: 'استكشف مخطط المعرض',
       showroom_desc: 'تنقل في المخطط ثلاثي الأبعاد، واضغط على أي غرفة لاستعراض تشكيلتها أو استخدم أدوات التكبير والتدوير.',
       breadcrumb_store: 'مخطط المعرض',
+      back_to_showroom: 'العودة إلى المعرض',
       details_products_title: 'منتجات الغرفة',
       product_fancy_chair: 'كرسي أنيق',
       product_classic_sofa: 'كنبة كلاسيكية',
@@ -154,8 +156,12 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    var params = new URLSearchParams(window.location.search);
+    var paramLang = params.get('lang');
     var savedLang = localStorage.getItem('mdc_lang');
-    var currentLang = savedLang === 'ar' ? 'ar' : 'en';
+    var currentLang = (paramLang === 'ar' || paramLang === 'en')
+      ? paramLang
+      : (savedLang === 'ar' ? 'ar' : 'en');
 
     // Ensure showroom iframe boots in the saved language
     var iframe = document.getElementById('mdcShowroomIframe');
@@ -175,6 +181,17 @@
         currentLang = currentLang === 'ar' ? 'en' : 'ar';
         localStorage.setItem('mdc_lang', currentLang);
         applyLanguage(currentLang, true);
+      });
+    }
+
+    var backBtn = document.getElementById('embedBackBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'MDC_BACK_TO_SHOWROOM' }, '*');
+        } else {
+          window.location.href = 'index.html#storeLayout';
+        }
       });
     }
   });

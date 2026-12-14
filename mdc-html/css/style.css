@@ -523,3 +523,27 @@ textarea:focus {
   display: inline-block;
   transform: scaleX(-1);
 }
+
+/***********************Embedded Details Mode********************/
+html.embed-mode .top-bar,
+html.embed-mode .mdc-details-header,
+html.embed-mode .breadcrumb {
+  display: none !important;
+}
+
+html.embed-mode .mdc-embed-back-btn {
+  display: inline-flex !important;
+  font-weight: 600;
+  border-color: #222;
+  color: #222;
+}
+
+html.embed-mode .mdc-embed-back-btn:hover {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+
+[dir="rtl"] .mdc-embed-back-icon {
+  transform: scaleX(-1);
+}
