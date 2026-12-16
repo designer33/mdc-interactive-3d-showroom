@@ -194,5 +194,22 @@
         }
       });
     }
+
+    if (params.get('theme') === 'dark') {
+      document.documentElement.classList.add('dark-mode');
+    }
+
+    window.addEventListener('message', function (event) {
+      if (!event.data || typeof event.data !== 'object') return;
+      if (event.data.type === 'CHANGE_THEME') {
+        document.documentElement.classList.toggle('dark-mode', event.data.theme === 'dark');
+      } else if (event.data.type === 'CHANGE_LANGUAGE') {
+        if (event.data.language === 'ar' || event.data.language === 'en') {
+          currentLang = event.data.language;
+          localStorage.setItem('mdc_lang', currentLang);
+          applyLanguage(currentLang, true);
+        }
+      }
+    });
   });
 })();

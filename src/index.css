@@ -9,6 +9,10 @@
     --mdc-white: #FFFFFF;
   }
 
+  html.dark {
+    --mdc-bg: #454545;
+  }
+
   html, body, #root {
     margin: 0;
     padding: 0;

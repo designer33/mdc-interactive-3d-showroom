@@ -547,3 +547,30 @@ html.embed-mode .mdc-embed-back-btn:hover {
 [dir="rtl"] .mdc-embed-back-icon {
   transform: scaleX(-1);
 }
+
+/***********************Embedded Dark Mode********************/
+html.dark-mode,
+html.dark-mode body,
+html.dark-mode .room-detail {
+  background-color: #454545 !important;
+  color: #f3f4f6;
+}
+
+html.dark-mode .products-box {
+  color: #212529;
+}
+
+html.dark-mode [data-room-title] {
+  color: #ffffff !important;
+}
+
+html.dark-mode .mdc-embed-back-btn {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+}
+
+html.dark-mode .mdc-embed-back-btn:hover {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #ffffff;
+}

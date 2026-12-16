@@ -7,28 +7,32 @@ interface LoadingScreenProps {
   error?: string | null;
   onRetry?: () => void;
   isArabic?: boolean;
+  isDark?: boolean;
 }
 
 export const LoadingScreen: React.FC<LoadingScreenProps> = ({
   error,
   onRetry,
-  isArabic = false
+  isArabic = false,
+  isDark = false
 }) => {
   const { progress, active } = useProgress();
+  const bgColor = isDark ? '#454545' : '#F8F8F8';
 
   if (error) {
     return (
       <div
         dir={isArabic ? 'rtl' : 'ltr'}
-        className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#F8F8F8] px-6 text-center"
+        style={{ backgroundColor: bgColor }}
+        className="absolute inset-0 z-50 flex flex-col items-center justify-center px-6 text-center"
       >
         <div className="w-16 h-16 rounded-full bg-red-50 text-red-500 flex items-center justify-center mb-4 border border-red-200">
           <AlertCircle className="w-8 h-8" />
         </div>
-        <h2 className="text-xl font-bold text-gray-900 mb-2">
+        <h2 className={`text-xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
           {isArabic ? 'تعذر تحميل المعرض ثلاثي الأبعاد' : 'Unable to Load 3D Showroom'}
         </h2>
-        <p className="text-sm text-gray-500 max-w-sm mb-6">
+        <p className={`text-sm max-w-sm mb-6 ${isDark ? 'text-gray-200' : 'text-gray-500'}`}>
           {isArabic
             ? 'حدث خطأ أثناء تحميل نموذج المخطط. يُرجى التحقق من الاتصال والمحاولة مرة أخرى.'
             : 'An error occurred while loading the showroom model. Please check connection and try again.'}
@@ -56,6 +60,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
       message={isArabic ? 'جارٍ تحميل معرض إم دي سي...' : 'Loading MDC 3D Showroom...'}
       submessage={isArabic ? 'تجهيز المخطط التفاعلي' : 'Preparing interactive floor plan'}
       isArabic={isArabic}
+      isDark={isDark}
     />
   );
 };

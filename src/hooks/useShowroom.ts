@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import type { Language, ViewMode, MDCMessagePayload, MDCIncomingAction } from '../types/showroom';
+import type { Language, ThemeMode, ViewMode, MDCMessagePayload, MDCIncomingAction } from '../types/showroom';
 import { ROOMS, UI_TRANSLATIONS } from '../data/rooms';
 
 // Allowed origins for iframe postMessage communication
@@ -27,6 +27,12 @@ export function useShowroom() {
     return 'ar'; // Default to Arabic for Saudi Arabia e-commerce audience
   });
 
+  const [theme, setThemeState] = useState<ThemeMode>(() => {
+    if (typeof window === 'undefined') return 'light';
+    const params = new URLSearchParams(window.location.search);
+    return params.get('theme') === 'dark' ? 'dark' : 'light';
+  });
+
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
   const [hoveredRoomId, setHoveredRoomId] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<ViewMode>('floorplan');
@@ -40,6 +46,12 @@ export function useShowroom() {
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
   }, [language]);
+
+  // Update HTML document theme class and attribute
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   // Send message to parent window if embedded
   const sendMessageToParent = useCallback((payload: MDCMessagePayload) => {
@@ -138,6 +150,11 @@ export function useShowroom() {
             setLanguage(data.language);
           }
           break;
+        case 'CHANGE_THEME':
+          if (data.theme === 'dark' || data.theme === 'light') {
+            setThemeState(data.theme);
+          }
+          break;
         case 'RESET_VIEW':
           resetView();
           break;
@@ -154,6 +171,8 @@ export function useShowroom() {
   return {
     language,
     setLanguage,
+    theme,
+    setTheme: setThemeState,
     selectedRoomId,
     selectedRoom,
     hoveredRoomId,

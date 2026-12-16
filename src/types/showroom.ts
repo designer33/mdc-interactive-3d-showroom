@@ -1,4 +1,5 @@
 export type Language = 'en' | 'ar';
+export type ThemeMode = 'light' | 'dark';
 
 export interface RoomData {
   id: string;
@@ -53,4 +54,5 @@ export type MDCIncomingAction =
   | { type: 'OPEN_ROOM'; roomId: string }
   | { type: 'BACK_TO_FLOOR_PLAN' }
   | { type: 'CHANGE_LANGUAGE'; language: Language }
+  | { type: 'CHANGE_THEME'; theme: ThemeMode }
   | { type: 'RESET_VIEW' };

@@ -17,8 +17,13 @@
         font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
       }
     </style>
+    <script>
+      if (new URLSearchParams(window.location.search).get('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
   </head>
-  <body class="bg-[#F8F8F8] text-gray-900 m-0 p-0 overflow-hidden w-full h-full">
+  <body class="bg-[var(--mdc-bg)] text-gray-900 m-0 p-0 overflow-hidden w-full h-full">
     <div id="root" class="w-full h-full overflow-hidden"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

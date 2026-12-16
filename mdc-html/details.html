@@ -11,8 +11,12 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
   <link href="css/style.css" rel="stylesheet" />
   <script>
-    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+    var mdcParams = new URLSearchParams(window.location.search);
+    if (mdcParams.get('embed') === '1') {
       document.documentElement.classList.add('embed-mode');
+    }
+    if (mdcParams.get('theme') === 'dark') {
+      document.documentElement.classList.add('dark-mode');
     }
   </script>
 </head>

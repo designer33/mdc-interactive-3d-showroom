@@ -5,12 +5,13 @@ import { RoomHotspots, RoomLabelProjector } from './RoomHotspots';
 import { CameraController } from './CameraController';
 import { LoadingScreen } from './LoadingScreen';
 import { FLOOR_PLAN_CONFIG } from '../../data/rooms';
-import type { Language } from '../../types/showroom';
+import type { Language, ThemeMode } from '../../types/showroom';
 
 interface ShowroomCanvasProps {
   selectedRoomId: string | null;
   hoveredRoomId: string | null;
   language: Language;
+  theme?: ThemeMode;
   autoRotate: boolean;
   showLabels: boolean;
   resetCameraCount: number;
@@ -26,6 +27,7 @@ export const ShowroomCanvas: React.FC<ShowroomCanvasProps> = ({
   selectedRoomId,
   hoveredRoomId,
   language,
+  theme = 'light',
   autoRotate,
   showLabels,
   resetCameraCount,
@@ -37,10 +39,12 @@ export const ShowroomCanvas: React.FC<ShowroomCanvasProps> = ({
   onRetry
 }) => {
   const labelRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const bgColor = theme === 'dark' ? '#454545' : '#F8F8F8';
 
   return (
     <div
-      className="relative w-full h-full overflow-hidden bg-[#F8F8F8]"
+      style={{ backgroundColor: bgColor }}
+      className="relative w-full h-full overflow-hidden"
       onPointerLeave={() => {
         document.body.style.cursor = 'auto';
         onHoverRoom(null);
@@ -63,7 +67,7 @@ export const ShowroomCanvas: React.FC<ShowroomCanvasProps> = ({
         className="w-full h-full touch-none select-none"
       >
         {/* Architectural Lighting Setup */}
-        <color attach="background" args={['#F8F8F8']} />
+        <color attach="background" args={[bgColor]} />
         <ambientLight intensity={0.9} color="#ffffff" />
         <directionalLight
           position={[120, 150, 80]}
@@ -126,6 +130,7 @@ export const ShowroomCanvas: React.FC<ShowroomCanvasProps> = ({
         error={modelError}
         onRetry={onRetry}
         isArabic={language === 'ar'}
+        isDark={theme === 'dark'}
       />
     </div>
   );

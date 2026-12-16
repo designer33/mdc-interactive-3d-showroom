@@ -12,6 +12,7 @@ export const App: React.FC = () => {
   const {
     language,
     setLanguage,
+    theme,
     selectedRoomId,
     selectedRoom,
     hoveredRoomId,
@@ -36,11 +37,13 @@ export const App: React.FC = () => {
   const [modelError, setModelError] = useState<string | null>(null);
 
   const isArabic = language === 'ar';
+  const bgColor = theme === 'dark' ? '#454545' : '#F8F8F8';
 
   return (
     <div
       dir={isArabic ? 'rtl' : 'ltr'}
-      className="relative w-full h-[100dvh] max-h-screen overflow-hidden select-none bg-[#F8F8F8]"
+      style={{ backgroundColor: bgColor }}
+      className="relative w-full h-[100dvh] max-h-screen overflow-hidden select-none"
     >
       {/* 3D Showroom Canvas Layer */}
       <div className="absolute inset-0 z-0">
@@ -48,6 +51,7 @@ export const App: React.FC = () => {
           selectedRoomId={selectedRoomId}
           hoveredRoomId={hoveredRoomId}
           language={language}
+          theme={theme}
           autoRotate={autoRotate}
           showLabels={showLabels}
           resetCameraCount={resetCameraCount}
