@@ -208,6 +208,22 @@ export const ROOMS: RoomData[] = [
     model: `${import.meta.env.BASE_URL}models/rooms/tableware-cookware.glb`,
     meshKeywords: ['geom3d_859'],
     products: []
+  },
+  {
+    id: 'outdoor',
+    name: 'Outdoor',
+    nameAr: 'الأثاث الخارجي',
+    description: 'Weather-resistant patio seating, garden dining sets, outdoor umbrellas, and stylish terrace accents.',
+    descriptionAr: 'جلسات خارجية مقاومة للعوامل الجوية، أطقم طعام للحدائق، مظلات وإكسسوارات شرفات أنيقة.',
+    color: '#6FD984',
+    center: [111.19, 1.85, -119.34],
+    labelPos: [111.54, 6.2, -119.3],
+    size: [15.86, 3.7, 26.58],
+    cameraTarget: [111.19, 1.85, -119.34],
+    cameraPosition: [82, 35, -148],
+    model: `${import.meta.env.BASE_URL}models/rooms/outdoor.glb`,
+    meshKeywords: ['geom3d_860'],
+    products: []
   }
 ];
 
