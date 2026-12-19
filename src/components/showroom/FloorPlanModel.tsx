@@ -45,7 +45,7 @@ const FLOOR_LABEL_REPLACEMENTS: FloorLabelReplacement[] = [
 function stripTextClusters(geometry: THREE.BufferGeometry, boxes: FloorLabelReplacement['removeBox'][]) {
   const pos = geometry.attributes.position;
   const idx = geometry.index;
-  if (!pos || !idx) return;
+  if (!pos || !idx) return true;
 
   const newIndices: number[] = [];
   for (let t = 0; t < idx.count; t += 3) {
@@ -64,6 +64,7 @@ function stripTextClusters(geometry: THREE.BufferGeometry, boxes: FloorLabelRepl
   }
 
   geometry.setIndex(newIndices);
+  return newIndices.length > 0;
 }
 
 function createFloorTextMesh(label: FloorLabelReplacement): THREE.Mesh | null {
@@ -197,20 +198,23 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
             matNamesLower.includes('m08') || matNamesLower.includes('m09');
           const isNamedFloorText =
             Boolean(mesh.name) &&
-            !/^Geom3D(_\d+|__\d+)?$/i.test(mesh.name) &&
+            !/^Geom3D(_\d*|__\d+)?$/i.test(mesh.name) &&
             !nameLower.includes('overviewdwg');
+          const isFloorText = isNamedFloorText || isDarkBorder;
 
           const configureDeactivatedMat = (mat: THREE.Material) => {
             const std = mat as THREE.MeshStandardMaterial;
             const matName = (std.name || '').toLowerCase();
 
-            if (isNamedFloorText) {
-              // Keep exported 3D room text readable against colored and grey zones
+            if (isFloorText) {
+              // Keep exported 3D room text crisp and readable against colored and grey zones
               std.color?.set('#2a2e34');
               std.roughness = 0.85;
               std.metalness = 0;
               std.transparent = true;
-              std.opacity = 0.82;
+              std.opacity = 0.9;
+              std.depthWrite = false;
+              std.side = THREE.DoubleSide;
             } else if (matName.includes('graphite') || matName.includes('m05')) {
               std.color?.set('#8f959e');
               std.roughness = 0.95;
@@ -219,11 +223,6 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
               std.opacity = 0.46;
               std.depthWrite = false;
               std.side = THREE.DoubleSide;
-            } else if (matName.includes('m08') || matName.includes('m09')) {
-              std.transparent = true;
-              std.opacity = 0.35;
-              std.roughness = 0.95;
-              std.metalness = 0;
             } else if (
               !matName ||
               matName.includes('<auto>') ||
@@ -248,19 +247,27 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
             mesh.material = configureDeactivatedMat(mesh.material);
           }
 
-          if (isGreyZone || isNamedFloorText) {
+          if (isGreyZone || isFloorText) {
             mesh.castShadow = false;
             mesh.receiveShadow = false;
-            mesh.renderOrder = isNamedFloorText ? 3 : 1;
+            mesh.renderOrder = isFloorText ? 3 : 1;
+          }
+
+          if (isFloorText && !mesh.userData.liftedFloorText) {
+            mesh.userData.liftedFloorText = true;
+            mesh.position.y += 1.5;
           }
 
           if (isDarkBorder && mesh.geometry) {
             // Remove old 3D text clusters so updated room labels render cleanly on the floor
             mesh.geometry = mesh.geometry.clone();
-            stripTextClusters(
+            const hasRemaining = stripTextClusters(
               mesh.geometry,
               FLOOR_LABEL_REPLACEMENTS.map((r) => r.removeBox)
             );
+            if (!hasRemaining) {
+              mesh.visible = false;
+            }
           }
 
           // Add subtle deactivated edge outlines to non-instanced white architectural meshes
@@ -268,8 +275,7 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
           if (
             !isInstanced &&
             !isGreyZone &&
-            !isDarkBorder &&
-            !isNamedFloorText &&
+            !isFloorText &&
             !mesh.userData.hasEdges &&
             mesh.geometry
           ) {
