@@ -23,6 +23,7 @@
 
   var ROOM_IMAGES = {
     'living-room': 'images/living-room.jpeg',
+    'kids-area': 'images/kids.jpeg',
     'dining-room': 'images/dining-room.jpeg',
     'bedroom': 'images/bedroom.jpeg'
   };
