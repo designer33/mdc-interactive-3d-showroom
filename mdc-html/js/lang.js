@@ -3,13 +3,13 @@
   var BOOTSTRAP_RTL = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css';
 
   var ROOM_NAMES = {
-    'living-room': { en: 'Living Room', ar: 'غرفة المعيشة' },
-    'kids-area': { en: 'Kids Area', ar: 'منطقة الأطفال' },
-    'dining-room': { en: 'Dining', ar: 'منطقة الطعام' },
-    'bedroom': { en: 'Bedroom', ar: 'غرفة النوم' },
-    'children-room': { en: 'Children Room', ar: 'غرفة الأطفال' },
-    'meeting-room': { en: 'Meeting Room', ar: 'غرفة الاجتماعات' },
-    'workspace': { en: 'Workspace', ar: 'مساحة العمل' },
+    'living-room': { en: 'Living Rooms', ar: 'غرف المعيشة' },
+    'kids-area': { en: 'Kids', ar: 'الأطفال' },
+    'dining-room': { en: 'Dining Rooms', ar: 'غرف الطعام' },
+    'bedroom': { en: 'Bedrooms', ar: 'غرف النوم' },
+    'children-room': { en: 'Who am i', ar: 'من أنا' },
+    'meeting-room': { en: 'Workspaces', ar: 'مساحات العمل' },
+    'workspace': { en: 'Workspaces', ar: 'مساحات العمل' },
     'garden': { en: 'Garden', ar: 'الحديقة' }
   };
 

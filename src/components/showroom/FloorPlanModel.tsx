@@ -3,6 +3,114 @@ import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { ROOMS } from '../../data/rooms';
 
+interface FloorLabelReplacement {
+  text: string;
+  x: number;
+  z: number;
+  height: number;
+  removeBox: { minX: number; maxX: number; minZ: number; maxZ: number };
+}
+
+const FLOOR_LABEL_REPLACEMENTS: FloorLabelReplacement[] = [
+  {
+    text: 'Workspaces',
+    x: 25.7,
+    z: -153.5,
+    height: 3.1,
+    removeBox: { minX: 21.0, maxX: 30.2, minZ: -155.5, maxZ: -151.5 }
+  },
+  {
+    text: 'Living Rooms',
+    x: 32.6,
+    z: -75.2,
+    height: 3.6,
+    removeBox: { minX: 26.2, maxX: 39.0, minZ: -77.8, maxZ: -72.6 }
+  },
+  {
+    text: 'Who am i',
+    x: 74.5,
+    z: -136.3,
+    height: 2.5,
+    removeBox: { minX: 67.2, maxX: 81.8, minZ: -138.0, maxZ: -134.6 }
+  },
+  {
+    text: 'Bedrooms',
+    x: 57.3,
+    z: -74.1,
+    height: 3.4,
+    removeBox: { minX: 48.0, maxX: 66.5, minZ: -76.3, maxZ: -72.0 }
+  },
+  {
+    text: 'Dining Rooms',
+    x: 62.5,
+    z: -40.7,
+    height: 3.5,
+    removeBox: { minX: 55.8, maxX: 69.3, minZ: -43.2, maxZ: -38.2 }
+  }
+];
+
+function stripTextClusters(geometry: THREE.BufferGeometry, boxes: FloorLabelReplacement['removeBox'][]) {
+  const pos = geometry.attributes.position;
+  const idx = geometry.index;
+  if (!pos || !idx) return;
+
+  const newIndices: number[] = [];
+  for (let t = 0; t < idx.count; t += 3) {
+    const a = idx.getX(t);
+    const b = idx.getX(t + 1);
+    const c = idx.getX(t + 2);
+    const cx = (pos.getX(a) + pos.getX(b) + pos.getX(c)) / 3;
+    const cz = (pos.getZ(a) + pos.getZ(b) + pos.getZ(c)) / 3;
+
+    const shouldRemove = boxes.some(
+      (box) => cx >= box.minX && cx <= box.maxX && cz >= box.minZ && cz <= box.maxZ
+    );
+    if (!shouldRemove) {
+      newIndices.push(a, b, c);
+    }
+  }
+
+  geometry.setIndex(newIndices);
+}
+
+function createFloorTextMesh(label: FloorLabelReplacement): THREE.Mesh | null {
+  if (typeof document === 'undefined') return null;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.font = '700 132px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(42, 46, 52, 0.72)';
+  ctx.fillText(label.text, canvas.width / 2, canvas.height / 2);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+
+  const planeWidth = label.height * (canvas.width / canvas.height);
+  const geometry = new THREE.PlaneGeometry(planeWidth, label.height);
+  const material = new THREE.MeshBasicMaterial({
+    map: texture,
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide
+  });
+
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.position.set(label.x, 4.74, label.z);
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.renderOrder = 3;
+  mesh.raycast = () => {};
+  mesh.userData.isFloorTextLabel = true;
+  return mesh;
+}
+
 interface FloorPlanModelProps {
   selectedRoomId: string | null;
   hoveredRoomId: string | null;
@@ -142,6 +250,15 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
             mesh.renderOrder = 1;
           }
 
+          if (isDarkBorder && mesh.geometry) {
+            // Remove old 3D text clusters so updated room labels render cleanly on the floor
+            mesh.geometry = mesh.geometry.clone();
+            stripTextClusters(
+              mesh.geometry,
+              FLOOR_LABEL_REPLACEMENTS.map((r) => r.removeBox)
+            );
+          }
+
           // Add subtle deactivated edge outlines to non-instanced white architectural meshes
           const isInstanced = (mesh as THREE.InstancedMesh).isInstancedMesh;
           if (
@@ -164,6 +281,15 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
           }
         }
       }
+    });
+
+    // Remove any previously injected floor text labels and add updated ones
+    const existingLabels = clonedScene.children.filter((c) => c.userData?.isFloorTextLabel);
+    existingLabels.forEach((c) => clonedScene.remove(c));
+
+    FLOOR_LABEL_REPLACEMENTS.forEach((label) => {
+      const textMesh = createFloorTextMesh(label);
+      if (textMesh) clonedScene.add(textMesh);
     });
 
     roomMeshesRef.current = roomMap;
