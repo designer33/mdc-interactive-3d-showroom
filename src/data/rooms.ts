@@ -230,7 +230,7 @@ export const ROOMS: RoomData[] = [
 export const FLOOR_PLAN_CONFIG = {
   center: [81.94, 2.89, -99.12] as [number, number, number],
   size: [141.5, 3.74, 139.46] as [number, number, number],
-  defaultCameraPosition: [-35, 165, -245] as [number, number, number],
+  defaultCameraPosition: [81.94, 245, -37] as [number, number, number],
   defaultCameraTarget: [81.94, 2.89, -99.12] as [number, number, number],
   minDistance: 15,
   maxDistance: 380,
