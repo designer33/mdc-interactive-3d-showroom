@@ -9,6 +9,10 @@
     'bedroom': { en: 'Bedrooms', ar: 'غرف النوم' },
     'children-room': { en: 'Who am i', ar: 'من أنا' },
     'meeting-room': { en: 'Workspaces', ar: 'مساحات العمل' },
+    'promotions': { en: 'Promotions', ar: 'العروض' },
+    'home-decor': { en: 'Home Decor', ar: 'ديكور المنزل' },
+    'cleaning-storage': { en: 'Cleaning & Storage', ar: 'التنظيف والتخزين' },
+    'bathrooms': { en: 'Bathrooms', ar: 'الحمامات' },
     'workspace': { en: 'Workspaces', ar: 'مساحات العمل' },
     'garden': { en: 'Garden', ar: 'الحديقة' }
   };

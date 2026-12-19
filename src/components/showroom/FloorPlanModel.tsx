@@ -13,13 +13,6 @@ interface FloorLabelReplacement {
 
 const FLOOR_LABEL_REPLACEMENTS: FloorLabelReplacement[] = [
   {
-    text: 'Workspaces',
-    x: 25.7,
-    z: -153.5,
-    height: 3.1,
-    removeBox: { minX: 21.0, maxX: 30.2, minZ: -155.5, maxZ: -151.5 }
-  },
-  {
     text: 'Living Rooms',
     x: 32.6,
     z: -75.2,
@@ -202,12 +195,23 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
             matNamesLower.includes('graphite') || matNamesLower.includes('m05');
           const isDarkBorder =
             matNamesLower.includes('m08') || matNamesLower.includes('m09');
+          const isNamedFloorText =
+            Boolean(mesh.name) &&
+            !/^Geom3D(_\d+|__\d+)?$/i.test(mesh.name) &&
+            !nameLower.includes('overviewdwg');
 
           const configureDeactivatedMat = (mat: THREE.Material) => {
             const std = mat as THREE.MeshStandardMaterial;
             const matName = (std.name || '').toLowerCase();
 
-            if (matName.includes('graphite') || matName.includes('m05')) {
+            if (isNamedFloorText) {
+              // Keep exported 3D room text readable against colored and grey zones
+              std.color?.set('#2a2e34');
+              std.roughness = 0.85;
+              std.metalness = 0;
+              std.transparent = true;
+              std.opacity = 0.82;
+            } else if (matName.includes('graphite') || matName.includes('m05')) {
               std.color?.set('#8f959e');
               std.roughness = 0.95;
               std.metalness = 0;
@@ -244,10 +248,10 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
             mesh.material = configureDeactivatedMat(mesh.material);
           }
 
-          if (isGreyZone) {
+          if (isGreyZone || isNamedFloorText) {
             mesh.castShadow = false;
             mesh.receiveShadow = false;
-            mesh.renderOrder = 1;
+            mesh.renderOrder = isNamedFloorText ? 3 : 1;
           }
 
           if (isDarkBorder && mesh.geometry) {
@@ -265,6 +269,7 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
             !isInstanced &&
             !isGreyZone &&
             !isDarkBorder &&
+            !isNamedFloorText &&
             !mesh.userData.hasEdges &&
             mesh.geometry
           ) {
