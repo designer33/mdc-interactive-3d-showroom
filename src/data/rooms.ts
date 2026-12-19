@@ -160,6 +160,54 @@ export const ROOMS: RoomData[] = [
     model: `${import.meta.env.BASE_URL}models/rooms/bathrooms.glb`,
     meshKeywords: ['h03_glacier_glow'],
     products: []
+  },
+  {
+    id: 'bedding-textiles',
+    name: 'Bedding & Home Textiles',
+    nameAr: 'المفارش والمنسوجات المنزلية',
+    description: 'Luxurious bedding sets, breathable cotton sheets, plush duvets, decorative cushions, and soft home textiles.',
+    descriptionAr: 'أطقم مفارش فاخرة، شراشف قطنية مريحة، ألحفة ناعمة، وسائد ديكور، ومنسوجات منزلية راقية.',
+    color: '#A87EFF',
+    center: [124.9, 1.85, -79.39],
+    labelPos: [120.5, 6.2, -79.39],
+    size: [44.2, 3.7, 13.2],
+    cameraTarget: [124.9, 1.85, -79.39],
+    cameraPosition: [95, 36, -110],
+    model: `${import.meta.env.BASE_URL}models/rooms/bedding-textiles.glb`,
+    meshKeywords: ['geom3d_862'],
+    products: []
+  },
+  {
+    id: 'rugs',
+    name: 'Rugs',
+    nameAr: 'السجاد',
+    description: 'Handwoven area rugs, modern geometric carpets, plush runners, and textured floor coverings for every room.',
+    descriptionAr: 'سجاد يدوي فاخر، تصاميم هندسية عصرية، ومفروشات أرضية ناعمة تناسب جميع الغرف.',
+    color: '#A87EFF',
+    center: [142.26, 1.85, -66.08],
+    labelPos: [142.26, 6.2, -66.08],
+    size: [20.0, 3.7, 29.0],
+    cameraTarget: [142.26, 1.85, -66.08],
+    cameraPosition: [112, 34, -95],
+    model: `${import.meta.env.BASE_URL}models/rooms/rugs.glb`,
+    meshKeywords: ['geom3d_861'],
+    products: []
+  },
+  {
+    id: 'tableware-cookware',
+    name: 'Tableware & Cookware',
+    nameAr: 'أدوات المائدة والطبخ',
+    description: 'Elegant dinnerware sets, serving platters, glassware, and premium cookware designed for everyday dining and hosting.',
+    descriptionAr: 'أطقم سفرة أنيقة، صحون تقديم، أواني زجاجية، وأدوات طبخ فاخرة للضيافة والاستخدام اليومي.',
+    color: '#D96B6B',
+    center: [120.36, 1.85, -65.67],
+    labelPos: [120.36, 6.2, -65.67],
+    size: [34.2, 3.7, 16.2],
+    cameraTarget: [120.36, 1.85, -65.67],
+    cameraPosition: [90, 36, -96],
+    model: `${import.meta.env.BASE_URL}models/rooms/tableware-cookware.glb`,
+    meshKeywords: ['geom3d_859'],
+    products: []
   }
 ];
 

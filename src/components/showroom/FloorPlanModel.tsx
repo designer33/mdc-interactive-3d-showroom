@@ -165,8 +165,14 @@ export const FloorPlanModel: React.FC<FloorPlanModelProps> = ({
             mesh.userData.roomColor = room.color;
 
             // Preserve the GLB zone material color/opacity while ensuring clean transparency
+            // (and tint grey-exported newly activated zones with their light room color)
             const configureZoneMat = (mat: THREE.Material) => {
               const std = mat as THREE.MeshStandardMaterial;
+              const matName = (std.name || '').toLowerCase();
+              if (matName.includes('graphite') || matName.includes('m05')) {
+                std.color?.set(room.color);
+                std.opacity = 0.45;
+              }
               std.transparent = true;
               if (std.opacity >= 0.99) std.opacity = 0.45;
               std.depthWrite = false;

@@ -13,6 +13,9 @@
     'home-decor': { en: 'Home Decor', ar: 'ديكور المنزل' },
     'cleaning-storage': { en: 'Cleaning & Storage', ar: 'التنظيف والتخزين' },
     'bathrooms': { en: 'Bathrooms', ar: 'الحمامات' },
+    'bedding-textiles': { en: 'Bedding & Home Textiles', ar: 'المفارش والمنسوجات المنزلية' },
+    'rugs': { en: 'Rugs', ar: 'السجاد' },
+    'tableware-cookware': { en: 'Tableware & Cookware', ar: 'أدوات المائدة والطبخ' },
     'workspace': { en: 'Workspaces', ar: 'مساحات العمل' },
     'garden': { en: 'Garden', ar: 'الحديقة' }
   };
