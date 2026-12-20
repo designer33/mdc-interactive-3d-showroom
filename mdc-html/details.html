@@ -299,15 +299,21 @@
 
   <script>
     (function () {
-      // Only run inside the Salla iframe; opened on its own, the page keeps its static products
+      // Only run inside the Salla iframe
       if (window.parent === window) return;
 
-      var ALLOWED_ORIGINS = ['https://mdc.sa', 'https://salla.sa'];
       var room = new URLSearchParams(window.location.search).get('room');
+
+      function safeUrl(url) {
+        return /^https?:\/\//i.test(url || '') ? url : '#';
+      }
 
       function render(items) {
         var row = document.querySelector('.products-box .scrollable-y .row');
-        if (!row || !items || !items.length) return; // keep the static items as fallback
+        if (!row || !items || !items.length) {
+          console.warn('MDC details: nothing to render, keeping static items');
+          return;
+        }
         row.textContent = '';
 
         items.forEach(function (item) {
@@ -315,7 +321,7 @@
           col.className = 'col-6';
 
           var link = document.createElement('a');
-          link.href = item.url || '#';
+          link.href = safeUrl(item.url);
           link.target = '_top'; // open in the store page, not inside the iframe
           link.className = 'd-block text-decoration-none';
 
@@ -344,15 +350,26 @@
 
       window.addEventListener('message', function (event) {
         if (event.source !== window.parent) return;
-        if (ALLOWED_ORIGINS.indexOf(event.origin) === -1) return;
         var data = event.data;
         if (!data || data.type !== 'MDC_ROOM_PRODUCTS') return;
-        if (room && data.roomId && data.roomId !== room) return;
+        console.log('MDC details: received ' + (data.items || []).length + ' items');
         render(data.items);
       });
 
-      // Ask the store for the data in case it was sent before this script was ready
-      window.parent.postMessage({ type: 'MDC_ROOM_PRODUCTS_REQUEST', roomId: room }, '*');
+      function requestItems() {
+        var titleEl = document.querySelector('h1[data-room-title]');
+        window.parent.postMessage({
+          type: 'MDC_ROOM_PRODUCTS_REQUEST',
+          roomId: room,
+          roomTitle: titleEl ? titleEl.textContent.trim() : ''
+        }, '*');
+      }
+
+      // The title is filled in by lang.js, so ask after the page has loaded, then once more
+      window.addEventListener('load', function () {
+        requestItems();
+        setTimeout(requestItems, 1000);
+      });
     })();
   </script>
 </body>
