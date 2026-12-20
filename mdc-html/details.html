@@ -296,6 +296,65 @@
   </section>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/lang.js"></script>
+
+  <script>
+    (function () {
+      // Only run inside the Salla iframe; opened on its own, the page keeps its static products
+      if (window.parent === window) return;
+
+      var ALLOWED_ORIGINS = ['https://mdc.sa', 'https://salla.sa'];
+      var room = new URLSearchParams(window.location.search).get('room');
+
+      function render(items) {
+        var row = document.querySelector('.products-box .scrollable-y .row');
+        if (!row || !items || !items.length) return; // keep the static items as fallback
+        row.textContent = '';
+
+        items.forEach(function (item) {
+          var col = document.createElement('div');
+          col.className = 'col-6';
+
+          var link = document.createElement('a');
+          link.href = item.url || '#';
+          link.target = '_top'; // open in the store page, not inside the iframe
+          link.className = 'd-block text-decoration-none';
+
+          var box = document.createElement('div');
+          box.className = 'pro-in-box overflow-hidden position-relative rounded-1 px-4 py-3 transition d-flex align-items-center justify-content-center tranistion';
+
+          if (item.image) {
+            var img = document.createElement('img');
+            img.src = item.image;
+            img.alt = item.name || '';
+            img.loading = 'lazy';
+            img.className = 'img-fluid';
+            box.appendChild(img);
+          }
+
+          var label = document.createElement('span');
+          label.className = 'bg-primary tranistion position-absolute rounded-bottom-1 text-white text-center p-1 fw-medium bottom-0 start-0 end-0';
+          label.textContent = item.name || '';
+          box.appendChild(label);
+
+          link.appendChild(box);
+          col.appendChild(link);
+          row.appendChild(col);
+        });
+      }
+
+      window.addEventListener('message', function (event) {
+        if (event.source !== window.parent) return;
+        if (ALLOWED_ORIGINS.indexOf(event.origin) === -1) return;
+        var data = event.data;
+        if (!data || data.type !== 'MDC_ROOM_PRODUCTS') return;
+        if (room && data.roomId && data.roomId !== room) return;
+        render(data.items);
+      });
+
+      // Ask the store for the data in case it was sent before this script was ready
+      window.parent.postMessage({ type: 'MDC_ROOM_PRODUCTS_REQUEST', roomId: room }, '*');
+    })();
+  </script>
 </body>
 
 </html>
