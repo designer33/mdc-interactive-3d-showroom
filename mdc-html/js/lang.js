@@ -26,7 +26,8 @@
     'kids-area': 'images/kids.jpeg',
     'dining-room': 'images/dining-room.jpeg',
     'bedroom': 'images/bedroom.jpeg',
-    'outdoor': 'images/outdoor.jpg'
+    'meeting-room': 'images/workspace.jpg',
+    'workspace': 'images/workspace.jpg'
   };
 
   var TRANSLATIONS = {
