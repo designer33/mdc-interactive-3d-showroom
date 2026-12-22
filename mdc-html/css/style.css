@@ -616,8 +616,23 @@ html.who-am-i-mode .mdc-col-showroom .max-height-690 {
   min-height: 0;
 }
 
+html.who-am-i-mode .mdc-col-showroom .h-100.products-box.bg-white.rounded-4.overflow-hidden.max-height-690 {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+html.who-am-i-mode .mdc-col-showroom .product-box-header {
+  display: none !important;
+}
+
 html.who-am-i-mode .mdc-col-showroom .style-types {
-  padding: 1rem 1.5rem 0 !important;
+  padding: 0.75rem 0 0 !important;
+}
+
+html.who-am-i-mode.dark-mode .mdc-col-showroom .style-types {
+  border-color: rgba(255, 255, 255, 0.14) !important;
 }
 
 html.who-am-i-mode .mdc-col-showroom .style-types:last-child {
