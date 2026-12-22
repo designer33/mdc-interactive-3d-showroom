@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery - MDC - Home Furnishings</title>
+  <link href="images/mdc-favicon.svg" rel="icon" sizes="32x32" />
+  <link id="bootstrapCss" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <script>
+    var mdcParams = new URLSearchParams(window.location.search);
+    if (mdcParams.get('embed') === '1') {
+      document.documentElement.classList.add('embed-mode');
+    }
+    if (mdcParams.get('theme') === 'dark') {
+      document.documentElement.classList.add('dark-mode');
+    }
+  </script>
+  <style>
+    .mdc-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    @media (max-width: 991.98px) {
+      .mdc-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 575.98px) {
+      .mdc-gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .mdc-gallery-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 1rem;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .mdc-gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+    .mdc-gallery-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+    .mdc-gallery-filter-btn {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #374151;
+      border-radius: 9999px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mdc-gallery-filter-btn.active,
+    .mdc-gallery-filter-btn:hover {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #fff;
+    }
+    html.dark-mode .mdc-gallery-card {
+      background: #222;
+      border-color: #333;
+      color: #f3f4f6;
+    }
+    html.dark-mode .mdc-gallery-filter-btn {
+      background: #2c2c2c;
+      border-color: #444;
+      color: #e5e7eb;
+    }
+    html.dark-mode .mdc-gallery-filter-btn.active,
+    html.dark-mode .mdc-gallery-filter-btn:hover {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #fff;
+    }
+    .mdc-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .mdc-lightbox.open {
+      display: flex;
+    }
+    .mdc-lightbox img {
+      max-width: 92vw;
+      max-height: 84vh;
+      border-radius: 0.75rem;
+      object-fit: contain;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+      <div>
+        <h1 id="galleryHeading" class="h2 text-black fw-bold mb-1" data-room-title>Gallery</h1>
+        <p id="gallerySub" class="text-muted mb-0"></p>
+      </div>
+      <div class="d-flex gap-2">
+        <a id="galleryBackBtn" href="index.html#storeLayout"
+          class="btn btn-outline-dark rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2 mdc-embed-back-btn">
+          <i class="fas fa-arrow-left mdc-embed-back-icon"></i>
+          <span id="galleryBackText">Back to Showroom</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="galleryFilters" class="d-flex flex-wrap gap-2 mb-4"></div>
+    <div id="galleryGrid" class="mdc-gallery-grid"></div>
+    <div id="galleryEmpty" class="text-center py-5 d-none">
+      <p class="fs-5 text-muted mb-0" id="galleryEmptyText">No gallery images found for this area yet.</p>
+    </div>
+  </div>
+
+  <div id="mdcLightbox" class="mdc-lightbox" role="dialog" aria-modal="true">
+    <button id="mdcLightboxClose" type="button" aria-label="Close"
+      style="position:absolute;top:20px;right:24px;background:rgba(255,255,255,0.16);color:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer;">&times;</button>
+    <img id="mdcLightboxImg" src="" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var lang = params.get('lang') === 'ar' ? 'ar' : 'en';
+      var isRtl = lang === 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      if (isRtl) {
+        document.getElementById('bootstrapCss').href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css';
+      }
+
+      var ROOM_ALIASES = {
+        'living-room': ['living-rooms', 'living-room'],
+        'living-rooms': ['living-rooms', 'living-room'],
+        'bedroom': ['bedrooms', 'bedroom'],
+        'bedrooms': ['bedrooms', 'bedroom'],
+        'kids-area': ['kids', 'kids-area'],
+        'kids': ['kids', 'kids-area'],
+        'dining-room': ['dining-rooms', 'dining-room'],
+        'dining-rooms': ['dining-rooms', 'dining-room'],
+        'meeting-room': ['workspaces', 'workspace', 'meeting-room'],
+        'workspace': ['workspaces', 'workspace', 'meeting-room'],
+        'workspaces': ['workspaces', 'workspace', 'meeting-room'],
+        'children-room': ['who-am-i', 'children-room'],
+        'who-am-i': ['who-am-i', 'children-room']
+      };
+
+      var ROOM_LABELS = {
+        'living-rooms': { en: 'Living Rooms', ar: 'غرف المعيشة' },
+        'living-room': { en: 'Living Rooms', ar: 'غرف المعيشة' },
+        'bedrooms': { en: 'Bedrooms', ar: 'غرف النوم' },
+        'bedroom': { en: 'Bedrooms', ar: 'غرف النوم' },
+        'kids': { en: 'Kids', ar: 'الأطفال' },
+        'kids-area': { en: 'Kids', ar: 'الأطفال' },
+        'dining-rooms': { en: 'Dining Rooms', ar: 'غرف الطعام' },
+        'dining-room': { en: 'Dining Rooms', ar: 'غرف الطعام' },
+        'workspaces': { en: 'Workspaces', ar: 'مساحات العمل' },
+        'who-am-i': { en: 'Who am i', ar: 'من أنا' }
+      };
+
+      var rawRoom = (params.get('room') || '').toLowerCase();
+      var activeStyle = (params.get('style') || 'all').toLowerCase();
+
+      function toTitle(slug) {
+        return String(slug || '').split(/[-_]+/).filter(Boolean).map(function (w) {
+          return w.charAt(0).toUpperCase() + w.slice(1);
+        }).join(' ');
+      }
+
+      var roomInfo = ROOM_LABELS[rawRoom];
+      var roomLabel = rawRoom ? (roomInfo ? roomInfo[lang] : toTitle(rawRoom)) : (isRtl ? 'المعرض' : 'Gallery');
+      document.getElementById('galleryHeading').textContent = rawRoom
+        ? (isRtl ? 'معرض ' + roomLabel : roomLabel + ' Gallery')
+        : (isRtl ? 'المعرض' : 'Gallery');
+      document.getElementById('galleryBackText').textContent = isRtl ? 'العودة إلى المعرض' : 'Back to Showroom';
+      document.getElementById('galleryEmptyText').textContent = isRtl
+        ? 'لا توجد صور معرض لهذا القسم حالياً.'
+        : 'No gallery images found for this area yet.';
+
+      var lightbox = document.getElementById('mdcLightbox');
+      var lightboxImg = document.getElementById('mdcLightboxImg');
+      document.getElementById('mdcLightboxClose').addEventListener('click', function () {
+        lightbox.classList.remove('open');
+      });
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) lightbox.classList.remove('open');
+      });
+
+      fetch('images/gallery-manifest.json?v=' + Date.now())
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          var allItems = (data && data.items) || [];
+          var aliases = ROOM_ALIASES[rawRoom] || (rawRoom ? [rawRoom] : []);
+          var roomItems = rawRoom
+            ? allItems.filter(function (it) { return aliases.indexOf(it.room) !== -1; })
+            : allItems;
+
+          var stylesSeen = ['all'];
+          roomItems.forEach(function (it) {
+            if (it.style && stylesSeen.indexOf(it.style) === -1) stylesSeen.push(it.style);
+          });
+          if (stylesSeen.indexOf(activeStyle) === -1) activeStyle = 'all';
+
+          var filtersEl = document.getElementById('galleryFilters');
+          var gridEl = document.getElementById('galleryGrid');
+          var emptyEl = document.getElementById('galleryEmpty');
+
+          function styleLabel(st) {
+            if (st === 'all') return isRtl ? 'الكل' : 'All';
+            var match = roomItems.find(function (it) { return it.style === st; });
+            return match ? (isRtl ? match.styleAr : match.styleEn) : toTitle(st);
+          }
+
+          function render() {
+            filtersEl.innerHTML = '';
+            if (stylesSeen.length > 1) {
+              stylesSeen.forEach(function (st) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'mdc-gallery-filter-btn' + (activeStyle === st ? ' active' : '');
+                btn.textContent = styleLabel(st);
+                btn.addEventListener('click', function () {
+                  activeStyle = st;
+                  render();
+                });
+                filtersEl.appendChild(btn);
+              });
+            }
+
+            var visible = activeStyle === 'all'
+              ? roomItems
+              : roomItems.filter(function (it) { return it.style === activeStyle; });
+
+            gridEl.innerHTML = '';
+            if (!visible.length) {
+              emptyEl.classList.remove('d-none');
+              return;
+            }
+            emptyEl.classList.add('d-none');
+
+            visible.forEach(function (it) {
+              var card = document.createElement('div');
+              card.className = 'mdc-gallery-card';
+              var img = document.createElement('img');
+              img.src = 'images/' + it.file;
+              img.alt = it.title || it.file;
+              img.loading = 'lazy';
+              var body = document.createElement('div');
+              body.className = 'p-3 d-flex justify-content-between align-items-center';
+              var label = document.createElement('span');
+              label.className = 'fw-semibold small';
+              label.textContent = isRtl ? (it.styleAr || it.styleEn) : it.styleEn;
+              body.appendChild(label);
+              card.appendChild(img);
+              card.appendChild(body);
+              card.addEventListener('click', function () {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add('open');
+              });
+              gridEl.appendChild(card);
+            });
+          }
+
+          render();
+        })
+        .catch(function () {
+          document.getElementById('galleryEmpty').classList.remove('d-none');
+        });
+    })();
+  </script>
+</body>
+
+</html>

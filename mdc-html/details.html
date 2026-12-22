@@ -386,6 +386,67 @@
       });
     })();
   </script>
+
+  <script>
+    (function () {
+      var ROOM_GALLERY_SLUGS = {
+        'living-room': 'living-rooms',
+        'bedroom': 'bedrooms',
+        'kids-area': 'kids',
+        'dining-room': 'dining-rooms',
+        'meeting-room': 'workspaces',
+        'workspace': 'workspaces',
+        'children-room': 'who-am-i'
+      };
+
+      var STYLE_MAP = {
+        style_art_deco: 'art-deco',
+        style_modern: 'modern',
+        style_classic: 'classic'
+      };
+
+      var params = new URLSearchParams(window.location.search);
+      var roomId = params.get('room') || 'living-room';
+      var roomSlug = ROOM_GALLERY_SLUGS[roomId] || roomId;
+
+      var links = document.querySelectorAll('.mdc-col-showroom .style-types a');
+      for (var i = 0; i < links.length; i++) {
+        (function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            var lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+            var section = link.closest('.style-types');
+            var heading = section ? section.querySelector('h3[data-i18n]') : null;
+            var styleKey = heading ? (STYLE_MAP[heading.getAttribute('data-i18n')] || '') : '';
+
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({
+                type: 'MDC_OPEN_GALLERY',
+                roomId: roomId,
+                room: roomSlug,
+                style: styleKey,
+                lang: lang
+              }, '*');
+
+              // Fallback direct top navigation in case parent listener isn't present
+              setTimeout(function () {
+                try {
+                  var fallbackUrl = 'https://mdc.sa/' + lang + '/gallery/page-1195646127?room=' + encodeURIComponent(roomSlug);
+                  window.top.location.href = fallbackUrl;
+                } catch (err) {}
+              }, 150);
+            } else {
+              var localUrl = 'gallery.html?room=' + encodeURIComponent(roomSlug) + '&lang=' + encodeURIComponent(lang);
+              if (document.documentElement.classList.contains('dark-mode')) {
+                localUrl += '&theme=dark';
+              }
+              window.location.href = localUrl;
+            }
+          });
+        })(links[i]);
+      }
+    })();
+  </script>
 </body>
 
 </html>

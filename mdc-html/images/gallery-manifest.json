@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-22T13:27:31.843Z",
+  "items": [
+    {
+      "file": "bedrooms-gallery-art-deco1.png",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 1"
+    },
+    {
+      "file": "living-rooms-gallery-classic1.png",
+      "room": "living-rooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic 1"
+    }
+  ]
+}
