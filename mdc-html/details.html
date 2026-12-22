@@ -18,6 +18,9 @@
     if (mdcParams.get('theme') === 'dark') {
       document.documentElement.classList.add('dark-mode');
     }
+    if (mdcParams.get('room') === 'children-room') {
+      document.documentElement.classList.add('who-am-i-mode');
+    }
   </script>
 </head>
 
@@ -96,7 +99,7 @@
   <section class="room-detail py-4">
     <div class="container">
       <div class="row alin-items-stretch">
-        <div class="col-lg-3 col-md-4 my-4">
+        <div class="col-lg-3 col-md-4 my-4 mdc-col-categories">
           <div class="h-100 products-box bg-white rounded-4 overflow-hidden max-height-690">
             <div class="product-box-header header1 px-4 py-3 text-center text-black">
               <h2 class="h5 fw-bold" data-i18n="details_products_title">Area Categories</h2>
@@ -181,11 +184,11 @@
             </div>
           </div>
         </div>
-        <div class="col-lg-6 col-md-4 my-4">
+        <div class="col-lg-6 col-md-4 my-4 mdc-col-preview">
           <img src="images/map.png" alt="Room Preview" data-room-image
             class="img-fluid rounded-4 w-100 max-height-690 object-fit-contain bg-ccc p-4" />
         </div>
-        <div class="col-lg-3 col-md-4 my-4">
+        <div class="col-lg-3 col-md-4 my-4 mdc-col-showroom">
           <div class="h-100 products-box bg-white rounded-4 overflow-hidden max-height-690">
             <div class="product-box-header header2 px-4 py-3 text-center text-black">
               <h2 class="h5 fw-bold" data-i18n="details_settings_title">Showroom</h2>
