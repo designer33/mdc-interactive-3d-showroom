@@ -17,6 +17,14 @@
     'rugs': { en: 'Rugs', ar: 'السجاد' },
     'tableware-cookware': { en: 'Tableware & Cookware', ar: 'أدوات المائدة والطبخ' },
     'outdoor': { en: 'Outdoor', ar: 'الأثاث الخارجي' },
+    'lighting': { en: 'Lighting', ar: 'الإضاءة' },
+    'restaurant': { en: 'Restaurant', ar: 'المطعم' },
+    'play-area': { en: 'Play Area', ar: 'منطقة اللعب' },
+    'checkout': { en: 'Checkout', ar: 'الكاشير' },
+    'customization': { en: 'Customization', ar: 'التخصيص' },
+    'home-improvement': { en: 'Home Improvement', ar: 'تحسين المنزل' },
+    'home-appliance': { en: 'Home Appliance', ar: 'الأجهزة المنزلية' },
+    'prayer-room': { en: 'Prayer Room', ar: 'المصلى' },
     'workspace': { en: 'Workspaces', ar: 'مساحات العمل' },
     'garden': { en: 'Garden', ar: 'الحديقة' }
   };
@@ -104,7 +112,17 @@
   function getSelectedRoomId() {
     var params = new URLSearchParams(window.location.search);
     var room = params.get('room');
-    return room && ROOM_NAMES[room] ? room : 'living-room';
+    return room ? room : 'living-room';
+  }
+
+  function formatRoomSlug(slug) {
+    return String(slug || '')
+      .split(/[-_]+/)
+      .filter(Boolean)
+      .map(function (word) {
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      })
+      .join(' ');
   }
 
   function applyLanguage(lang, syncIframe) {
@@ -132,7 +150,10 @@
     }
 
     var roomId = getSelectedRoomId();
-    var roomLabel = ROOM_NAMES[roomId][lang] || ROOM_NAMES[roomId].en;
+    var roomEntry = ROOM_NAMES[roomId];
+    var roomLabel = roomEntry
+      ? (roomEntry[lang] || roomEntry.en)
+      : formatRoomSlug(roomId);
     var roomTitleEls = document.querySelectorAll('[data-room-title]');
     for (var j = 0; j < roomTitleEls.length; j++) {
       roomTitleEls[j].textContent = roomLabel;

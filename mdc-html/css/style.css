@@ -661,6 +661,53 @@ html.who-am-i-mode .mdc-col-showroom .scrollable-x a:nth-child(n+4) {
   }
 }
 
+/***********************Categories Only 6-Column Centered Grid********************/
+html.categories-only-mode .mdc-col-preview,
+html.categories-only-mode .mdc-col-showroom {
+  display: none !important;
+}
+
+html.categories-only-mode .mdc-col-categories {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+html.categories-only-mode .mdc-col-categories .max-height-690 {
+  max-height: none;
+  min-height: 0;
+}
+
+html.categories-only-mode .mdc-col-categories .scrollable-y {
+  max-height: none;
+  overflow: visible !important;
+}
+
+html.categories-only-mode .mdc-col-categories .scrollable-y .row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  --bs-gutter-x: 1rem;
+  --bs-gutter-y: 1rem;
+}
+
+html.categories-only-mode .mdc-col-categories .scrollable-y .row > [class*="col-"] {
+  flex: 0 0 auto !important;
+  width: 16.66666667% !important;
+  max-width: 16.66666667% !important;
+}
+
+html.categories-only-mode .mdc-col-categories .pro-in-box {
+  margin-bottom: 0;
+}
+
+@media (max-width: 767.98px) {
+  html.categories-only-mode .mdc-col-categories .scrollable-y .row > [class*="col-"] {
+    width: 33.33333333% !important;
+    max-width: 33.33333333% !important;
+  }
+}
+
 html.dark-mode .mdc-embed-back-btn:hover {
   background-color: var(--primary-color);
   border-color: var(--primary-color);

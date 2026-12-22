@@ -12,14 +12,25 @@
   <link href="css/style.css" rel="stylesheet" />
   <script>
     var mdcParams = new URLSearchParams(window.location.search);
+    var mdcRoom = mdcParams.get('room');
+    var mdcFullLayoutRooms = [
+      'living-room',
+      'kids-area',
+      'bedroom',
+      'dining-room',
+      'meeting-room',
+      'workspace'
+    ];
     if (mdcParams.get('embed') === '1') {
       document.documentElement.classList.add('embed-mode');
     }
     if (mdcParams.get('theme') === 'dark') {
       document.documentElement.classList.add('dark-mode');
     }
-    if (mdcParams.get('room') === 'children-room') {
+    if (mdcRoom === 'children-room') {
       document.documentElement.classList.add('who-am-i-mode');
+    } else if (mdcRoom && mdcFullLayoutRooms.indexOf(mdcRoom) === -1) {
+      document.documentElement.classList.add('categories-only-mode');
     }
   </script>
 </head>
