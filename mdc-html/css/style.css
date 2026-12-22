@@ -678,6 +678,29 @@ html.categories-only-mode .mdc-col-categories .max-height-690 {
   min-height: 0;
 }
 
+html.categories-only-mode .mdc-col-categories .h-100.products-box.bg-white.rounded-4.overflow-hidden.max-height-690 {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+html.categories-only-mode .mdc-col-categories .product-box-header {
+  display: none !important;
+}
+
+html.categories-only-mode .mdc-col-categories .products-box > .p-4 {
+  padding: 0 !important;
+}
+
+html.categories-only-mode:not(.dark-mode) .mdc-col-categories .pro-in-box {
+  background: #FFF;
+}
+
+html.categories-only-mode:not(.dark-mode) .mdc-col-categories .pro-in-box:hover {
+  background: #FFF;
+}
+
 html.categories-only-mode .mdc-col-categories .scrollable-y {
   max-height: none;
   overflow: visible !important;
