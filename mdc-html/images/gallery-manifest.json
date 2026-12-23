@@ -1,21 +1,165 @@
 {
-  "generatedAt": "2026-12-22T13:27:31.843Z",
+  "generatedAt": "2026-12-23T08:32:19.266Z",
   "items": [
     {
-      "file": "bedrooms-gallery-art-deco1.png",
-      "room": "bedrooms",
+      "file": "living-rooms-gallery-art-deco1.jpg",
+      "room": "living-rooms",
       "style": "art-deco",
       "styleEn": "Art Deco",
       "styleAr": "آرت ديكو",
       "title": "Art Deco 1"
     },
     {
-      "file": "living-rooms-gallery-classic1.png",
+      "file": "living-rooms-gallery-art-deco10.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 10"
+    },
+    {
+      "file": "living-rooms-gallery-art-deco11.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 11"
+    },
+    {
+      "file": "living-rooms-gallery-art-deco13.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 13"
+    },
+    {
+      "file": "living-rooms-gallery-art-deco14.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 14"
+    },
+    {
+      "file": "living-rooms-gallery-art-deco5.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 5"
+    },
+    {
+      "file": "living-rooms-gallery-art-deco6.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 6"
+    },
+    {
+      "file": "living-rooms-gallery-classic3.jpg",
       "room": "living-rooms",
       "style": "classic",
       "styleEn": "Classic Style",
       "styleAr": "النمط الكلاسيكي",
+      "title": "Classic 3"
+    },
+    {
+      "file": "living-rooms-gallery-classic7.jpg",
+      "room": "living-rooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic 7"
+    },
+    {
+      "file": "living-rooms-gallery-modern12.jpg",
+      "room": "living-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 12"
+    },
+    {
+      "file": "living-rooms-gallery-modern15.jpg",
+      "room": "living-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 15"
+    },
+    {
+      "file": "living-rooms-gallery-modern2.jpg",
+      "room": "living-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 2"
+    },
+    {
+      "file": "living-rooms-gallery-modern4.jpg",
+      "room": "living-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 4"
+    },
+    {
+      "file": "living-rooms-gallery-modern8.jpg",
+      "room": "living-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 8"
+    },
+    {
+      "file": "living-rooms-gallery-modern9.jpg",
+      "room": "living-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 9"
+    },
+    {
+      "file": "who-am-i-gallery-art-deco3.jpg",
+      "room": "who-am-i",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 3"
+    },
+    {
+      "file": "who-am-i-gallery-art-deco5.jpg",
+      "room": "who-am-i",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 5"
+    },
+    {
+      "file": "who-am-i-gallery-classic1.jpg",
+      "room": "who-am-i",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
       "title": "Classic 1"
+    },
+    {
+      "file": "who-am-i-gallery-modern2.jpg",
+      "room": "who-am-i",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 2"
+    },
+    {
+      "file": "who-am-i-gallery-modern4.jpg",
+      "room": "who-am-i",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 4"
     }
   ]
 }
