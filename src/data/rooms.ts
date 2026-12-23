@@ -19,8 +19,8 @@ export const ROOMS: RoomData[] = [
   },
   {
     id: 'kids-area',
-    name: 'Kids',
-    nameAr: 'الأطفال',
+    name: 'Kids & Gaming',
+    nameAr: 'الأطفال والألعاب',
     description: 'Inspiring spaces for play and growth: durable bunk beds, modular storage, creative study desks, and joyful design.',
     descriptionAr: 'مساحات ملهمة للعب والنمو: أسرّة متينة بطابقين، وحدات تخزين ذكية، مكاتب دراسية إبداعية وتصاميم مبهجة.',
     color: '#992300',
@@ -147,8 +147,8 @@ export const ROOMS: RoomData[] = [
   },
   {
     id: 'bathrooms',
-    name: 'Bathrooms',
-    nameAr: 'الحمامات',
+    name: 'Bath',
+    nameAr: 'الحمام',
     description: 'Modern bathroom vanities, illuminated mirrors, sleek storage cabinets, and spa-inspired bath accessories.',
     descriptionAr: 'مغاسل حمامات عصرية، مرايا مضيئة، خزائن تخزين أنيقة، وإكسسوارات مستوحاة من المنتجعات.',
     color: '#06B6D4',
@@ -195,8 +195,8 @@ export const ROOMS: RoomData[] = [
   },
   {
     id: 'tableware-cookware',
-    name: 'Tableware & Cookware',
-    nameAr: 'أدوات المائدة والطبخ',
+    name: 'Cooking & Eating',
+    nameAr: 'الطبخ وتناول الطعام',
     description: 'Elegant dinnerware sets, serving platters, glassware, and premium cookware designed for everyday dining and hosting.',
     descriptionAr: 'أطقم سفرة أنيقة، صحون تقديم، أواني زجاجية، وأدوات طبخ فاخرة للضيافة والاستخدام اليومي.',
     color: '#D96B6B',
