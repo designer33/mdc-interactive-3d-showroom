@@ -458,6 +458,11 @@ textarea:focus {
   min-width: 125px;
 }
 
+.scrollable-x a img {
+  height: 100%;
+  object-fit: cover;
+}
+
 .scrollable-x a .overlay {
   visibility: hidden;
   transition: all 0.4s;
@@ -662,7 +667,7 @@ html.who-am-i-mode .mdc-col-showroom .scrollable-x a img {
   object-fit: cover;
 }
 
-html.who-am-i-mode .mdc-col-showroom .scrollable-x a:nth-child(n+4) {
+html.who-am-i-mode .mdc-col-showroom .scrollable-x a[data-default-extra="1"] {
   display: none !important;
 }
 

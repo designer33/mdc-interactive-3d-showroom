@@ -228,7 +228,7 @@
                     <i class="fas fa-check-circle text-primary transition fs-5"></i>
                   </span>
                 </a>
-                <a href="javascript:;" class="position-relative overflow-hidden rounded-2 d-block">
+                <a href="javascript:;" data-default-extra="1" class="position-relative overflow-hidden rounded-2 d-block">
                   <img src="images/art-deco1.png" alt="Art Deco 1" class="img-fluid rounded-2 w-100" />
                   <span
                     class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
@@ -261,7 +261,7 @@
                     <i class="fas fa-check-circle text-primary transition fs-5"></i>
                   </span>
                 </a>
-                <a href="javascript:;" class="position-relative overflow-hidden rounded-2 d-block">
+                <a href="javascript:;" data-default-extra="1" class="position-relative overflow-hidden rounded-2 d-block">
                   <img src="images/modern1.png" alt="Modern 4" class="img-fluid rounded-2 w-100" />
                   <span
                     class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
@@ -294,7 +294,7 @@
                     <i class="fas fa-check-circle text-primary transition fs-5"></i>
                   </span>
                 </a>
-                <a href="javascript:;" class="position-relative overflow-hidden rounded-2 d-block">
+                <a href="javascript:;" data-default-extra="1" class="position-relative overflow-hidden rounded-2 d-block">
                   <img src="images/classic1.png" alt="Classic 4" class="img-fluid rounded-2 w-100" />
                   <span
                     class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
@@ -399,6 +399,22 @@
         'children-room': 'who-am-i'
       };
 
+      var ROOM_ALIASES = {
+        'living-room': ['living-rooms', 'living-room'],
+        'living-rooms': ['living-rooms', 'living-room'],
+        'bedroom': ['bedrooms', 'bedroom'],
+        'bedrooms': ['bedrooms', 'bedroom'],
+        'kids-area': ['kids', 'kids-area'],
+        'kids': ['kids', 'kids-area'],
+        'dining-room': ['dining-rooms', 'dining-room'],
+        'dining-rooms': ['dining-rooms', 'dining-room'],
+        'meeting-room': ['workspaces', 'workspace', 'meeting-room'],
+        'workspace': ['workspaces', 'workspace', 'meeting-room'],
+        'workspaces': ['workspaces', 'workspace', 'meeting-room'],
+        'children-room': ['who-am-i', 'children-room'],
+        'who-am-i': ['who-am-i', 'children-room']
+      };
+
       var STYLE_MAP = {
         style_art_deco: 'art-deco',
         style_modern: 'modern',
@@ -406,44 +422,102 @@
       };
 
       var params = new URLSearchParams(window.location.search);
-      var roomId = params.get('room') || 'living-room';
+      var roomId = (params.get('room') || 'living-room').toLowerCase();
       var roomSlug = ROOM_GALLERY_SLUGS[roomId] || roomId;
+      var aliases = ROOM_ALIASES[roomId] || [roomSlug, roomId];
 
-      var links = document.querySelectorAll('.mdc-col-showroom .style-types a');
-      for (var i = 0; i < links.length; i++) {
-        (function (link) {
-          link.addEventListener('click', function (e) {
-            e.preventDefault();
-            var lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
-            var section = link.closest('.style-types');
-            var heading = section ? section.querySelector('h3[data-i18n]') : null;
-            var styleKey = heading ? (STYLE_MAP[heading.getAttribute('data-i18n')] || '') : '';
+      function buildStyleCard(item) {
+        var link = document.createElement('a');
+        link.href = 'javascript:;';
+        link.className = 'position-relative overflow-hidden rounded-2 d-block';
 
-            if (window.parent && window.parent !== window) {
-              window.parent.postMessage({
-                type: 'MDC_OPEN_GALLERY',
-                roomId: roomId,
-                room: roomSlug,
-                style: styleKey,
-                lang: lang
-              }, '*');
+        var img = document.createElement('img');
+        img.src = 'images/' + item.file;
+        img.alt = item.title || item.file;
+        img.loading = 'lazy';
+        img.className = 'img-fluid rounded-2 w-100';
 
-              // Fallback direct top navigation in case parent listener isn't present
-              setTimeout(function () {
-                try {
-                  var fallbackUrl = 'https://mdc.sa/' + lang + '/gallery/page-1195646127?room=' + encodeURIComponent(roomSlug);
-                  window.top.location.href = fallbackUrl;
-                } catch (err) {}
-              }, 150);
-            } else {
-              var localUrl = 'gallery.html?room=' + encodeURIComponent(roomSlug) + '&lang=' + encodeURIComponent(lang);
-              if (document.documentElement.classList.contains('dark-mode')) {
-                localUrl += '&theme=dark';
-              }
-              window.location.href = localUrl;
-            }
+        var overlay = document.createElement('span');
+        overlay.className = 'overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50';
+
+        var icon = document.createElement('i');
+        icon.className = 'fas fa-check-circle text-primary transition fs-5';
+
+        overlay.appendChild(icon);
+        link.appendChild(img);
+        link.appendChild(overlay);
+        return link;
+      }
+
+      // Populate Showroom style rows from gallery-manifest.json when room-specific images exist
+      fetch('images/gallery-manifest.json?v=' + Date.now())
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          var allItems = (data && data.items) || [];
+          var roomItems = allItems.filter(function (it) {
+            return aliases.indexOf(it.room) !== -1;
           });
-        })(links[i]);
+          if (!roomItems.length) return; // keep default images for rooms without gallery images
+
+          var sections = document.querySelectorAll('.mdc-col-showroom .style-types');
+          for (var s = 0; s < sections.length; s++) {
+            var section = sections[s];
+            var heading = section.querySelector('h3[data-i18n]');
+            var styleKey = heading ? (STYLE_MAP[heading.getAttribute('data-i18n')] || '') : '';
+            if (!styleKey) continue;
+
+            var styleItems = roomItems.filter(function (it) {
+              return it.style === styleKey;
+            });
+            if (!styleItems.length) continue;
+
+            var track = section.querySelector('.scrollable-x');
+            if (!track) continue;
+            track.innerHTML = '';
+            styleItems.forEach(function (it) {
+              track.appendChild(buildStyleCard(it));
+            });
+          }
+        })
+        .catch(function () {});
+
+      // Event delegation so both dynamic gallery cards and default fallback cards redirect to Gallery
+      var showroomCol = document.querySelector('.mdc-col-showroom');
+      if (showroomCol) {
+        showroomCol.addEventListener('click', function (e) {
+          var link = e.target.closest('.style-types a');
+          if (!link) return;
+          e.preventDefault();
+
+          var lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+          var section = link.closest('.style-types');
+          var heading = section ? section.querySelector('h3[data-i18n]') : null;
+          var styleKey = heading ? (STYLE_MAP[heading.getAttribute('data-i18n')] || '') : '';
+
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'MDC_OPEN_GALLERY',
+              roomId: roomId,
+              room: roomSlug,
+              style: styleKey,
+              lang: lang
+            }, '*');
+
+            // Fallback direct top navigation in case parent listener isn't present
+            setTimeout(function () {
+              try {
+                var fallbackUrl = 'https://mdc.sa/' + lang + '/gallery/page-1195646127?room=' + encodeURIComponent(roomSlug);
+                window.top.location.href = fallbackUrl;
+              } catch (err) {}
+            }, 150);
+          } else {
+            var localUrl = 'gallery.html?room=' + encodeURIComponent(roomSlug) + '&lang=' + encodeURIComponent(lang);
+            if (document.documentElement.classList.contains('dark-mode')) {
+              localUrl += '&theme=dark';
+            }
+            window.location.href = localUrl;
+          }
+        });
       }
     })();
   </script>
