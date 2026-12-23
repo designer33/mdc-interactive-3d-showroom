@@ -118,78 +118,6 @@
             <div class="p-4">
               <div class="scrollable-y">
                 <div class="row">
-                  <div class="col-6">
-                    <div
-                      class="pro-in-box overflow-hidden position-relative rounded-1 px-4 py-3 transition d-flex align-items-center justify-content-center tranistion">
-                      <img src="images/product1.png" alt="Product 1" class="img-fluid" />
-                      <span
-                        class="bg-primary tranistion position-absolute rounded-bottom-1 text-white text-center p-1 fw-medium bottom-0 start-0 end-0">Fancy
-                        Chair</span>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div
-                      class="pro-in-box overflow-hidden position-relative rounded-1 px-4 py-3 transition d-flex align-items-center justify-content-center tranistion">
-                      <img src="images/product2.png" alt="Product 2" class="img-fluid" />
-                      <span
-                        class="bg-primary tranistion position-absolute rounded-bottom-1 text-white text-center p-1 fw-medium bottom-0 start-0 end-0">Classic
-                        Sofa</span>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div
-                      class="pro-in-box overflow-hidden position-relative rounded-1 px-4 py-3 transition d-flex align-items-center justify-content-center tranistion">
-                      <img src="images/product3.png" alt="Product 3" class="img-fluid" />
-                      <span
-                        class="bg-primary tranistion position-absolute rounded-bottom-1 text-white text-center p-1 fw-medium bottom-0 start-0 end-0">Antique
-                        Chair</span>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div
-                      class="pro-in-box overflow-hidden position-relative rounded-1 px-4 py-3 transition d-flex align-items-center justify-content-center tranistion">
-                      <img src="images/product4.png" alt="Product 4" class="img-fluid" />
-                      <span
-                        class="bg-primary tranistion position-absolute rounded-bottom-1 text-white text-center p-1 fw-medium bottom-0 start-0 end-0">Modern
-                        Sofa</span>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div
-                      class="pro-in-box overflow-hidden position-relative rounded-1 px-4 py-3 transition d-flex align-items-center justify-content-center tranistion">
-                      <img src="images/product5.png" alt="Product 5" class="img-fluid" />
-                      <span
-                        class="bg-primary tranistion position-absolute rounded-bottom-1 text-white text-center p-1 fw-medium bottom-0 start-0 end-0">Comfort
-                        Sofa</span>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div
-                      class="pro-in-box overflow-hidden position-relative rounded-1 px-4 py-3 transition d-flex align-items-center justify-content-center tranistion">
-                      <img src="images/product6.png" alt="Product 6" class="img-fluid" />
-                      <span
-                        class="bg-primary tranistion position-absolute rounded-bottom-1 text-white text-center p-1 fw-medium bottom-0 start-0 end-0">Wooden
-                        Sidetable</span>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div
-                      class="pro-in-box overflow-hidden position-relative rounded-1 px-4 py-3 transition d-flex align-items-center justify-content-center tranistion">
-                      <img src="images/product1.png" alt="Product 1" class="img-fluid" />
-                      <span
-                        class="bg-primary tranistion position-absolute rounded-bottom-1 text-white text-center p-1 fw-medium bottom-0 start-0 end-0">Fancy
-                        Chair</span>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div
-                      class="pro-in-box overflow-hidden position-relative rounded-1 px-4 py-3 transition d-flex align-items-center justify-content-center tranistion">
-                      <img src="images/product2.png" alt="Product 2" class="img-fluid" />
-                      <span
-                        class="bg-primary tranistion position-absolute rounded-bottom-1 text-white text-center p-1 fw-medium bottom-0 start-0 end-0">Classic
-                        Sofa</span>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -324,11 +252,12 @@
 
       function render(items) {
         var row = document.querySelector('.products-box .scrollable-y .row');
-        if (!row || !items || !items.length) {
-          console.warn('MDC details: nothing to render, keeping static items');
+        if (!row) {
+          console.warn('MDC details: product list container not found');
           return;
         }
         row.textContent = '';
+        if (!items || !items.length) return;
 
         items.forEach(function (item) {
           var col = document.createElement('div');
