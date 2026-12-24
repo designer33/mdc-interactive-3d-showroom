@@ -211,7 +211,7 @@ export const ROOMS: RoomData[] = [
   },
   {
     id: 'outdoor',
-    name: 'Outdoor',
+    name: 'Outdoor Furniture',
     nameAr: 'الأثاث الخارجي',
     description: 'Weather-resistant patio seating, garden dining sets, outdoor umbrellas, and stylish terrace accents.',
     descriptionAr: 'جلسات خارجية مقاومة للعوامل الجوية، أطقم طعام للحدائق، مظلات وإكسسوارات شرفات أنيقة.',

@@ -16,7 +16,7 @@
     'bedding-textiles': { en: 'Bedding & Home Textiles', ar: 'المفارش والمنسوجات المنزلية' },
     'rugs': { en: 'Rugs', ar: 'السجاد' },
     'tableware-cookware': { en: 'Tableware & Cookware', ar: 'الطبخ وتناول الطعام' },
-    'outdoor': { en: 'Outdoor', ar: 'الأثاث الخارجي' },
+    'outdoor': { en: 'Outdoor Furniture', ar: 'الأثاث الخارجي' },
     'lighting': { en: 'Lighting', ar: 'الإضاءة' },
     'restaurant': { en: 'Restaurant', ar: 'المطعم' },
     'play-area': { en: 'Play Area', ar: 'منطقة اللعب' },
