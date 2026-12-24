@@ -4,7 +4,7 @@
 
   var ROOM_NAMES = {
     'living-room': { en: 'Living Rooms', ar: 'غرف المعيشة' },
-    'kids-area': { en: 'Kids & Gaming', ar: 'الأطفال والألعاب' },
+    'kids-area': { en: 'Kids', ar: 'الأطفال والألعاب' },
     'dining-room': { en: 'Dining Rooms', ar: 'غرف الطعام' },
     'bedroom': { en: 'Bedrooms', ar: 'غرف النوم' },
     'children-room': { en: 'Who am i', ar: 'من أنا' },
@@ -12,10 +12,10 @@
     'promotions': { en: 'Promotions', ar: 'العروض' },
     'home-decor': { en: 'Home Decor', ar: 'ديكور المنزل' },
     'cleaning-storage': { en: 'Cleaning & Storage', ar: 'التنظيف والتخزين' },
-    'bathrooms': { en: 'Bath', ar: 'الحمام' },
+    'bathrooms': { en: 'Bathrooms', ar: 'الحمام' },
     'bedding-textiles': { en: 'Bedding & Home Textiles', ar: 'المفارش والمنسوجات المنزلية' },
     'rugs': { en: 'Rugs', ar: 'السجاد' },
-    'tableware-cookware': { en: 'Cooking & Eating', ar: 'الطبخ وتناول الطعام' },
+    'tableware-cookware': { en: 'Tableware & Cookware', ar: 'الطبخ وتناول الطعام' },
     'outdoor': { en: 'Outdoor', ar: 'الأثاث الخارجي' },
     'lighting': { en: 'Lighting', ar: 'الإضاءة' },
     'restaurant': { en: 'Restaurant', ar: 'المطعم' },
