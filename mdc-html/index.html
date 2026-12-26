@@ -152,7 +152,7 @@
       if (!event.data || typeof event.data !== 'object') return;
       if (event.data.type === 'MDC_ROOM_SELECTED' || event.data.type === 'MDC_ROOM_OPENED') {
         var roomId = event.data.roomId;
-        if (roomId === 'children-room') {
+        if (roomId === 'children-room' || roomId === 'who-am-i') {
           window.location.href = 'https://mdc.sa/en/gallery/page-1195646127?room=who-am-i';
           return;
         }

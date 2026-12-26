@@ -79,23 +79,47 @@ export function useShowroom() {
     sendMessageToParent({ type: 'MDC_LANGUAGE_CHANGED', language: newLang });
   }, [sendMessageToParent]);
 
+  const WHO_AM_I_GALLERY_URL = 'https://mdc.sa/en/gallery/page-1195646127?room=who-am-i';
+
+  const navigateWhoAmIGallery = useCallback(() => {
+    setAutoRotate(false);
+    try {
+      if (window.top && window.top !== window) {
+        window.top.location.href = WHO_AM_I_GALLERY_URL;
+        return;
+      }
+    } catch {
+      sendMessageToParent({ type: 'MDC_ROOM_SELECTED', roomId: 'children-room' });
+      return;
+    }
+    window.location.href = WHO_AM_I_GALLERY_URL;
+  }, [sendMessageToParent]);
+
   // Select room
   const selectRoom = useCallback((roomId: string | null) => {
+    if (roomId === 'children-room' || roomId === 'who-am-i') {
+      navigateWhoAmIGallery();
+      return;
+    }
     setSelectedRoomId(roomId);
     if (roomId) {
       sendMessageToParent({ type: 'MDC_ROOM_SELECTED', roomId });
       // If auto-rotate was active, pause it on user interaction
       setAutoRotate(false);
     }
-  }, [sendMessageToParent]);
+  }, [navigateWhoAmIGallery, sendMessageToParent]);
 
   // Open room exploration
   const openRoom = useCallback((roomId: string) => {
+    if (roomId === 'children-room' || roomId === 'who-am-i') {
+      navigateWhoAmIGallery();
+      return;
+    }
     setSelectedRoomId(roomId);
     setViewMode('room-detail');
     setAutoRotate(false);
     sendMessageToParent({ type: 'MDC_ROOM_OPENED', roomId });
-  }, [sendMessageToParent]);
+  }, [navigateWhoAmIGallery, sendMessageToParent]);
 
   // Back to floor plan view
   const backToFloorPlan = useCallback(() => {

@@ -27,7 +27,14 @@
     if (mdcParams.get('theme') === 'dark') {
       document.documentElement.classList.add('dark-mode');
     }
-    if (mdcRoom === 'children-room') {
+    if (mdcRoom === 'children-room' || mdcRoom === 'who-am-i') {
+      document.documentElement.style.display = 'none';
+      var whoAmIGalleryUrl = 'https://mdc.sa/en/gallery/page-1195646127?room=who-am-i';
+      try {
+        (window.top || window).location.replace(whoAmIGalleryUrl);
+      } catch (e) {
+        window.location.replace(whoAmIGalleryUrl);
+      }
       document.documentElement.classList.add('who-am-i-mode');
     } else if (mdcRoom && mdcFullLayoutRooms.indexOf(mdcRoom) === -1) {
       document.documentElement.classList.add('categories-only-mode');
