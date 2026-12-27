@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T08:45:07.515Z",
+  "generatedAt": "2026-12-27T09:03:56.787Z",
   "items": [
     {
       "file": "living-rooms-gallery-art-deco1.jpg",
@@ -64,6 +64,38 @@
       "styleEn": "Art Deco",
       "styleAr": "آرت ديكو",
       "title": "Art Deco 5"
+    },
+    {
+      "file": "living-rooms-gallery-art-deco6-2.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco6  2"
+    },
+    {
+      "file": "living-rooms-gallery-art-deco6-3.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco6  3"
+    },
+    {
+      "file": "living-rooms-gallery-art-deco6-4.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco6  4"
+    },
+    {
+      "file": "living-rooms-gallery-art-deco6-5.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco6  5"
     },
     {
       "file": "living-rooms-gallery-art-deco6.jpg",
