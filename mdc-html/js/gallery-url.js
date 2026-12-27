@@ -57,14 +57,17 @@
     var parentUrl = getExternalParentUrl();
 
     if (parentUrl) {
+      var host = (parentUrl.hostname || '').toLowerCase();
+      var isSallaHost = host === 'salla.sa' || host.slice(-9) === '.salla.sa';
       var storeRoot = resolveStoreRoot(parentUrl);
+      var pageSegment = isSallaHost ? 'page-' + GALLERY_PAGE_ID : 'gallery/page-' + GALLERY_PAGE_ID;
       var query = new URLSearchParams();
       if (parentUrl.searchParams.get('preview') === 'true') {
         query.set('preview', 'true');
       }
       query.set('room', roomSlug);
       return {
-        url: storeRoot + '/' + useLang + '/-/page-' + GALLERY_PAGE_ID + '?' + query.toString(),
+        url: storeRoot + '/' + useLang + '/' + pageSegment + '?' + query.toString(),
         isExternalStore: true
       };
     }

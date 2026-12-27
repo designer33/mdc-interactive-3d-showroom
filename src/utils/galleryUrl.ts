@@ -71,14 +71,17 @@ export function resolveRoomGalleryUrl(
   const parentUrl = extractExternalParentUrl();
 
   if (parentUrl) {
+    const host = parentUrl.hostname.toLowerCase();
+    const isSallaHost = host === 'salla.sa' || host.endsWith('.salla.sa');
     const storeRoot = resolveStoreRoot(parentUrl);
+    const pageSegment = isSallaHost ? `page-${GALLERY_PAGE_ID}` : `gallery/page-${GALLERY_PAGE_ID}`;
     const query = new URLSearchParams();
     if (parentUrl.searchParams.get('preview') === 'true') {
       query.set('preview', 'true');
     }
     query.set('room', roomSlug);
     return {
-      url: `${storeRoot}/${lang}/-/page-${GALLERY_PAGE_ID}?${query.toString()}`,
+      url: `${storeRoot}/${lang}/${pageSegment}?${query.toString()}`,
       isExternalStore: true
     };
   }
