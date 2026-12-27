@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T08:32:19.266Z",
+  "generatedAt": "2026-12-27T07:50:03.952Z",
   "items": [
     {
       "file": "living-rooms-gallery-art-deco1.jpg",
@@ -130,6 +130,14 @@
       "title": "Art Deco 3"
     },
     {
+      "file": "who-am-i-gallery-art-deco5-2.jpg",
+      "room": "who-am-i",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco5  2"
+    },
+    {
       "file": "who-am-i-gallery-art-deco5.jpg",
       "room": "who-am-i",
       "style": "art-deco",
@@ -152,6 +160,14 @@
       "styleEn": "Modern Style",
       "styleAr": "النمط العصري",
       "title": "Modern 2"
+    },
+    {
+      "file": "who-am-i-gallery-modern4-2.jpg",
+      "room": "who-am-i",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern4  2"
     },
     {
       "file": "who-am-i-gallery-modern4.jpg",
