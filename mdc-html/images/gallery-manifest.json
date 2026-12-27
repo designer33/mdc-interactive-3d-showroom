@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T09:03:56.787Z",
+  "generatedAt": "2026-12-27T10:12:41.382Z",
   "items": [
     {
       "file": "living-rooms-gallery-art-deco1.jpg",
@@ -112,6 +112,22 @@
       "styleEn": "Classic Style",
       "styleAr": "النمط الكلاسيكي",
       "title": "Classic 3"
+    },
+    {
+      "file": "living-rooms-gallery-classic7-2.jpg",
+      "room": "living-rooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic7  2"
+    },
+    {
+      "file": "living-rooms-gallery-classic7-3.jpg",
+      "room": "living-rooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic7  3"
     },
     {
       "file": "living-rooms-gallery-classic7.jpg",
