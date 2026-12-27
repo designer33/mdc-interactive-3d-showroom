@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T10:19:16.025Z",
+  "generatedAt": "2026-12-27T10:26:18.671Z",
   "items": [
     {
       "file": "living-rooms-gallery-art-deco1.jpg",
@@ -216,6 +216,22 @@
       "styleEn": "Modern Style",
       "styleAr": "النمط العصري",
       "title": "Modern 8"
+    },
+    {
+      "file": "living-rooms-gallery-modern9-2.jpg",
+      "room": "living-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern9  2"
+    },
+    {
+      "file": "living-rooms-gallery-modern9-3.jpg",
+      "room": "living-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern9  3"
     },
     {
       "file": "living-rooms-gallery-modern9.jpg",
