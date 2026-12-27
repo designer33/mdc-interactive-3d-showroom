@@ -102,6 +102,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/lang.js"></script>
+  <script src="js/gallery-url.js"></script>
   <script>
     (function () {
       var hero = document.querySelector('.mdc-hero');
@@ -153,7 +154,12 @@
       if (event.data.type === 'MDC_ROOM_SELECTED' || event.data.type === 'MDC_ROOM_OPENED') {
         var roomId = event.data.roomId;
         if (roomId === 'children-room' || roomId === 'who-am-i') {
-          window.location.href = 'https://mdc.sa/en/gallery/page-1195646127?room=who-am-i';
+          var pageLang = new URLSearchParams(window.location.search).get('lang') === 'ar' ? 'ar' : 'en';
+          if (window.MDCGalleryUrl) {
+            window.MDCGalleryUrl.navigate(roomId, 'who-am-i', '', pageLang, false);
+          } else {
+            window.location.href = 'gallery.html?room=who-am-i&lang=' + pageLang;
+          }
           return;
         }
         window.location.href = roomId

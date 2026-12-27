@@ -10,9 +10,11 @@
     rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
   <link href="css/style.css" rel="stylesheet" />
+  <script src="js/gallery-url.js"></script>
   <script>
     var mdcParams = new URLSearchParams(window.location.search);
     var mdcRoom = mdcParams.get('room');
+    var mdcLang = mdcParams.get('lang') === 'ar' ? 'ar' : 'en';
     var mdcFullLayoutRooms = [
       'living-room',
       'kids-area',
@@ -29,13 +31,10 @@
     }
     if (mdcRoom === 'children-room' || mdcRoom === 'who-am-i') {
       document.documentElement.style.display = 'none';
-      var whoAmIGalleryUrl = 'https://mdc.sa/en/gallery/page-1195646127?room=who-am-i';
-      try {
-        (window.top || window).location.replace(whoAmIGalleryUrl);
-      } catch (e) {
-        window.location.replace(whoAmIGalleryUrl);
-      }
       document.documentElement.classList.add('who-am-i-mode');
+      if (window.MDCGalleryUrl) {
+        window.MDCGalleryUrl.navigate(mdcRoom, 'who-am-i', '', mdcLang, true);
+      }
     } else if (mdcRoom && mdcFullLayoutRooms.indexOf(mdcRoom) === -1) {
       document.documentElement.classList.add('categories-only-mode');
     }
@@ -163,7 +162,8 @@
                     <i class="fas fa-check-circle text-primary transition fs-5"></i>
                   </span>
                 </a>
-                <a href="javascript:;" data-default-extra="1" class="position-relative overflow-hidden rounded-2 d-block">
+                <a href="javascript:;" data-default-extra="1"
+                  class="position-relative overflow-hidden rounded-2 d-block">
                   <img src="images/art-deco1.png" alt="Art Deco 1" class="img-fluid rounded-2 w-100" />
                   <span
                     class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
@@ -196,7 +196,8 @@
                     <i class="fas fa-check-circle text-primary transition fs-5"></i>
                   </span>
                 </a>
-                <a href="javascript:;" data-default-extra="1" class="position-relative overflow-hidden rounded-2 d-block">
+                <a href="javascript:;" data-default-extra="1"
+                  class="position-relative overflow-hidden rounded-2 d-block">
                   <img src="images/modern1.png" alt="Modern 4" class="img-fluid rounded-2 w-100" />
                   <span
                     class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
@@ -229,7 +230,8 @@
                     <i class="fas fa-check-circle text-primary transition fs-5"></i>
                   </span>
                 </a>
-                <a href="javascript:;" data-default-extra="1" class="position-relative overflow-hidden rounded-2 d-block">
+                <a href="javascript:;" data-default-extra="1"
+                  class="position-relative overflow-hidden rounded-2 d-block">
                   <img src="images/classic1.png" alt="Classic 4" class="img-fluid rounded-2 w-100" />
                   <span
                     class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
@@ -415,7 +417,7 @@
             });
           }
         })
-        .catch(function () {});
+        .catch(function () { });
 
       // Event delegation so both dynamic gallery cards and default fallback cards redirect to Gallery
       var showroomCol = document.querySelector('.mdc-col-showroom');
@@ -430,22 +432,8 @@
           var heading = section ? section.querySelector('h3[data-i18n]') : null;
           var styleKey = heading ? (STYLE_MAP[heading.getAttribute('data-i18n')] || '') : '';
 
-          if (window.parent && window.parent !== window) {
-            window.parent.postMessage({
-              type: 'MDC_OPEN_GALLERY',
-              roomId: roomId,
-              room: roomSlug,
-              style: styleKey,
-              lang: lang
-            }, '*');
-
-            // Fallback direct top navigation in case parent listener isn't present
-            setTimeout(function () {
-              try {
-                var fallbackUrl = 'https://mdc.sa/' + lang + '/gallery/page-1195646127?room=' + encodeURIComponent(roomSlug);
-                window.top.location.href = fallbackUrl;
-              } catch (err) {}
-            }, 150);
+          if (window.MDCGalleryUrl) {
+            window.MDCGalleryUrl.navigate(roomId, roomSlug, styleKey, lang, false);
           } else {
             var localUrl = 'gallery.html?room=' + encodeURIComponent(roomSlug) + '&lang=' + encodeURIComponent(lang);
             if (document.documentElement.classList.contains('dark-mode')) {

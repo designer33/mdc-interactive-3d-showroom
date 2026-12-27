@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { Language, ThemeMode, ViewMode, MDCMessagePayload, MDCIncomingAction } from '../types/showroom';
 import { ROOMS, UI_TRANSLATIONS } from '../data/rooms';
+import { GALLERY_PAGE_ID, resolveRoomGalleryUrl } from '../utils/galleryUrl';
 
 // Allowed origins for iframe postMessage communication
 const ALLOWED_ORIGINS = [
@@ -10,6 +11,32 @@ const ALLOWED_ORIGINS = [
   'http://localhost:5173',
   'http://localhost:3000'
 ];
+
+function isTrustedOrigin(origin: string): boolean {
+  if (!origin) return false;
+  if (
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1' ||
+    origin === window.location.origin
+  ) {
+    return true;
+  }
+  if (ALLOWED_ORIGINS.some((allowed) => origin.startsWith(allowed))) {
+    return true;
+  }
+  try {
+    const parsed = new URL(origin);
+    if (parsed.protocol === 'https:' && parsed.hostname.endsWith('.salla.sa')) {
+      return true;
+    }
+    if (document.referrer && new URL(document.referrer).origin === origin) {
+      return true;
+    }
+  } catch {
+    // Ignore invalid origin
+  }
+  return false;
+}
 
 export function useShowroom() {
   // Check URL query parameters for embed mode and initial language
@@ -79,21 +106,47 @@ export function useShowroom() {
     sendMessageToParent({ type: 'MDC_LANGUAGE_CHANGED', language: newLang });
   }, [sendMessageToParent]);
 
-  const WHO_AM_I_GALLERY_URL = 'https://mdc.sa/en/gallery/page-1195646127?room=who-am-i';
-
   const navigateWhoAmIGallery = useCallback(() => {
     setAutoRotate(false);
-    try {
-      if (window.top && window.top !== window) {
-        window.top.location.href = WHO_AM_I_GALLERY_URL;
+    const localGalleryPath = window.location.pathname.indexOf('/mdc-html/') !== -1
+      ? '../gallery.html'
+      : '/mdc-html/gallery.html';
+    const target = resolveRoomGalleryUrl('who-am-i', language, theme, localGalleryPath);
+
+    if (typeof window !== 'undefined' && window.parent && window.parent !== window) {
+      try {
+        window.parent.postMessage(
+          {
+            type: 'MDC_OPEN_GALLERY',
+            roomId: 'children-room',
+            room: 'who-am-i',
+            pageId: GALLERY_PAGE_ID,
+            lang: language
+          } satisfies MDCMessagePayload,
+          '*'
+        );
+      } catch {
+        // Ignore postMessage failure; fallback timer handles navigation
+      }
+
+      if (target.isExternalStore) {
+        window.setTimeout(() => {
+          try {
+            if (window.top && window.top !== window) {
+              window.top.location.href = target.url;
+              return;
+            }
+          } catch {
+            // Top navigation blocked by sandboxed iframe
+          }
+          window.location.href = target.url;
+        }, 200);
         return;
       }
-    } catch {
-      sendMessageToParent({ type: 'MDC_ROOM_SELECTED', roomId: 'children-room' });
-      return;
     }
-    window.location.href = WHO_AM_I_GALLERY_URL;
-  }, [sendMessageToParent]);
+
+    window.location.href = target.url;
+  }, [language, theme]);
 
   // Select room
   const selectRoom = useCallback((roomId: string | null) => {
@@ -147,12 +200,7 @@ export function useShowroom() {
   useEffect(() => {
     const handleIncomingMessage = (event: MessageEvent) => {
       // Validate origin if not localhost or matching allowed list
-      const originAllowed = 
-        window.location.hostname === 'localhost' ||
-        window.location.hostname === '127.0.0.1' ||
-        ALLOWED_ORIGINS.some((allowed) => event.origin.startsWith(allowed));
-
-      if (!originAllowed && event.origin !== window.location.origin) {
+      if (!isTrustedOrigin(event.origin)) {
         // Silently ignore messages from untrusted origins
         return;
       }

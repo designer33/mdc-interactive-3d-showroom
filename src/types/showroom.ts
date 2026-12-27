@@ -46,6 +46,7 @@ export interface ShowroomState {
 export type MDCMessagePayload = 
   | { type: 'MDC_ROOM_SELECTED'; roomId: string }
   | { type: 'MDC_ROOM_OPENED'; roomId: string }
+  | { type: 'MDC_OPEN_GALLERY'; roomId: string; room: string; pageId: string; lang: Language }
   | { type: 'MDC_BACK_TO_FLOOR_PLAN' }
   | { type: 'MDC_LANGUAGE_CHANGED'; language: Language }
   | { type: 'MDC_SHOWROOM_READY' };
