@@ -1,6 +1,894 @@
 {
-  "generatedAt": "2026-12-27T10:26:18.671Z",
+  "generatedAt": "2026-12-28T07:45:43.067Z",
   "items": [
+    {
+      "file": "bedrooms-gallery-art-deco1-2.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco1  2"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco1-3.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco1  3"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco1.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 1"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco10-2.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco10  2"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco10.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 10"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco11.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 11"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco12-2.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco12  2"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco12.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 12"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco13-2.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco13  2"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco13-3.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco13  3"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco13.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 13"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco14-2.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco14  2"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco14-3.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco14  3"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco14.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 14"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco2-2.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco2  2"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco2-3.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco2  3"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco2-4.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco2  4"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco2.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 2"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco3-2.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco3  2"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco3-3.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco3  3"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco3.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 3"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco4.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 4"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco5-2.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco5  2"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco5-3.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco5  3"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco5.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 5"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco6.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 6"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco7-2.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco7  2"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco7-3.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco7  3"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco7.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 7"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco8-2.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco8  2"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco8-3.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco8  3"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco8.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 8"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco9-2.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco9  2"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco9-3.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco9  3"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco9.jpg",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 9"
+    },
+    {
+      "file": "bedrooms-gallery-classic1-2.jpg",
+      "room": "bedrooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic1  2"
+    },
+    {
+      "file": "bedrooms-gallery-classic1-3.jpg",
+      "room": "bedrooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic1  3"
+    },
+    {
+      "file": "bedrooms-gallery-classic1.jpg",
+      "room": "bedrooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic 1"
+    },
+    {
+      "file": "bedrooms-gallery-classic2-2.jpg",
+      "room": "bedrooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic2  2"
+    },
+    {
+      "file": "bedrooms-gallery-classic2.jpg",
+      "room": "bedrooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic 2"
+    },
+    {
+      "file": "bedrooms-gallery-classic3-2.jpg",
+      "room": "bedrooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic3  2"
+    },
+    {
+      "file": "bedrooms-gallery-classic3-3.jpg",
+      "room": "bedrooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic3  3"
+    },
+    {
+      "file": "bedrooms-gallery-classic3.jpg",
+      "room": "bedrooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic 3"
+    },
+    {
+      "file": "bedrooms-gallery-classic4-2.jpg",
+      "room": "bedrooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic4  2"
+    },
+    {
+      "file": "bedrooms-gallery-classic4.jpg",
+      "room": "bedrooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic 4"
+    },
+    {
+      "file": "bedrooms-gallery-classic5-2.jpg",
+      "room": "bedrooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic5  2"
+    },
+    {
+      "file": "bedrooms-gallery-classic5.jpg",
+      "room": "bedrooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic 5"
+    },
+    {
+      "file": "bedrooms-gallery-classic6.jpg",
+      "room": "bedrooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic 6"
+    },
+    {
+      "file": "bedrooms-gallery-modern1-2.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern1  2"
+    },
+    {
+      "file": "bedrooms-gallery-modern1.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 1"
+    },
+    {
+      "file": "bedrooms-gallery-modern10-2.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern10  2"
+    },
+    {
+      "file": "bedrooms-gallery-modern10-3.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern10  3"
+    },
+    {
+      "file": "bedrooms-gallery-modern10.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 10"
+    },
+    {
+      "file": "bedrooms-gallery-modern2.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 2"
+    },
+    {
+      "file": "bedrooms-gallery-modern3.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 3"
+    },
+    {
+      "file": "bedrooms-gallery-modern4-2.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern4  2"
+    },
+    {
+      "file": "bedrooms-gallery-modern4.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 4"
+    },
+    {
+      "file": "bedrooms-gallery-modern5.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 5"
+    },
+    {
+      "file": "bedrooms-gallery-modern6-2.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern6  2"
+    },
+    {
+      "file": "bedrooms-gallery-modern6.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 6"
+    },
+    {
+      "file": "bedrooms-gallery-modern7-2.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern7  2"
+    },
+    {
+      "file": "bedrooms-gallery-modern7-3.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern7  3"
+    },
+    {
+      "file": "bedrooms-gallery-modern7.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 7"
+    },
+    {
+      "file": "bedrooms-gallery-modern8-2.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern8  2"
+    },
+    {
+      "file": "bedrooms-gallery-modern8-3.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern8  3"
+    },
+    {
+      "file": "bedrooms-gallery-modern8-4.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern8  4"
+    },
+    {
+      "file": "bedrooms-gallery-modern8.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 8"
+    },
+    {
+      "file": "bedrooms-gallery-modern9-2.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern9  2"
+    },
+    {
+      "file": "bedrooms-gallery-modern9-3.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern9  3"
+    },
+    {
+      "file": "bedrooms-gallery-modern9.jpg",
+      "room": "bedrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 9"
+    },
+    {
+      "file": "dining-rooms-gallery-art-deco2-2.jpg",
+      "room": "dining-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco2  2"
+    },
+    {
+      "file": "dining-rooms-gallery-art-deco2.jpg",
+      "room": "dining-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 2"
+    },
+    {
+      "file": "dining-rooms-gallery-art-deco3-2.jpg",
+      "room": "dining-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco3  2"
+    },
+    {
+      "file": "dining-rooms-gallery-art-deco3.jpg",
+      "room": "dining-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 3"
+    },
+    {
+      "file": "dining-rooms-gallery-art-deco4-2.jpg",
+      "room": "dining-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco4  2"
+    },
+    {
+      "file": "dining-rooms-gallery-art-deco4.jpg",
+      "room": "dining-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 4"
+    },
+    {
+      "file": "dining-rooms-gallery-art-deco5-2.jpg",
+      "room": "dining-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco5  2"
+    },
+    {
+      "file": "dining-rooms-gallery-art-deco5.jpg",
+      "room": "dining-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 5"
+    },
+    {
+      "file": "dining-rooms-gallery-art-deco6-2.jpg",
+      "room": "dining-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco6  2"
+    },
+    {
+      "file": "dining-rooms-gallery-art-deco6.jpg",
+      "room": "dining-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 6"
+    },
+    {
+      "file": "dining-rooms-gallery-art-deco7.jpg",
+      "room": "dining-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 7"
+    },
+    {
+      "file": "dining-rooms-gallery-classic3-2.jpg",
+      "room": "dining-rooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic3  2"
+    },
+    {
+      "file": "dining-rooms-gallery-classic3-3.jpg",
+      "room": "dining-rooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic3  3"
+    },
+    {
+      "file": "dining-rooms-gallery-classic3.jpg",
+      "room": "dining-rooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic 3"
+    },
+    {
+      "file": "dining-rooms-gallery-classic4-2.jpg",
+      "room": "dining-rooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic4  2"
+    },
+    {
+      "file": "dining-rooms-gallery-classic4-3.jpg",
+      "room": "dining-rooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic4  3"
+    },
+    {
+      "file": "dining-rooms-gallery-classic4.jpg",
+      "room": "dining-rooms",
+      "style": "classic",
+      "styleEn": "Classic Style",
+      "styleAr": "النمط الكلاسيكي",
+      "title": "Classic 4"
+    },
+    {
+      "file": "dining-rooms-gallery-modern1-2.jpg",
+      "room": "dining-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern1  2"
+    },
+    {
+      "file": "dining-rooms-gallery-modern1-3.jpg",
+      "room": "dining-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern1  3"
+    },
+    {
+      "file": "dining-rooms-gallery-modern1.jpg",
+      "room": "dining-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 1"
+    },
+    {
+      "file": "dining-rooms-gallery-modern2-2.jpg",
+      "room": "dining-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern2  2"
+    },
+    {
+      "file": "dining-rooms-gallery-modern2.jpg",
+      "room": "dining-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 2"
+    },
+    {
+      "file": "dining-rooms-gallery-modern3-2.jpg",
+      "room": "dining-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern3  2"
+    },
+    {
+      "file": "dining-rooms-gallery-modern3.jpg",
+      "room": "dining-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 3"
+    },
+    {
+      "file": "kids-gallery-art-deco1-2.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco1  2"
+    },
+    {
+      "file": "kids-gallery-art-deco1.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 1"
+    },
+    {
+      "file": "kids-gallery-art-deco2-2.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco2  2"
+    },
+    {
+      "file": "kids-gallery-art-deco2-3.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco2  3"
+    },
+    {
+      "file": "kids-gallery-art-deco2-4.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco2  4"
+    },
+    {
+      "file": "kids-gallery-art-deco2.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 2"
+    },
+    {
+      "file": "kids-gallery-art-deco3-2.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco3  2"
+    },
+    {
+      "file": "kids-gallery-art-deco3-3.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco3  3"
+    },
+    {
+      "file": "kids-gallery-art-deco3.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 3"
+    },
+    {
+      "file": "kids-gallery-modern1-2.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern1  2"
+    },
+    {
+      "file": "kids-gallery-modern1.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 1"
+    },
+    {
+      "file": "kids-gallery-modern2-2.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern2  2"
+    },
+    {
+      "file": "kids-gallery-modern2.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 2"
+    },
+    {
+      "file": "kids-gallery-modern3-2.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern3  2"
+    },
+    {
+      "file": "kids-gallery-modern3.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 3"
+    },
+    {
+      "file": "kids-gallery-modern4-2.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern4  2"
+    },
+    {
+      "file": "kids-gallery-modern4.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 4"
+    },
     {
       "file": "living-rooms-gallery-art-deco1.jpg",
       "room": "living-rooms",
@@ -8,6 +896,22 @@
       "styleEn": "Art Deco",
       "styleAr": "آرت ديكو",
       "title": "Art Deco 1"
+    },
+    {
+      "file": "living-rooms-gallery-art-deco10-2.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco10  2"
+    },
+    {
+      "file": "living-rooms-gallery-art-deco10-3.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco10  3"
     },
     {
       "file": "living-rooms-gallery-art-deco10.jpg",
@@ -18,6 +922,14 @@
       "title": "Art Deco 10"
     },
     {
+      "file": "living-rooms-gallery-art-deco11-2.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco11  2"
+    },
+    {
       "file": "living-rooms-gallery-art-deco11.jpg",
       "room": "living-rooms",
       "style": "art-deco",
@@ -26,12 +938,36 @@
       "title": "Art Deco 11"
     },
     {
+      "file": "living-rooms-gallery-art-deco13-2.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco13  2"
+    },
+    {
       "file": "living-rooms-gallery-art-deco13.jpg",
       "room": "living-rooms",
       "style": "art-deco",
       "styleEn": "Art Deco",
       "styleAr": "آرت ديكو",
       "title": "Art Deco 13"
+    },
+    {
+      "file": "living-rooms-gallery-art-deco14-2.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco14  2"
+    },
+    {
+      "file": "living-rooms-gallery-art-deco14-3.jpg",
+      "room": "living-rooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco14  3"
     },
     {
       "file": "living-rooms-gallery-art-deco14.jpg",
@@ -138,12 +1074,52 @@
       "title": "Classic 7"
     },
     {
+      "file": "living-rooms-gallery-modern12-2.jpg",
+      "room": "living-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern12  2"
+    },
+    {
+      "file": "living-rooms-gallery-modern12-3.jpg",
+      "room": "living-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern12  3"
+    },
+    {
+      "file": "living-rooms-gallery-modern12-4.jpg",
+      "room": "living-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern12  4"
+    },
+    {
+      "file": "living-rooms-gallery-modern12-5.jpg",
+      "room": "living-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern12  5"
+    },
+    {
       "file": "living-rooms-gallery-modern12.jpg",
       "room": "living-rooms",
       "style": "modern",
       "styleEn": "Modern Style",
       "styleAr": "النمط العصري",
       "title": "Modern 12"
+    },
+    {
+      "file": "living-rooms-gallery-modern15-2.jpg",
+      "room": "living-rooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern15  2"
     },
     {
       "file": "living-rooms-gallery-modern15.jpg",

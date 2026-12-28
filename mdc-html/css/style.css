@@ -860,30 +860,47 @@ body.mdc-details-page .mdc-details-title {
   border-radius: 4px;
 }
 
-.mdc-cat-viewall {
+.mdc-cat-nav {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #141414;
-  white-space: nowrap;
-  padding-inline-start: 0.75rem;
+  padding-inline-start: 0.65rem;
   border-inline-start: 1px solid #e5e3dc;
   flex-shrink: 0;
-  text-decoration: none;
-  transition: color 0.18s ease;
 }
 
-.mdc-cat-viewall:hover {
-  color: var(--primary-color);
+.mdc-cat-arrow-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #d4d4d8;
+  background: #ffffff;
+  color: #141414;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  padding: 0;
 }
 
-.mdc-cat-viewall i {
+.mdc-cat-arrow-btn:hover:not(:disabled) {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+.mdc-cat-arrow-btn.is-disabled,
+.mdc-cat-arrow-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.mdc-cat-arrow-btn i {
   font-size: 0.72rem;
 }
 
-[dir="rtl"] .mdc-cat-viewall i,
+[dir="rtl"] .mdc-cat-arrow-btn i,
 [dir="rtl"] .mdc-room-shop i {
   transform: scaleX(-1);
 }
@@ -1000,6 +1017,13 @@ body.mdc-details-page .mdc-details-title {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
   transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
   z-index: 3;
+}
+
+.mdc-map-pin.is-compact {
+  width: 22px;
+  height: 22px;
+  font-size: 9.5px;
+  border-width: 1.5px;
 }
 
 .mdc-map-pin:hover,
@@ -1265,8 +1289,14 @@ html.dark-mode .mdc-room-shop {
 html.dark-mode .mdc-cat-strip,
 html.dark-mode .mdc-cat-strip-label,
 html.dark-mode .mdc-cat-chip,
-html.dark-mode .mdc-cat-viewall {
+html.dark-mode .mdc-cat-nav {
   border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+html.dark-mode .mdc-cat-arrow-btn {
+  background: #2b2b2e;
+  border-color: #4b5563;
+  color: #ffffff;
 }
 
 html.dark-mode .mdc-cat-chip,
