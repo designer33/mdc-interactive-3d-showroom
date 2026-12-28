@@ -61,6 +61,24 @@
     </div>
   </div>
 
+  <!-- Mobile Fullscreen Store Map Screen -->
+  <div id="mdcMobileMapScreen" class="mdc-mobile-map-screen" role="dialog" aria-modal="true"
+    aria-labelledby="mdcMobileMapHeading">
+    <button type="button" id="mdcMobileMapBack" class="mdc-mobile-map-back">
+      <i class="fas fa-arrow-left"></i>
+      <span id="mdcMobileMapBackLabel">Living rooms</span>
+    </button>
+    <h2 id="mdcMobileMapHeading" class="mdc-mobile-map-title" data-i18n="store_map">Store map</h2>
+    <p id="mdcMobileMapSub" class="mdc-mobile-map-sub">Living rooms · Floor plan</p>
+    <div class="mdc-mobile-map-frame">
+      <div id="mdcMobileMapStage" class="mdc-map-stage" dir="ltr">
+        <img id="mdcMobileMapImg" src="images/living-room.jpeg" alt="Showroom Floorplan" data-room-image />
+        <div id="mdcMobileMapPins"></div>
+      </div>
+    </div>
+    <div id="mdcMobileMapPreview" class="mdc-mobile-map-preview"></div>
+  </div>
+
   <div class="container position-sticky top-0 mdc-details-header" style="z-index: 1020;">
     <nav class="navbar navbar-expand-lg bg-white header-nav rounded-pill px-5">
       <a class="navbar-brand" href="index.html"><img src="images/mdc-logo.svg" alt="MDC Logo" class="img-fluid" /></a>
@@ -95,7 +113,7 @@
     </nav>
   </div>
 
-  <div class="container">
+  <div class="container mdc-details-head-wrap">
     <ul class="d-flex gap-2 mt-4 mb-1 breadcrumb">
       <li><a href="index.html" data-i18n="nav_home">Home</a></li>
       <li><span>/</span></li>
@@ -103,8 +121,17 @@
       <li><span>/</span></li>
       <li><a data-room-title>Living Rooms</a></li>
     </ul>
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 py-2">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 py-2 mdc-details-title-row">
       <h1 class="mdc-details-title mb-0" data-room-title>Living Rooms</h1>
+      <button type="button" id="mdcMobileStoreMapBtn" class="mdc-mobile-store-map-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+          <line x1="8" y1="2" x2="8" y2="18" />
+          <line x1="16" y1="6" x2="16" y2="22" />
+        </svg>
+        <span data-i18n="store_map">Store map</span>
+      </button>
       <button type="button" id="embedBackBtn"
         class="btn btn-outline-dark rounded-pill px-4 py-2 d-none align-items-center gap-2 my-1 mdc-embed-back-btn">
         <i class="fas fa-arrow-left mdc-embed-back-icon"></i>
@@ -116,8 +143,8 @@
   <section class="room-detail py-3">
     <div class="container">
 
-      <!-- Main Showroom Details View (100% matching reference layout) -->
-      <div class="mdc-showroom-split-view">
+      <!-- Main Showroom Details View: Desktop -->
+      <div class="mdc-showroom-split-view mdc-desktop-showroom-view">
         <!-- Top Horizontal Shop by Category Bar (Area Categories) -->
         <div class="mdc-cat-strip">
           <span class="mdc-cat-strip-label" data-i18n="shop_by_category">Shop by category</span>
@@ -169,6 +196,42 @@
         </div>
       </div>
 
+      <!-- Mobile Showroom Details View (< 992px matching mobile screenshots) -->
+      <div class="mdc-mobile-showroom-view">
+        <div class="mdc-mobile-tabs" role="tablist">
+          <button type="button" id="mdcMobileTabRoom" class="mdc-mobile-tab active" role="tab" aria-selected="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
+              <path d="M2 11h3v6h14v-6h3v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5Z" />
+              <path d="M6 18v2M18 18v2" />
+            </svg>
+            <span data-i18n="shop_by_room">Shop by room</span>
+          </button>
+          <button type="button" id="mdcMobileTabCat" class="mdc-mobile-tab" role="tab" aria-selected="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span data-i18n="shop_by_category">Shop by category</span>
+          </button>
+        </div>
+
+        <div id="mdcMobileRoomPanel" class="mdc-mobile-tab-panel active">
+          <div id="mdcMobileStylePills" class="mdc-mobile-pills"></div>
+          <div id="mdcMobileHero" class="mdc-mobile-hero"></div>
+          <h3 id="mdcMobileMoreHeading" class="mdc-mobile-more-heading"></h3>
+          <div id="mdcMobileMoreGrid" class="mdc-mobile-more-grid"></div>
+        </div>
+
+        <div id="mdcMobileCatPanel" class="mdc-mobile-tab-panel">
+          <div id="mdcMobileCatGrid" class="mdc-mobile-cat-grid"></div>
+        </div>
+      </div>
+
       <!-- Categories-Only Mode Fallback (for non-showroom categories like Home Decor, Lighting, etc.) -->
       <div class="row mdc-categories-only-fallback">
         <div class="col-12 my-3 mdc-col-categories">
@@ -200,6 +263,24 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Mobile Fullscreen Store Map Screen -->
+  <div id="mdcMobileMapScreen" class="mdc-mobile-map-screen" role="dialog" aria-modal="true"
+    aria-labelledby="mdcMobileMapHeading">
+    <button type="button" id="mdcMobileMapBack" class="mdc-mobile-map-back">
+      <i class="fas fa-arrow-left"></i>
+      <span id="mdcMobileMapBackLabel">Living rooms</span>
+    </button>
+    <h2 id="mdcMobileMapHeading" class="mdc-mobile-map-title" data-i18n="store_map">Store map</h2>
+    <p id="mdcMobileMapSub" class="mdc-mobile-map-sub">Living rooms · Floor plan</p>
+    <div class="mdc-mobile-map-frame">
+      <div id="mdcMobileMapStage" class="mdc-map-stage" dir="ltr">
+        <img id="mdcMobileMapImg" src="images/living-room.jpeg" alt="Showroom Floorplan" data-room-image />
+        <div id="mdcMobileMapPins"></div>
+      </div>
+    </div>
+    <div id="mdcMobileMapPreview" class="mdc-mobile-map-preview"></div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
@@ -509,6 +590,53 @@
         });
 
         requestAnimationFrame(updateCatScrollArrows);
+        renderMobileCategories(displayItems);
+      }
+
+      function renderMobileCategories(displayItems) {
+        var gridEl = document.getElementById('mdcMobileCatGrid');
+        if (!gridEl) return;
+        gridEl.innerHTML = '';
+
+        (displayItems || []).forEach(function (item) {
+          var card = document.createElement('a');
+          card.className = 'mdc-mobile-cat-card';
+          var href = item.url ? safeUrl(item.url) : 'javascript:;';
+          card.href = href;
+          if (/^https?:\/\//i.test(href)) {
+            card.target = '_top';
+          }
+
+          var media = document.createElement('div');
+          media.className = 'mdc-mobile-cat-media';
+
+          if (item.image) {
+            var img = document.createElement('img');
+            img.src = item.image;
+            img.alt = item.name || '';
+            img.loading = 'lazy';
+            media.appendChild(img);
+          } else {
+            var fb = document.createElement('div');
+            fb.className = 'mdc-mobile-cat-fallback';
+            fb.innerHTML = getSvgForCategory(item.name);
+            media.appendChild(fb);
+          }
+
+          var foot = document.createElement('div');
+          foot.className = 'mdc-mobile-cat-foot';
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'text-truncate';
+          nameSpan.textContent = item.name || '';
+          var chev = document.createElement('i');
+          chev.className = 'fas fa-chevron-right';
+          foot.appendChild(nameSpan);
+          foot.appendChild(chev);
+
+          card.appendChild(media);
+          card.appendChild(foot);
+          gridEl.appendChild(card);
+        });
       }
 
       function renderCategoriesOnlyFallback(items) {
@@ -765,6 +893,11 @@
             var alreadyActive = Number(activeNumber) === Number(room.number);
             activeNumber = room.number;
             syncSelectionUi(true);
+            renderMobileMapPreview(room);
+            var isMobileMapOpen = !!containerEl.closest('#mdcMobileMapScreen.open');
+            if (isMobileMapOpen) {
+              return;
+            }
             if (alreadyActive) {
               openRoomGallery(room);
             }
@@ -772,6 +905,208 @@
 
           containerEl.appendChild(btn);
         });
+      }
+
+      function renderMobileMapPreview(room) {
+        var previewEl = document.getElementById('mdcMobileMapPreview');
+        if (!previewEl) return;
+        if (!room) {
+          previewEl.innerHTML = '';
+          previewEl.style.display = 'none';
+          return;
+        }
+        previewEl.style.display = 'flex';
+        var lang = getLang();
+        var styleLabel = normalizeStyleName(room);
+        var roomWord = lang === 'ar' ? 'غرفة' : 'Room';
+        var viewLabel = lang === 'ar' ? 'عرض الغرفة' : 'View room';
+        var subText = roomWord + ' ' + padTwo(room.number) + ' \u00B7 ' + styleLabel;
+
+        previewEl.innerHTML = '';
+        var thumb = document.createElement('img');
+        thumb.src = 'images/' + room.file;
+        thumb.alt = room.alt || styleLabel;
+
+        var info = document.createElement('div');
+        info.className = 'mdc-mobile-map-preview-info';
+
+        var t = document.createElement('div');
+        t.className = 'mdc-mobile-map-preview-title';
+        t.textContent = styleLabel;
+
+        var sub = document.createElement('div');
+        sub.className = 'mdc-mobile-map-preview-sub';
+        sub.textContent = subText;
+
+        var link = document.createElement('span');
+        link.className = 'mdc-mobile-map-preview-link';
+        link.textContent = viewLabel;
+
+        info.appendChild(t);
+        info.appendChild(sub);
+        info.appendChild(link);
+
+        var arrow = document.createElement('i');
+        arrow.className = 'fas fa-arrow-right';
+
+        previewEl.appendChild(thumb);
+        previewEl.appendChild(info);
+        previewEl.appendChild(arrow);
+
+        previewEl.onclick = function () {
+          var mapScreen = document.getElementById('mdcMobileMapScreen');
+          if (mapScreen) mapScreen.classList.remove('open');
+          var roomPanel = document.getElementById('mdcMobileRoomPanel');
+          var catPanel = document.getElementById('mdcMobileCatPanel');
+          var tabRoom = document.getElementById('mdcMobileTabRoom');
+          var tabCat = document.getElementById('mdcMobileTabCat');
+          if (tabRoom && tabCat && roomPanel && catPanel) {
+            tabRoom.classList.add('active');
+            tabRoom.setAttribute('aria-selected', 'true');
+            tabCat.classList.remove('active');
+            tabCat.setAttribute('aria-selected', 'false');
+            roomPanel.classList.add('active');
+            catPanel.classList.remove('active');
+          }
+          renderWorkspace();
+        };
+      }
+
+      function renderMobileWorkspace(tabDefs, visibleRooms) {
+        var pillsEl = document.getElementById('mdcMobileStylePills');
+        var heroEl = document.getElementById('mdcMobileHero');
+        var moreHeadingEl = document.getElementById('mdcMobileMoreHeading');
+        var moreGridEl = document.getElementById('mdcMobileMoreGrid');
+        var mobilePinsEl = document.getElementById('mdcMobileMapPins');
+        if (!pillsEl || !heroEl || !moreGridEl) return;
+
+        var lang = getLang();
+        var titleEl = document.querySelector('h1[data-room-title]');
+        var areaTitle = titleEl ? titleEl.textContent.trim() : (lang === 'ar' ? 'الغرف' : 'Rooms');
+
+        // 1. Style filter pills
+        pillsEl.innerHTML = '';
+        tabDefs.forEach(function (tab) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mdc-mobile-pill' + (activeStyle === tab.key ? ' active' : '');
+          btn.textContent = tab.label;
+          btn.addEventListener('click', function () {
+            activeStyle = tab.key;
+            var filtered = activeStyle === 'all'
+              ? allRooms
+              : allRooms.filter(function (r) { return r.style === activeStyle; });
+            if (filtered.length && !filtered.some(function (r) { return r.number === activeNumber; })) {
+              activeNumber = filtered[0].number;
+            }
+            renderWorkspace();
+          });
+          pillsEl.appendChild(btn);
+        });
+
+        // 2. Hero Room Spotlight
+        var heroRoom = visibleRooms.find(function (r) { return Number(r.number) === Number(activeNumber); }) || visibleRooms[0] || null;
+        heroEl.innerHTML = '';
+        if (heroRoom) {
+          var styleLabel = normalizeStyleName(heroRoom);
+          var roomWord = lang === 'ar' ? 'غرفة' : 'Room';
+          var shopText = lang === 'ar' ? 'تسوق الغرفة' : 'Shop the room';
+          if (heroRoom.itemCount) shopText += ' (' + heroRoom.itemCount + ')';
+
+          var media = document.createElement('div');
+          media.className = 'mdc-mobile-hero-media';
+          var hImg = document.createElement('img');
+          hImg.src = 'images/' + heroRoom.file;
+          hImg.alt = heroRoom.alt || styleLabel;
+          media.appendChild(hImg);
+          media.addEventListener('click', function () { openRoomGallery(heroRoom); });
+
+          var foot = document.createElement('div');
+          foot.className = 'mdc-mobile-hero-foot';
+
+          var info = document.createElement('div');
+          info.className = 'mdc-mobile-hero-info';
+          var hTitle = document.createElement('div');
+          hTitle.className = 'mdc-mobile-hero-title';
+          hTitle.textContent = styleLabel;
+          var hSub = document.createElement('div');
+          hSub.className = 'mdc-mobile-hero-sub';
+          var subStr = roomWord + ' ' + padTwo(heroRoom.number) + ' \u00B7 ' + styleLabel;
+          if (heroRoom.viewsCount > 1) {
+            subStr += ' \u00B7 ' + heroRoom.viewsCount + (lang === 'ar' ? ' صور' : ' photos');
+          }
+          hSub.textContent = subStr;
+          info.appendChild(hTitle);
+          info.appendChild(hSub);
+
+          var cta = document.createElement('button');
+          cta.type = 'button';
+          cta.className = 'mdc-mobile-hero-cta';
+          cta.innerHTML = '<span>' + shopText + '</span> <i class="fas fa-arrow-right"></i>';
+          cta.addEventListener('click', function () { openRoomGallery(heroRoom); });
+
+          foot.appendChild(info);
+          foot.appendChild(cta);
+          heroEl.appendChild(media);
+          heroEl.appendChild(foot);
+        }
+
+        // 3. More <room> 2-column Grid
+        var otherRooms = heroRoom
+          ? visibleRooms.filter(function (r) { return Number(r.number) !== Number(heroRoom.number); })
+          : [];
+        if (moreHeadingEl) {
+          if (otherRooms.length) {
+            moreHeadingEl.style.display = '';
+            moreHeadingEl.textContent = lang === 'ar'
+              ? ('المزيد من ' + areaTitle)
+              : ('More ' + areaTitle.toLowerCase());
+          } else {
+            moreHeadingEl.style.display = 'none';
+          }
+        }
+
+        moreGridEl.innerHTML = '';
+        otherRooms.forEach(function (room) {
+          var card = document.createElement('div');
+          card.className = 'mdc-mobile-mini-card';
+
+          var media = document.createElement('div');
+          media.className = 'mdc-mobile-mini-media';
+          var img = document.createElement('img');
+          img.src = 'images/' + room.file;
+          img.alt = room.alt || normalizeStyleName(room);
+          img.loading = 'lazy';
+          media.appendChild(img);
+
+          var foot = document.createElement('div');
+          foot.className = 'mdc-mobile-mini-foot';
+          var name = document.createElement('span');
+          name.className = 'text-truncate';
+          name.textContent = normalizeStyleName(room) + ' \u00B7 ' + padTwo(room.number);
+          var chev = document.createElement('i');
+          chev.className = 'fas fa-chevron-right';
+          foot.appendChild(name);
+          foot.appendChild(chev);
+
+          card.appendChild(media);
+          card.appendChild(foot);
+          card.addEventListener('click', function () {
+            activeNumber = room.number;
+            renderWorkspace();
+            heroEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+
+          moreGridEl.appendChild(card);
+        });
+
+        // 4. Sync Mobile Fullscreen Store Map Pins + Preview Card
+        var mapBackLabel = document.getElementById('mdcMobileMapBackLabel');
+        var mapSub = document.getElementById('mdcMobileMapSub');
+        if (mapBackLabel) mapBackLabel.textContent = areaTitle;
+        if (mapSub) mapSub.textContent = areaTitle + ' \u00B7 ' + (lang === 'ar' ? 'مخطط الطابق' : 'Floor plan');
+        renderPinsInContainer(mobilePinsEl, visibleRooms);
+        renderMobileMapPreview(heroRoom);
       }
 
       function renderWorkspace() {
@@ -892,7 +1227,61 @@
 
           gridEl.appendChild(card);
         });
+
+        renderMobileWorkspace(tabDefs, visibleRooms);
       }
+
+      // Mobile Tab Switching & Store Map Screen Controls
+      (function initMobileControls() {
+        var tabRoom = document.getElementById('mdcMobileTabRoom');
+        var tabCat = document.getElementById('mdcMobileTabCat');
+        var roomPanel = document.getElementById('mdcMobileRoomPanel');
+        var catPanel = document.getElementById('mdcMobileCatPanel');
+
+        function setMobileTab(which) {
+          var isRoom = which === 'room';
+          if (tabRoom) {
+            tabRoom.classList.toggle('active', isRoom);
+            tabRoom.setAttribute('aria-selected', isRoom ? 'true' : 'false');
+          }
+          if (tabCat) {
+            tabCat.classList.toggle('active', !isRoom);
+            tabCat.setAttribute('aria-selected', !isRoom ? 'true' : 'false');
+          }
+          if (roomPanel) roomPanel.classList.toggle('active', isRoom);
+          if (catPanel) catPanel.classList.toggle('active', !isRoom);
+        }
+
+        if (tabRoom) tabRoom.addEventListener('click', function () { setMobileTab('room'); });
+        if (tabCat) tabCat.addEventListener('click', function () { setMobileTab('cat'); });
+
+        var storeMapBtn = document.getElementById('mdcMobileStoreMapBtn');
+        var mapScreen = document.getElementById('mdcMobileMapScreen');
+        var mapBackBtn = document.getElementById('mdcMobileMapBack');
+        var showroomMapImg = document.getElementById('mdcShowroomMapImg');
+        var mobileMapImg = document.getElementById('mdcMobileMapImg');
+
+        if (storeMapBtn && mapScreen) {
+          storeMapBtn.addEventListener('click', function () {
+            if (showroomMapImg && mobileMapImg) {
+              mobileMapImg.src = showroomMapImg.getAttribute('src');
+              mobileMapImg.alt = showroomMapImg.getAttribute('alt') || 'Showroom Floorplan';
+            }
+            var visibleRooms = activeStyle === 'all'
+              ? allRooms
+              : allRooms.filter(function (r) { return r.style === activeStyle; });
+            renderPinsInContainer(document.getElementById('mdcMobileMapPins'), visibleRooms);
+            var selected = visibleRooms.find(function (r) { return Number(r.number) === Number(activeNumber); }) || visibleRooms[0] || null;
+            renderMobileMapPreview(selected);
+            mapScreen.classList.add('open');
+          });
+        }
+        if (mapBackBtn && mapScreen) {
+          mapBackBtn.addEventListener('click', function () {
+            mapScreen.classList.remove('open');
+          });
+        }
+      })();
 
       // Collapse / Expand Jeddah Showroom Map Panel + Expand Map Modal
       var collapseBtn = document.getElementById('mdcMapCollapseBtn');
