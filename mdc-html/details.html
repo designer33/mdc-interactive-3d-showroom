@@ -377,66 +377,124 @@
         ]
       };
 
-      // Accurate pin coordinates (% of each map image's width/height) positioned over furnished booths
+      var ROOM_CODE_PREFIX = {
+        'living-room': 'L',
+        'living-rooms': 'L',
+        'bedroom': 'B',
+        'bedrooms': 'B',
+        'kids': 'C',
+        'kids-area': 'C',
+        'dining-room': 'D',
+        'dining-rooms': 'D',
+        'workspace': 'O',
+        'workspaces': 'O',
+        'meeting-room': 'O',
+        'children-room': 'W',
+        'who-am-i': 'W'
+      };
+
+      // Exact orange-area booth coordinates (% of each map image's width/height) matching the RS Owner floorplan
       var MAP_PIN_PRESETS = {
         'living-room': [
-          { x: 47, y: 5 },
-          { x: 70, y: 6 },
-          { x: 42, y: 12 },
-          { x: 65, y: 13 },
-          { x: 35, y: 18 },
-          { x: 16, y: 24 },
-          { x: 15, y: 34 },
-          { x: 38, y: 31 },
-          { x: 25, y: 40 },
-          { x: 40, y: 45 },
-          { x: 18, y: 52 },
-          { x: 7,  y: 62 },
-          { x: 31, y: 61 },
-          { x: 33, y: 80 },
-          { x: 24, y: 92 },
-          { x: 84, y: 12 },
-          { x: 54, y: 12 },
-          { x: 22, y: 6 }
+          { x: 90, y: 13 }, // L01
+          { x: 76, y: 13 }, // L02
+          { x: 64, y: 13 }, // L03
+          { x: 54, y: 13 }, // L04
+          { x: 44, y: 13 }, // L05
+          { x: 34, y: 20 }, // L06
+          { x: 44, y: 20 }, // L07
+          { x: 44, y: 25 }, // L08
+          { x: 8,  y: 59 }, // L09
+          { x: 8,  y: 63 }, // L10
+          { x: 8,  y: 68 }, // L11
+          { x: 9,  y: 75 }, // L12
+          { x: 8,  y: 83 }, // L13
+          { x: 8,  y: 88 }, // L14
+          { x: 8,  y: 94 }  // L15
         ],
         'bedroom': [
-          { x: 31, y: 9 },  { x: 43, y: 9 },  { x: 55, y: 9 },  { x: 67, y: 9 },
-          { x: 34, y: 19 }, { x: 46, y: 19 }, { x: 58, y: 19 }, { x: 68, y: 19 },
-          { x: 12, y: 28 }, { x: 24, y: 28 }, { x: 36, y: 28 }, { x: 48, y: 28 }, { x: 66, y: 28 },
-          { x: 8,  y: 38 }, { x: 25, y: 38 }, { x: 39, y: 38 }, { x: 52, y: 38 }, { x: 67, y: 38 },
-          { x: 14, y: 50 }, { x: 28, y: 50 }, { x: 42, y: 50 }, { x: 56, y: 50 }, { x: 68, y: 50 },
-          { x: 8,  y: 63 }, { x: 26, y: 63 }, { x: 40, y: 63 }, { x: 54, y: 63 }, { x: 67, y: 63 },
-          { x: 8,  y: 77 }, { x: 26, y: 77 }, { x: 43, y: 77 }, { x: 58, y: 77 }, { x: 74, y: 77 }, { x: 88, y: 77 },
-          { x: 22, y: 91 }, { x: 40, y: 91 }, { x: 58, y: 91 }, { x: 74, y: 91 }, { x: 92, y: 91 }
+          { x: 93, y: 94 }, // B01
+          { x: 91, y: 85 }, // B02
+          { x: 75, y: 85 }, // B03
+          { x: 60, y: 85 }, // B04
+          { x: 10, y: 92 }, // B05
+          { x: 8,  y: 81 }, // B06
+          { x: 8,  y: 74 }, // B07
+          { x: 27, y: 81 }, // B08
+          { x: 44, y: 81 }, // B09
+          { x: 29, y: 74 }, // B10
+          { x: 47, y: 74 }, // B11
+          { x: 64, y: 74 }, // B12
+          { x: 66, y: 65 }, // B13
+          { x: 48, y: 64 }, // B14
+          { x: 25, y: 64 }, // B15
+          { x: 7,  y: 64 }, // B16
+          { x: 9,  y: 56 }, // B17
+          { x: 27, y: 56 }, // B18
+          { x: 40, y: 56 }, // B19
+          { x: 51, y: 56 }, // B20
+          { x: 66, y: 51 }, // B21
+          { x: 58, y: 48 }, // B22
+          { x: 48, y: 48 }, // B23
+          { x: 28, y: 48 }, // B24
+          { x: 29, y: 41 }, // B25
+          { x: 48, y: 41 }, // B26
+          { x: 66, y: 41 }, // B27
+          { x: 66, y: 32 }, // B28
+          { x: 66, y: 24 }, // B29
+          { x: 65, y: 16 }, // B30
+          { x: 50, y: 15 }, // B31
+          { x: 34, y: 15 }, // B32
+          { x: 59, y: 41 }, // B33
+          { x: 66, y: 58 }, // B34
+          { x: 15, y: 64 }  // B35
         ],
         'kids-area': [
-          { x: 11, y: 12 },
-          { x: 34, y: 10 },
-          { x: 54, y: 10 },
-          { x: 74, y: 10 },
-          { x: 89, y: 10 },
-          { x: 31, y: 34 },
-          { x: 52, y: 60 },
-          { x: 11, y: 45 },
-          { x: 11, y: 78 }
+          { x: 23, y: 75 }, // C01
+          { x: 23, y: 65 }, // C02
+          { x: 23, y: 55 }, // C03
+          { x: 23, y: 45 }, // C04
+          { x: 23, y: 35 }, // C05
+          { x: 23, y: 22 }, // C06
+          { x: 23, y: 92 }, // C07
+          { x: 11, y: 92 }, // C08
+          { x: 6,  y: 76 }, // C09
+          { x: 6,  y: 65 }, // C10
+          { x: 6,  y: 55 }, // C11
+          { x: 6,  y: 45 }, // C12
+          { x: 6,  y: 35 }, // C13
+          { x: 6,  y: 25 }, // C14
+          { x: 6,  y: 15 }, // C15
+          { x: 6,  y: 5  }  // C16
         ],
         'dining-room': [
-          { x: 14, y: 22 }, { x: 32, y: 22 }, { x: 50, y: 22 }, { x: 68, y: 22 },
-          { x: 22, y: 42 }, { x: 42, y: 42 }, { x: 60, y: 42 }, { x: 76, y: 42 },
-          { x: 92, y: 34 }, { x: 92, y: 58 },
-          { x: 8,  y: 84 }, { x: 25, y: 84 }, { x: 42, y: 84 }, { x: 58, y: 84 }, { x: 75, y: 84 }, { x: 90, y: 84 }
+          { x: 6,  y: 82 }, // D01
+          { x: 15, y: 84 }, // D02
+          { x: 25, y: 84 }, // D03
+          { x: 35, y: 84 }, // D04
+          { x: 45, y: 84 }, // D05
+          { x: 55, y: 84 }, // D06
+          { x: 65, y: 84 }, // D07
+          { x: 75, y: 84 }, // D08
+          { x: 84, y: 84 }, // D09
+          { x: 93, y: 75 }, // D10
+          { x: 93, y: 42 }  // D11
         ],
         'workspace': [
-          { x: 46, y: 22 },
-          { x: 78, y: 25 },
-          { x: 28, y: 60 },
-          { x: 78, y: 72 }
+          { x: 76, y: 15 }, // O01
+          { x: 80, y: 28 }, // O02
+          { x: 80, y: 42 }, // O03
+          { x: 80, y: 62 }, // O04
+          { x: 80, y: 78 }, // O05
+          { x: 34, y: 60 }  // O06
         ],
         'meeting-room': [
-          { x: 46, y: 22 },
-          { x: 78, y: 25 },
-          { x: 28, y: 60 },
-          { x: 78, y: 72 }
+          { x: 76, y: 15 }, // O01
+          { x: 80, y: 28 }, // O02
+          { x: 80, y: 42 }, // O03
+          { x: 80, y: 62 }, // O04
+          { x: 80, y: 78 }, // O05
+          { x: 34, y: 60 }  // O06
         ],
         'default': [
           { x: 30, y: 35 },
@@ -472,6 +530,16 @@
 
       function padTwo(n) {
         return n < 10 ? '0' + n : String(n);
+      }
+
+      function formatRoomCode(num) {
+        var prefix = ROOM_CODE_PREFIX[roomId] || ROOM_CODE_PREFIX[roomSlug] || '';
+        return prefix + padTwo(num);
+      }
+
+      function getRoomBadgeText(room) {
+        if (room && room.code) return room.code;
+        return formatRoomCode(room ? room.number : 1);
       }
 
       function getSvgForCategory(name) {
@@ -754,6 +822,7 @@
           return FALLBACK_STYLE_ROOMS.map(function (r) {
             return {
               number: r.number,
+              code: formatRoomCode(r.number),
               style: r.style,
               styleEn: r.styleEn,
               styleAr: r.styleAr,
@@ -815,9 +884,10 @@
           if (a.sortNum !== b.sortNum) return a.sortNum - b.sortNum;
           return String(a.style).localeCompare(String(b.style));
         });
-        // Assign unique sequential display numbers (01, 02, ...) for map pins & room cards
+        // Assign unique sequential display numbers and room codes (L01, B01, C01, D01, O01...)
         list.forEach(function (item, idx) {
           item.number = idx + 1;
+          item.code = formatRoomCode(item.number);
         });
         return list;
       }
@@ -884,8 +954,9 @@
           btn.dataset.num = String(room.number);
           btn.style.left = pos.x + '%';
           btn.style.top = pos.y + '%';
-          btn.textContent = padTwo(room.number);
-          btn.title = padTwo(room.number) + ' · ' + normalizeStyleName(room);
+          var codeText = getRoomBadgeText(room);
+          btn.textContent = codeText;
+          btn.title = codeText + ' · ' + normalizeStyleName(room);
           btn.setAttribute('aria-label', btn.title);
 
           btn.addEventListener('click', function (ev) {
@@ -920,7 +991,8 @@
         var styleLabel = normalizeStyleName(room);
         var roomWord = lang === 'ar' ? 'غرفة' : 'Room';
         var viewLabel = lang === 'ar' ? 'عرض الغرفة' : 'View room';
-        var subText = roomWord + ' ' + padTwo(room.number) + ' \u00B7 ' + styleLabel;
+        var codeText = getRoomBadgeText(room);
+        var subText = roomWord + ' ' + codeText + ' \u00B7 ' + styleLabel;
 
         previewEl.innerHTML = '';
         var thumb = document.createElement('img');
@@ -1018,7 +1090,11 @@
           var hImg = document.createElement('img');
           hImg.src = 'images/' + heroRoom.file;
           hImg.alt = heroRoom.alt || styleLabel;
+          var heroBadge = document.createElement('span');
+          heroBadge.className = 'mdc-room-num';
+          heroBadge.textContent = getRoomBadgeText(heroRoom);
           media.appendChild(hImg);
+          media.appendChild(heroBadge);
           media.addEventListener('click', function () { openRoomGallery(heroRoom); });
 
           var foot = document.createElement('div');
@@ -1031,7 +1107,7 @@
           hTitle.textContent = styleLabel;
           var hSub = document.createElement('div');
           hSub.className = 'mdc-mobile-hero-sub';
-          var subStr = roomWord + ' ' + padTwo(heroRoom.number) + ' \u00B7 ' + styleLabel;
+          var subStr = roomWord + ' ' + getRoomBadgeText(heroRoom) + ' \u00B7 ' + styleLabel;
           if (heroRoom.viewsCount > 1) {
             subStr += ' \u00B7 ' + heroRoom.viewsCount + (lang === 'ar' ? ' صور' : ' photos');
           }
@@ -1077,13 +1153,17 @@
           img.src = 'images/' + room.file;
           img.alt = room.alt || normalizeStyleName(room);
           img.loading = 'lazy';
+          var mBadge = document.createElement('span');
+          mBadge.className = 'mdc-room-num';
+          mBadge.textContent = getRoomBadgeText(room);
           media.appendChild(img);
+          media.appendChild(mBadge);
 
           var foot = document.createElement('div');
           foot.className = 'mdc-mobile-mini-foot';
           var name = document.createElement('span');
           name.className = 'text-truncate';
-          name.textContent = normalizeStyleName(room) + ' \u00B7 ' + padTwo(room.number);
+          name.textContent = normalizeStyleName(room) + ' \u00B7 ' + getRoomBadgeText(room);
           var chev = document.createElement('i');
           chev.className = 'fas fa-chevron-right';
           foot.appendChild(name);
@@ -1183,7 +1263,7 @@
 
           var numBadge = document.createElement('span');
           numBadge.className = 'mdc-room-num';
-          numBadge.textContent = padTwo(room.number);
+          numBadge.textContent = getRoomBadgeText(room);
 
           media.appendChild(img);
           media.appendChild(numBadge);
