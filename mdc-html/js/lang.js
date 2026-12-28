@@ -62,6 +62,15 @@
       breadcrumb_store: 'Store Layout',
       back_to_showroom: 'Back to Showroom',
       details_products_title: 'Area Categories',
+      shop_by_category: 'Shop by category',
+      view_all: 'View all',
+      jeddah_showroom: 'Jeddah showroom',
+      expand_map: 'Expand map',
+      collapse_map: 'Collapse map',
+      close_map: 'Close',
+      explore_rooms: 'Explore rooms',
+      filter_all: 'All',
+      shop_the_room: 'Shop the room',
       product_fancy_chair: 'Fancy Chair',
       product_classic_sofa: 'Classic Sofa',
       product_antique_chair: 'Antique Chair',
@@ -70,8 +79,8 @@
       product_wooden_sidetable: 'Wooden Sidetable',
       details_settings_title: 'Showroom',
       style_art_deco: 'Art Deco',
-      style_modern: 'Modern Style',
-      style_classic: 'Classic Style'
+      style_modern: 'Modern',
+      style_classic: 'Classic'
     },
     ar: {
       page_title_home: 'MDC - مفروشات المنزل',
@@ -96,6 +105,15 @@
       breadcrumb_store: 'مخطط المعرض',
       back_to_showroom: 'العودة إلى المعرض',
       details_products_title: 'فئات المنطقة',
+      shop_by_category: 'تسوق حسب الفئة',
+      view_all: 'عرض الكل',
+      jeddah_showroom: 'معرض جدة',
+      expand_map: 'تكبير الخريطة',
+      collapse_map: 'طي الخريطة',
+      close_map: 'إغلاق',
+      explore_rooms: 'استكشف الغرف',
+      filter_all: 'الكل',
+      shop_the_room: 'تسوق الغرفة',
       product_fancy_chair: 'كرسي أنيق',
       product_classic_sofa: 'كنبة كلاسيكية',
       product_antique_chair: 'كرسي أنتيك',
@@ -104,8 +122,8 @@
       product_wooden_sidetable: 'طاولة جانبية خشبية',
       details_settings_title: 'المعرض',
       style_art_deco: 'آرت ديكو',
-      style_modern: 'النمط العصري',
-      style_classic: 'النمط الكلاسيكي'
+      style_modern: 'مودرن',
+      style_classic: 'كلاسيك'
     }
   };
 

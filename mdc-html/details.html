@@ -41,7 +41,7 @@
   </script>
 </head>
 
-<body>
+<body class="mdc-details-page">
 
   <div class="top-bar bg-dark text-white py-2 text-center">
     <div class="container">
@@ -69,7 +69,7 @@
         aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav mx-auto mb-2 mb-lg-0 py-2 py-md-0">
-          <li class="nav-item my-2 my-lg-0 mx-0 mx-md-3"><a class="nav-link" href="javascript:;"
+          <li class="nav-item my-2 my-lg-0 mx-0 mx-md-3"><a class="nav-link active" href="gallery.html"
               data-i18n="nav_gallery">Gallery</a></li>
           <li class="nav-item my-2 my-lg-0 mx-0 mx-md-3"><a class="nav-link" href="javascript:;"
               data-i18n="nav_categories">Categories</a></li>
@@ -96,237 +96,129 @@
   </div>
 
   <div class="container">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-      <h1 class="h2 text-black fw-bold py-3 mb-0" data-room-title>Living Rooms</h1>
+    <ul class="d-flex gap-2 mt-4 mb-1 breadcrumb">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><span>/</span></li>
+      <li><a href="gallery.html" data-i18n="nav_gallery">Gallery</a></li>
+      <li><span>/</span></li>
+      <li><a data-room-title>Living Rooms</a></li>
+    </ul>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 py-2">
+      <h1 class="mdc-details-title mb-0" data-room-title>Living Rooms</h1>
       <button type="button" id="embedBackBtn"
-        class="btn btn-outline-dark rounded-pill px-4 py-2 d-none align-items-center gap-2 my-3 mdc-embed-back-btn">
+        class="btn btn-outline-dark rounded-pill px-4 py-2 d-none align-items-center gap-2 my-1 mdc-embed-back-btn">
         <i class="fas fa-arrow-left mdc-embed-back-icon"></i>
         <span data-i18n="back_to_showroom">Back to Showroom</span>
       </button>
-      <ul class="d-flex gap-1 my-4 breadcrumb">
-        <li><a href="index.html" class="" data-i18n="nav_home">Home</a></li>
-        <li><span>›</span></li>
-        <li><a href="index.html#storeLayout" class="" data-i18n="breadcrumb_store">Store Layout</a></li>
-        <li><span>›</span></li>
-        <li><a class="" data-room-title>Living Rooms</a></li>
-      </ul>
     </div>
   </div>
 
-  <section class="room-detail py-4">
+  <section class="room-detail py-3">
     <div class="container">
-      <div class="row alin-items-stretch">
-        <div class="col-lg-3 col-md-4 my-4 mdc-col-categories">
-          <div class="h-100 products-box bg-white rounded-4 overflow-hidden max-height-690">
-            <div class="product-box-header header1 px-4 py-3 text-center text-black">
-              <h2 class="h5 fw-bold" data-i18n="details_products_title">Area Categories</h2>
+
+      <!-- Main Showroom Details View (100% matching reference layout) -->
+      <div class="mdc-showroom-split-view">
+        <!-- Top Horizontal Shop by Category Bar (Area Categories) -->
+        <div class="mdc-cat-strip">
+          <span class="mdc-cat-strip-label" data-i18n="shop_by_category">Shop by category</span>
+          <div id="mdcCatStripList" class="mdc-cat-strip-list"></div>
+          <a id="mdcCatViewAll" href="javascript:;" class="mdc-cat-viewall">
+            <span data-i18n="view_all">View all</span>
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        </div>
+
+        <!-- Two-Column Workspace: Left Map + Pins, Right Explore Rooms Grid -->
+        <div class="mdc-showroom-split">
+          <!-- Left: Jeddah Showroom Floorplan Map with Numbered Pins -->
+          <div class="mdc-map-col">
+            <div class="mdc-section-bar">
+              <h2 class="mdc-section-heading" data-i18n="jeddah_showroom">Jeddah showroom</h2>
+              <button type="button" id="mdcMapCollapseBtn" class="mdc-map-collapse-btn"
+                aria-label="Toggle showroom map" aria-expanded="true">
+                <i class="fas fa-chevron-up"></i>
+              </button>
             </div>
-            <div class="p-4">
-              <div class="scrollable-y">
-                <div class="row">
-                </div>
+            <div id="mdcMapCard" class="mdc-map-card">
+              <div id="mdcMapStage" class="mdc-map-stage" dir="ltr">
+                <img id="mdcShowroomMapImg" src="images/living-room.jpeg" alt="Showroom Floorplan" data-room-image />
+                <div id="mdcMapPins"></div>
               </div>
+              <button type="button" id="mdcExpandMapBtn" class="mdc-expand-map-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+                <span data-i18n="expand_map">Expand map</span>
+              </button>
             </div>
           </div>
+
+          <!-- Right: Explore Rooms Header + Style Filter Tabs + 2-Column Room Cards -->
+          <div class="mdc-rooms-col">
+            <div class="mdc-section-bar">
+              <h2 class="mdc-section-heading" data-i18n="explore_rooms">Explore rooms</h2>
+              <div id="mdcStyleTabs" class="mdc-style-tabs"></div>
+            </div>
+            <div id="mdcExploreGrid" class="mdc-explore-grid"></div>
+          </div>
         </div>
-        <div class="col-lg-6 col-md-4 my-4 mdc-col-preview">
-          <img src="images/map.png" alt="Room Preview" data-room-image
-            class="img-fluid rounded-4 w-100 max-height-690 object-fit-contain bg-ccc p-4" />
-        </div>
-        <div class="col-lg-3 col-md-4 my-4 mdc-col-showroom">
+      </div>
+
+      <!-- Categories-Only Mode Fallback (for non-showroom categories like Home Decor, Lighting, etc.) -->
+      <div class="row mdc-categories-only-fallback">
+        <div class="col-12 my-3 mdc-col-categories">
           <div class="h-100 products-box bg-white rounded-4 overflow-hidden max-height-690">
-            <div class="product-box-header header2 px-4 py-3 text-center text-black">
-              <h2 class="h5 fw-bold" data-i18n="details_settings_title">Showroom</h2>
-            </div>
-            <div class="style-types p-4 border-bottom pb-0">
-              <h3 class="h6 fw-bold mt-2" data-i18n="style_art_deco">Art Deco</h3>
-              <div class="scrollable-x pt-3 pb-5 d-flex gap-3">
-                <a href="javascript:;" class="position-relative overflow-hidden rounded-2 d-block">
-                  <img src="images/art-deco1.png" alt="Art Deco 1" class="img-fluid rounded-2 w-100" />
-                  <span
-                    class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
-                    <i class="fas fa-check-circle text-primary transition fs-5"></i>
-                  </span>
-                </a>
-                <a href="javascript:;" class="position-relative overflow-hidden rounded-2 d-block">
-                  <img src="images/art-deco2.png" alt="Art Deco 2" class="img-fluid rounded-2 w-100" />
-                  <span
-                    class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
-                    <i class="fas fa-check-circle text-primary transition fs-5"></i>
-                  </span>
-                </a>
-                <a href="javascript:;" class="position-relative overflow-hidden rounded-2 d-block">
-                  <img src="images/art-deco3.png" alt="Art Deco 3" class="img-fluid rounded-2 w-100" />
-                  <span
-                    class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
-                    <i class="fas fa-check-circle text-primary transition fs-5"></i>
-                  </span>
-                </a>
-                <a href="javascript:;" data-default-extra="1"
-                  class="position-relative overflow-hidden rounded-2 d-block">
-                  <img src="images/art-deco1.png" alt="Art Deco 1" class="img-fluid rounded-2 w-100" />
-                  <span
-                    class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
-                    <i class="fas fa-check-circle text-primary transition fs-5"></i>
-                  </span>
-                </a>
-              </div>
-            </div>
-            <div class="style-types p-4 border-bottom pb-0">
-              <h3 class="h6 fw-bold mt-2" data-i18n="style_modern">Modern Style</h3>
-              <div class="scrollable-x pt-3 pb-5 d-flex gap-3">
-                <a href="javascript:;" class="position-relative overflow-hidden rounded-2 d-block">
-                  <img src="images/modern1.png" alt="Modern 1" class="img-fluid rounded-2 w-100" />
-                  <span
-                    class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
-                    <i class="fas fa-check-circle text-primary transition fs-5"></i>
-                  </span>
-                </a>
-                <a href="javascript:;" class="position-relative overflow-hidden rounded-2 d-block">
-                  <img src="images/modern2.png" alt="Modern 2" class="img-fluid rounded-2 w-100" />
-                  <span
-                    class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
-                    <i class="fas fa-check-circle text-primary transition fs-5"></i>
-                  </span>
-                </a>
-                <a href="javascript:;" class="position-relative overflow-hidden rounded-2 d-block">
-                  <img src="images/modern3.png" alt="Modern 3" class="img-fluid rounded-2 w-100" />
-                  <span
-                    class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
-                    <i class="fas fa-check-circle text-primary transition fs-5"></i>
-                  </span>
-                </a>
-                <a href="javascript:;" data-default-extra="1"
-                  class="position-relative overflow-hidden rounded-2 d-block">
-                  <img src="images/modern1.png" alt="Modern 4" class="img-fluid rounded-2 w-100" />
-                  <span
-                    class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
-                    <i class="fas fa-check-circle text-primary transition fs-5"></i>
-                  </span>
-                </a>
-              </div>
-            </div>
-            <div class="style-types p-4 border-bottom pb-0">
-              <h3 class="h6 fw-bold mt-2" data-i18n="style_classic">Classic Style</h3>
-              <div class="scrollable-x pt-3 pb-5 d-flex gap-3">
-                <a href="javascript:;" class="position-relative overflow-hidden rounded-2 d-block">
-                  <img src="images/classic1.png" alt="Classic 1" class="img-fluid rounded-2 w-100" />
-                  <span
-                    class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
-                    <i class="fas fa-check-circle text-primary transition fs-5"></i>
-                  </span>
-                </a>
-                <a href="javascript:;" class="position-relative overflow-hidden rounded-2 d-block">
-                  <img src="images/classic2.png" alt="Classic 2" class="img-fluid rounded-2 w-100" />
-                  <span
-                    class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
-                    <i class="fas fa-check-circle text-primary transition fs-5"></i>
-                  </span>
-                </a>
-                <a href="javascript:;" class="position-relative overflow-hidden rounded-2 d-block">
-                  <img src="images/classic3.png" alt="Classic 3" class="img-fluid rounded-2 w-100" />
-                  <span
-                    class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
-                    <i class="fas fa-check-circle text-primary transition fs-5"></i>
-                  </span>
-                </a>
-                <a href="javascript:;" data-default-extra="1"
-                  class="position-relative overflow-hidden rounded-2 d-block">
-                  <img src="images/classic1.png" alt="Classic 4" class="img-fluid rounded-2 w-100" />
-                  <span
-                    class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50">
-                    <i class="fas fa-check-circle text-primary transition fs-5"></i>
-                  </span>
-                </a>
+            <div class="p-3">
+              <div class="scrollable-y">
+                <div class="row"></div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
     </div>
   </section>
+
+  <!-- Expanded Map Modal -->
+  <div id="mdcMapModal" class="mdc-map-modal" role="dialog" aria-modal="true" aria-labelledby="mdcMapModalTitle">
+    <div class="mdc-map-modal-dialog">
+      <div class="mdc-map-modal-head">
+        <h3 id="mdcMapModalTitle" class="h6 mb-0 fw-bold" data-i18n="jeddah_showroom">Jeddah showroom</h3>
+        <button type="button" id="mdcMapModalClose" class="btn btn-sm btn-outline-secondary rounded-circle"
+          style="width:32px;height:32px;padding:0;line-height:1;" aria-label="Close">&times;</button>
+      </div>
+      <div class="mdc-map-modal-body">
+        <div id="mdcMapModalStage" class="mdc-map-stage" dir="ltr">
+          <img id="mdcMapModalImg" src="images/living-room.jpeg" alt="Showroom Floorplan" />
+          <div id="mdcMapModalPins"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/lang.js"></script>
 
   <script>
     (function () {
-      // Only run inside the Salla iframe
-      if (window.parent === window) return;
+      var params = new URLSearchParams(window.location.search);
+      var roomId = (params.get('room') || 'living-room').toLowerCase();
 
-      var room = new URLSearchParams(window.location.search).get('room');
+      var ROOM_CATEGORY_IDS = {
+        'living-room': 1878813399,
+        'dining-room': 1393759453,
+        'bedroom': 2126861023,
+        'hallway': 585164076,
+        'outdoor': 2093810733,
+        'kids': 410468911,
+        'kids-area': 410468911,
+        'workspace': 1784439080,
+        'meeting-room': 1784439080,
+        'commercial-space': 369602346
+      };
 
-      function safeUrl(url) {
-        return /^https?:\/\//i.test(url || '') ? url : '#';
-      }
-
-      function render(items) {
-        var row = document.querySelector('.products-box .scrollable-y .row');
-        if (!row) {
-          console.warn('MDC details: product list container not found');
-          return;
-        }
-        row.textContent = '';
-        if (!items || !items.length) return;
-
-        items.forEach(function (item) {
-          var col = document.createElement('div');
-          col.className = 'col-6';
-
-          var link = document.createElement('a');
-          link.href = safeUrl(item.url);
-          link.target = '_top'; // open in the store page, not inside the iframe
-          link.className = 'd-block text-decoration-none';
-
-          var box = document.createElement('div');
-          box.className = 'pro-in-box overflow-hidden position-relative rounded-1 p-3 transition d-flex align-items-center justify-content-center tranistion';
-
-          if (item.image) {
-            var img = document.createElement('img');
-            img.src = item.image;
-            img.alt = item.name || '';
-            img.loading = 'lazy';
-            img.className = 'img-fluid';
-            box.appendChild(img);
-          }
-
-          var label = document.createElement('span');
-          label.className = 'bg-primary tranistion position-absolute rounded-bottom-1 text-white text-center p-1 fw-medium bottom-0 start-0 end-0';
-          label.textContent = item.name || '';
-          box.appendChild(label);
-
-          link.appendChild(box);
-          col.appendChild(link);
-          row.appendChild(col);
-        });
-      }
-
-      window.addEventListener('message', function (event) {
-        if (event.source !== window.parent) return;
-        var data = event.data;
-        if (!data || data.type !== 'MDC_ROOM_PRODUCTS') return;
-        console.log('MDC details: received ' + (data.items || []).length + ' items');
-        render(data.items);
-      });
-
-      function requestItems() {
-        var titleEl = document.querySelector('h1[data-room-title]');
-        window.parent.postMessage({
-          type: 'MDC_ROOM_PRODUCTS_REQUEST',
-          roomId: room,
-          roomTitle: titleEl ? titleEl.textContent.trim() : ''
-        }, '*');
-      }
-
-      // The title is filled in by lang.js, so ask after the page has loaded, then once more
-      window.addEventListener('load', function () {
-        requestItems();
-        setTimeout(requestItems, 1000);
-      });
-    })();
-  </script>
-
-  <script>
-    (function () {
       var ROOM_GALLERY_SLUGS = {
         'living-room': 'living-rooms',
         'bedroom': 'bedrooms',
@@ -353,96 +245,716 @@
         'who-am-i': ['who-am-i', 'children-room']
       };
 
-      var STYLE_MAP = {
-        style_art_deco: 'art-deco',
-        style_modern: 'modern',
-        style_classic: 'classic'
+      var DEFAULT_CATEGORIES_BY_ROOM = {
+        'living-room': [
+          { en: 'Sofas', ar: 'كنب' },
+          { en: 'Armchairs', ar: 'كراسي بذراعين' },
+          { en: 'Coffee tables', ar: 'طاولات قهوة' },
+          { en: 'TV units', ar: 'وحدات تلفزيون' },
+          { en: 'Rugs', ar: 'سجاد' },
+          { en: 'Lighting', ar: 'إضاءة' }
+        ],
+        'bedroom': [
+          { en: 'Beds', ar: 'أسرّة' },
+          { en: 'Mattresses', ar: 'مراتب' },
+          { en: 'Nightstands', ar: 'طاولات جانبية' },
+          { en: 'Wardrobes', ar: 'خزائن' },
+          { en: 'Dressers', ar: 'طاولات تسريحة' },
+          { en: 'Mirrors', ar: 'مرايا' }
+        ],
+        'dining-room': [
+          { en: 'Dining tables', ar: 'طاولات طعام' },
+          { en: 'Dining chairs', ar: 'كراسي طعام' },
+          { en: 'Sideboards', ar: 'بوفيهات' },
+          { en: 'Tableware', ar: 'أدوات مائدة' },
+          { en: 'Lighting', ar: 'إضاءة' }
+        ],
+        'kids-area': [
+          { en: 'Kids beds', ar: 'أسرّة أطفال' },
+          { en: 'Study desks', ar: 'مكاتب دراسة' },
+          { en: 'Storage', ar: 'تخزين' },
+          { en: 'Kids chairs', ar: 'كراسي أطفال' },
+          { en: 'Rugs', ar: 'سجاد' }
+        ],
+        'workspace': [
+          { en: 'Desks', ar: 'مكاتب' },
+          { en: 'Office chairs', ar: 'كراسي مكتب' },
+          { en: 'Meeting tables', ar: 'طاولات اجتماعات' },
+          { en: 'Shelving', ar: 'رفوف' },
+          { en: 'Lighting', ar: 'إضاءة' }
+        ],
+        'meeting-room': [
+          { en: 'Desks', ar: 'مكاتب' },
+          { en: 'Office chairs', ar: 'كراسي مكتب' },
+          { en: 'Meeting tables', ar: 'طاولات اجتماعات' },
+          { en: 'Shelving', ar: 'رفوف' },
+          { en: 'Lighting', ar: 'إضاءة' }
+        ]
       };
 
-      var params = new URLSearchParams(window.location.search);
-      var roomId = (params.get('room') || 'living-room').toLowerCase();
+      // Accurate pin coordinates (% of each map image's width/height) positioned over furnished booths
+      var MAP_PIN_PRESETS = {
+        'living-room': [
+          { x: 47, y: 5 },
+          { x: 70, y: 6 },
+          { x: 42, y: 12 },
+          { x: 65, y: 13 },
+          { x: 35, y: 18 },
+          { x: 16, y: 24 },
+          { x: 15, y: 34 },
+          { x: 38, y: 31 },
+          { x: 25, y: 40 },
+          { x: 40, y: 45 },
+          { x: 18, y: 52 },
+          { x: 7,  y: 62 },
+          { x: 31, y: 61 },
+          { x: 33, y: 80 },
+          { x: 24, y: 92 }
+        ],
+        'bedroom': [
+          { x: 42, y: 9 },
+          { x: 32, y: 21 },
+          { x: 66, y: 22 },
+          { x: 28, y: 36 },
+          { x: 65, y: 39 },
+          { x: 46, y: 53 },
+          { x: 26, y: 67 },
+          { x: 60, y: 74 },
+          { x: 45, y: 89 }
+        ],
+        'kids-area': [
+          { x: 32, y: 12 },
+          { x: 72, y: 12 },
+          { x: 31, y: 34 },
+          { x: 52, y: 28 },
+          { x: 52, y: 61 },
+          { x: 10, y: 52 }
+        ],
+        'dining-room': [
+          { x: 26, y: 35 },
+          { x: 58, y: 35 },
+          { x: 38, y: 84 },
+          { x: 72, y: 84 },
+          { x: 92, y: 52 }
+        ],
+        'workspace': [
+          { x: 46, y: 22 },
+          { x: 78, y: 25 },
+          { x: 28, y: 60 },
+          { x: 78, y: 72 }
+        ],
+        'meeting-room': [
+          { x: 46, y: 22 },
+          { x: 78, y: 25 },
+          { x: 28, y: 60 },
+          { x: 78, y: 72 }
+        ],
+        'default': [
+          { x: 30, y: 35 },
+          { x: 65, y: 30 },
+          { x: 35, y: 65 },
+          { x: 68, y: 68 }
+        ]
+      };
+
+      var FALLBACK_STYLE_ROOMS = [
+        { number: 1, style: 'modern', styleEn: 'Modern', styleAr: 'مودرن', file: 'modern1.png', alt: 'Modern Style' },
+        { number: 2, style: 'art-deco', styleEn: 'Art Deco', styleAr: 'آرت ديكو', file: 'art-deco1.png', alt: 'Art Deco' },
+        { number: 3, style: 'classic', styleEn: 'Classic', styleAr: 'كلاسيك', file: 'classic1.png', alt: 'Classic Style' }
+      ];
+
+      var initialParamLang = params.get('lang');
+      var explicitLang = null;
+
+      function getLang() {
+        if (explicitLang === 'ar' || explicitLang === 'en') return explicitLang;
+        if (document.documentElement.lang === 'ar' || document.documentElement.lang === 'en') {
+          if (initialParamLang === 'ar' && document.documentElement.lang === 'en' && document.readyState === 'loading') {
+            return 'ar';
+          }
+          return document.documentElement.lang;
+        }
+        return initialParamLang === 'ar' ? 'ar' : 'en';
+      }
+
+      function safeUrl(url) {
+        return /^https?:\/\//i.test(url || '') ? url : '#';
+      }
+
+      function padTwo(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function getSvgForCategory(name) {
+        var n = String(name || '').toLowerCase();
+        var attrs = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+
+        if (/armchair|reclin|relax|استرخاء|بذراعين/.test(n)) {
+          return '<svg ' + attrs + '><path d="M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M4 10h2v7h12v-7h2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7Z"/><path d="M6 19v2M18 19v2"/></svg>';
+        }
+        if (/sofa|couch|sectional|corner|knb|كنب|صوفا|أريكة|مقعد|عثمان|مساند/.test(n)) {
+          return '<svg ' + attrs + '><path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 11h3v6h14v-6h3v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5Z"/><path d="M5 14h14M6 18v2M18 18v2"/></svg>';
+        }
+        if (/tv|media|unit|console|تلفزيون|كونسول|بوفيه|sideboard/.test(n)) {
+          return '<svg ' + attrs + '><rect x="5" y="4" width="14" height="8" rx="1"/><path d="M3 15h18v4H3zM8 15v4M16 15v4M5 19v2M19 19v2"/></svg>';
+        }
+        if (/coffee|side table|nesting|dining table|desk|table|طاولة|مكتب|قهوة|جانبية/.test(n)) {
+          return '<svg ' + attrs + '><ellipse cx="12" cy="8" rx="9" ry="3.5"/><path d="M6 11v7M18 11v7M12 11.5V19"/></svg>';
+        }
+        if (/rug|carpet|mat|سجاد|موكيت/.test(n)) {
+          return '<svg ' + attrs + '><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M2 8h2M2 12h2M2 16h2M20 8h2M20 12h2M20 16h2M8 9h8v6H8z"/></svg>';
+        }
+        if (/light|lamp|chandelier|إضاءة|إنارة|مصباح|ثريا/.test(n)) {
+          return '<svg ' + attrs + '><path d="M12 3v3"/><path d="M6 15l3-9h6l3 9H6Z"/><path d="M10 15a2 2 0 0 0 4 0"/></svg>';
+        }
+        if (/bed|mattress|سرير|أسرّة|مرتب/.test(n)) {
+          return '<svg ' + attrs + '><path d="M3 7v11M21 11v7M3 14h18M7 10h4v4H7zM12 10h8a1 1 0 0 1 1 1v3H12z"/></svg>';
+        }
+        if (/wardrobe|cabinet|chest|dresser|storage|shelf|خزانة|خزائن|أدراج|تسريحة|تخزين|رفوف/.test(n)) {
+          return '<svg ' + attrs + '><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18M9 11v2M15 11v2"/></svg>';
+        }
+        if (/mirror|مرآة|مرايا/.test(n)) {
+          return '<svg ' + attrs + '><rect x="7" y="3" width="10" height="16" rx="5"/><path d="M10 7l-1.5 2M13 6.5l-3 4M9 21h6"/></svg>';
+        }
+        if (/chair|stool|bench|كرسي|كراسي|مقاعد/.test(n)) {
+          return '<svg ' + attrs + '><path d="M7 4v9h10V4M7 13l-1 7M17 13l1 7M7 16h10"/></svg>';
+        }
+        return '<svg ' + attrs + '><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>';
+      }
+
+      /* ---------- Top Shop by Category Strip & Categories-Only Fallback ---------- */
+      var lastSallaItems = null;
+      var lastSallaRoomUrl = '';
+
+      function resolveViewAllUrl() {
+        if (lastSallaRoomUrl) return safeUrl(lastSallaRoomUrl);
+        var catId = ROOM_CATEGORY_IDS[roomId];
+        var lang = getLang();
+        if (catId && document.referrer) {
+          try {
+            var ref = new URL(document.referrer);
+            var host = ref.hostname.toLowerCase();
+            var segs = ref.pathname.split('/').filter(Boolean);
+            var root = ref.origin;
+            if ((host === 'salla.sa' || host.slice(-9) === '.salla.sa') && segs[0] && !/^(en|ar|redirect|gallery|pages|-|store)$/i.test(segs[0])) {
+              root += '/' + segs[0];
+            }
+            return root + '/' + lang + '/redirect/categories/' + catId;
+          } catch (e) { }
+        }
+        return '#';
+      }
+
+      function renderCategoryStrip(items) {
+        var listEl = document.getElementById('mdcCatStripList');
+        var viewAllEl = document.getElementById('mdcCatViewAll');
+        if (!listEl) return;
+
+        var lang = getLang();
+        var displayItems = (items && items.length)
+          ? items
+          : (DEFAULT_CATEGORIES_BY_ROOM[roomId] || DEFAULT_CATEGORIES_BY_ROOM['living-room']).map(function (c) {
+              return { name: lang === 'ar' ? c.ar : c.en, url: '' };
+            });
+
+        listEl.innerHTML = '';
+        displayItems.forEach(function (item) {
+          var chip = document.createElement('a');
+          chip.className = 'mdc-cat-chip';
+          var href = item.url ? safeUrl(item.url) : 'javascript:;';
+          chip.href = href;
+          if (/^https?:\/\//i.test(href)) {
+            chip.target = '_top';
+          }
+
+          var iconSpan = document.createElement('span');
+          iconSpan.className = 'mdc-cat-chip-icon';
+          iconSpan.innerHTML = getSvgForCategory(item.name);
+
+          var labelSpan = document.createElement('span');
+          labelSpan.textContent = item.name || '';
+
+          chip.appendChild(iconSpan);
+          chip.appendChild(labelSpan);
+          listEl.appendChild(chip);
+        });
+
+        if (viewAllEl) {
+          var allUrl = resolveViewAllUrl();
+          if (allUrl && allUrl !== '#') {
+            viewAllEl.href = allUrl;
+            viewAllEl.target = '_top';
+            viewAllEl.onclick = null;
+          } else {
+            viewAllEl.href = 'javascript:;';
+            viewAllEl.removeAttribute('target');
+            viewAllEl.onclick = function (e) {
+              e.preventDefault();
+              var roomSlug = ROOM_GALLERY_SLUGS[roomId] || roomId;
+              if (window.MDCGalleryUrl) {
+                window.MDCGalleryUrl.navigate(roomId, roomSlug, '', getLang(), false);
+              }
+            };
+          }
+        }
+      }
+
+      function renderCategoriesOnlyFallback(items) {
+        var row = document.querySelector('.mdc-categories-only-fallback .row');
+        if (!row) return;
+        row.textContent = '';
+        if (!items || !items.length) return;
+
+        items.forEach(function (item) {
+          var col = document.createElement('div');
+          col.className = 'col-6';
+
+          var link = document.createElement('a');
+          link.href = safeUrl(item.url);
+          link.target = '_top';
+          link.className = 'd-block text-decoration-none';
+
+          var box = document.createElement('div');
+          box.className = 'pro-in-box overflow-hidden position-relative rounded-1 p-3 transition d-flex align-items-center justify-content-center';
+
+          if (item.image) {
+            var img = document.createElement('img');
+            img.src = item.image;
+            img.alt = item.name || '';
+            img.loading = 'lazy';
+            img.className = 'img-fluid';
+            box.appendChild(img);
+          }
+
+          var label = document.createElement('span');
+          label.className = 'bg-primary transition position-absolute rounded-bottom-1 text-white text-center p-1 fw-medium bottom-0 start-0 end-0';
+          label.textContent = item.name || '';
+          box.appendChild(label);
+
+          link.appendChild(box);
+          col.appendChild(link);
+          row.appendChild(col);
+        });
+      }
+
+      // Render initial defaults immediately, then update live when Salla replies
+      renderCategoryStrip(null);
+
+      if (window.parent !== window) {
+        window.addEventListener('message', function (event) {
+          if (event.source !== window.parent) return;
+          var data = event.data;
+          if (!data || data.type !== 'MDC_ROOM_PRODUCTS') return;
+          lastSallaItems = data.items || [];
+          lastSallaRoomUrl = data.roomUrl || '';
+          if (document.documentElement.classList.contains('categories-only-mode')) {
+            renderCategoriesOnlyFallback(lastSallaItems);
+          } else {
+            renderCategoryStrip(lastSallaItems);
+          }
+        });
+
+        function requestItems() {
+          var titleEl = document.querySelector('h1[data-room-title]');
+          window.parent.postMessage({
+            type: 'MDC_ROOM_PRODUCTS_REQUEST',
+            roomId: roomId,
+            roomTitle: titleEl ? titleEl.textContent.trim() : ''
+          }, '*');
+        }
+
+        window.addEventListener('load', function () {
+          requestItems();
+          setTimeout(requestItems, 900);
+        });
+      }
+
+      /* ---------- Showroom Map Pins + Explore Rooms Grid ---------- */
       var roomSlug = ROOM_GALLERY_SLUGS[roomId] || roomId;
       var aliases = ROOM_ALIASES[roomId] || [roomSlug, roomId];
 
-      function buildStyleCard(item) {
-        var link = document.createElement('a');
-        link.href = 'javascript:;';
-        link.className = 'position-relative overflow-hidden rounded-2 d-block';
+      var allRooms = [];
+      var activeStyle = 'all';
+      var activeNumber = null;
 
-        var img = document.createElement('img');
-        img.src = 'images/' + item.file;
-        img.alt = item.title || item.file;
-        img.loading = 'lazy';
-        img.className = 'img-fluid rounded-2 w-100';
-
-        var overlay = document.createElement('span');
-        overlay.className = 'overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50';
-
-        var icon = document.createElement('i');
-        icon.className = 'fas fa-check-circle text-primary transition fs-5';
-
-        overlay.appendChild(icon);
-        link.appendChild(img);
-        link.appendChild(overlay);
-        return link;
+      function parseManifestRoomMeta(file) {
+        // Matches e.g. living-rooms-gallery-art-deco6-2.jpg -> roomNum = 6, variant = 2
+        var stem = String(file || '').replace(/\.[^.]+$/, '');
+        var galleryPart = stem.split(/-gallery-/i)[1] || stem;
+        var varMatch = galleryPart.match(/(\d+)-(\d+)$/);
+        if (varMatch) {
+          return { roomNum: parseInt(varMatch[1], 10), variant: parseInt(varMatch[2], 10) };
+        }
+        var numMatch = galleryPart.match(/(\d+)$/);
+        return {
+          roomNum: numMatch ? parseInt(numMatch[1], 10) : null,
+          variant: 1
+        };
       }
 
-      // Populate Showroom style rows from gallery-manifest.json when room-specific images exist
-      fetch('images/gallery-manifest.json?v=' + Date.now())
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          var allItems = (data && data.items) || [];
-          var roomItems = allItems.filter(function (it) {
-            return aliases.indexOf(it.room) !== -1;
+      function normalizeStyleName(item) {
+        var lang = getLang();
+        if (lang === 'ar') {
+          if (item.style === 'modern') return 'مودرن';
+          if (item.style === 'art-deco') return 'آرت ديكو';
+          if (item.style === 'classic') return 'كلاسيك';
+          return item.styleAr || item.styleEn || item.style;
+        }
+        if (item.style === 'modern') return 'Modern';
+        if (item.style === 'art-deco') return 'Art Deco';
+        if (item.style === 'classic') return 'Classic';
+        return item.styleEn || item.style;
+      }
+
+      function buildRoomGroups(manifestItems, hotspotsMap) {
+        var roomItems = (manifestItems || []).filter(function (it) {
+          return aliases.indexOf(it.room) !== -1;
+        });
+
+        if (!roomItems.length) {
+          return FALLBACK_STYLE_ROOMS.map(function (r) {
+            return {
+              number: r.number,
+              style: r.style,
+              styleEn: r.styleEn,
+              styleAr: r.styleAr,
+              file: r.file,
+              alt: r.alt,
+              viewsCount: 1,
+              itemCount: null
+            };
           });
-          if (!roomItems.length) return; // keep default images for rooms without gallery images
+        }
 
-          var sections = document.querySelectorAll('.mdc-col-showroom .style-types');
-          for (var s = 0; s < sections.length; s++) {
-            var section = sections[s];
-            var heading = section.querySelector('h3[data-i18n]');
-            var styleKey = heading ? (STYLE_MAP[heading.getAttribute('data-i18n')] || '') : '';
-            if (!styleKey) continue;
+        var groupsMap = {};
+        var orderedKeys = [];
+        var autoNum = 1;
 
-            var styleItems = roomItems.filter(function (it) {
-              return it.style === styleKey;
-            });
-            if (!styleItems.length) continue;
+        roomItems.forEach(function (it) {
+          var meta = parseManifestRoomMeta(it.file);
+          var num = meta.roomNum;
+          var key = num !== null ? 'n:' + num : 'f:' + it.file;
 
-            var track = section.querySelector('.scrollable-x');
-            if (!track) continue;
-            track.innerHTML = '';
-            styleItems.forEach(function (it) {
-              track.appendChild(buildStyleCard(it));
-            });
+          if (!groupsMap[key]) {
+            groupsMap[key] = {
+              number: num !== null ? num : autoNum++,
+              style: it.style || 'other',
+              styleEn: it.styleEn || 'Room',
+              styleAr: it.styleAr || 'غرفة',
+              file: it.file,
+              alt: it.title || it.file,
+              viewsCount: 0,
+              itemCount: null,
+              hasPrimary: false
+            };
+            orderedKeys.push(key);
           }
-        })
-        .catch(function () { });
 
-      // Event delegation so both dynamic gallery cards and default fallback cards redirect to Gallery
-      var showroomCol = document.querySelector('.mdc-col-showroom');
-      if (showroomCol) {
-        showroomCol.addEventListener('click', function (e) {
-          var link = e.target.closest('.style-types a');
-          if (!link) return;
-          e.preventDefault();
+          var grp = groupsMap[key];
+          grp.viewsCount += 1;
 
-          var lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
-          var section = link.closest('.style-types');
-          var heading = section ? section.querySelector('h3[data-i18n]') : null;
-          var styleKey = heading ? (STYLE_MAP[heading.getAttribute('data-i18n')] || '') : '';
+          // Prefer the primary un-suffixed shot as the card thumbnail
+          if (meta.variant === 1 && !grp.hasPrimary) {
+            grp.file = it.file;
+            grp.alt = it.title || it.file;
+            grp.hasPrimary = true;
+          }
 
-          if (window.MDCGalleryUrl) {
-            window.MDCGalleryUrl.navigate(roomId, roomSlug, styleKey, lang, false);
-          } else {
-            var localUrl = 'gallery.html?room=' + encodeURIComponent(roomSlug) + '&lang=' + encodeURIComponent(lang);
-            if (document.documentElement.classList.contains('dark-mode')) {
-              localUrl += '&theme=dark';
-            }
-            window.location.href = localUrl;
+          var hs = hotspotsMap && hotspotsMap[it.file];
+          if (hs && Array.isArray(hs.pins) && hs.pins.length) {
+            grp.itemCount = hs.pins.length;
+            grp.code = hs.code || grp.code;
+          } else if (it.hotspotCount && !grp.itemCount) {
+            grp.itemCount = it.hotspotCount;
+          }
+        });
+
+        var list = orderedKeys.map(function (k) { return groupsMap[k]; });
+        list.sort(function (a, b) { return a.number - b.number; });
+        return list;
+      }
+
+      function coordForRoom(index, total) {
+        var preset = MAP_PIN_PRESETS[roomId] || MAP_PIN_PRESETS['default'];
+        if (index < preset.length) return preset[index];
+        // Clean deterministic fallback grid if more rooms are added later
+        var cols = 3;
+        var col = index % cols;
+        var row = Math.floor(index / cols);
+        var rows = Math.max(1, Math.ceil(total / cols));
+        return {
+          x: 20 + col * 30,
+          y: 10 + ((row + 0.5) / rows) * 80
+        };
+      }
+
+      function openRoomGallery(room) {
+        var lang = getLang();
+        if (window.MDCGalleryUrl) {
+          window.MDCGalleryUrl.navigate(roomId, roomSlug, room.style || '', lang, false);
+        } else {
+          var localUrl = 'gallery.html?room=' + encodeURIComponent(roomSlug) + '&lang=' + encodeURIComponent(lang);
+          if (document.documentElement.classList.contains('dark-mode')) {
+            localUrl += '&theme=dark';
+          }
+          window.location.href = localUrl;
+        }
+      }
+
+      function syncSelectionUi(scrollCard) {
+        document.querySelectorAll('.mdc-map-pin').forEach(function (pinEl) {
+          pinEl.classList.toggle('is-active', Number(pinEl.dataset.num) === Number(activeNumber));
+        });
+        document.querySelectorAll('.mdc-room-card').forEach(function (cardEl) {
+          var isMatch = Number(cardEl.dataset.num) === Number(activeNumber);
+          cardEl.classList.toggle('is-active', isMatch);
+          if (isMatch && scrollCard) {
+            cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         });
       }
+
+      function setHoveredRoom(num, state) {
+        document.querySelectorAll('.mdc-map-pin').forEach(function (pinEl) {
+          pinEl.classList.toggle('is-hovered', state && Number(pinEl.dataset.num) === Number(num));
+        });
+      }
+
+      function renderPinsInContainer(containerEl, visibleRooms) {
+        if (!containerEl) return;
+        containerEl.innerHTML = '';
+
+        visibleRooms.forEach(function (room) {
+          var fullIdx = allRooms.indexOf(room);
+          var pos = coordForRoom(fullIdx >= 0 ? fullIdx : 0, allRooms.length);
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mdc-map-pin' + (Number(activeNumber) === Number(room.number) ? ' is-active' : '');
+          btn.dataset.num = String(room.number);
+          btn.style.left = pos.x + '%';
+          btn.style.top = pos.y + '%';
+          btn.textContent = padTwo(room.number);
+          btn.title = padTwo(room.number) + ' · ' + normalizeStyleName(room);
+          btn.setAttribute('aria-label', btn.title);
+
+          btn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            var alreadyActive = Number(activeNumber) === Number(room.number);
+            activeNumber = room.number;
+            syncSelectionUi(true);
+            if (alreadyActive) {
+              openRoomGallery(room);
+            }
+          });
+
+          containerEl.appendChild(btn);
+        });
+      }
+
+      function renderWorkspace() {
+        var lang = getLang();
+        var tabsEl = document.getElementById('mdcStyleTabs');
+        var gridEl = document.getElementById('mdcExploreGrid');
+        var pinsEl = document.getElementById('mdcMapPins');
+        var modalPinsEl = document.getElementById('mdcMapModalPins');
+        if (!tabsEl || !gridEl) return;
+
+        // Collect unique styles in display order (Modern, Art Deco, Classic, etc.)
+        var styleOrder = [];
+        allRooms.forEach(function (r) {
+          if (r.style && styleOrder.indexOf(r.style) === -1) styleOrder.push(r.style);
+        });
+        if (activeStyle !== 'all' && styleOrder.indexOf(activeStyle) === -1) {
+          activeStyle = 'all';
+        }
+
+        // Render Style Filter Tabs: All | Modern | Art Deco | Classic
+        tabsEl.innerHTML = '';
+        var tabDefs = [{ key: 'all', label: lang === 'ar' ? 'الكل' : 'All' }];
+        styleOrder.forEach(function (stKey) {
+          var sample = allRooms.find(function (r) { return r.style === stKey; });
+          tabDefs.push({ key: stKey, label: sample ? normalizeStyleName(sample) : stKey });
+        });
+
+        tabDefs.forEach(function (tab) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mdc-style-tab' + (activeStyle === tab.key ? ' active' : '');
+          btn.textContent = tab.label;
+          btn.addEventListener('click', function () {
+            activeStyle = tab.key;
+            var filtered = activeStyle === 'all'
+              ? allRooms
+              : allRooms.filter(function (r) { return r.style === activeStyle; });
+            if (filtered.length && !filtered.some(function (r) { return r.number === activeNumber; })) {
+              activeNumber = filtered[0].number;
+            }
+            renderWorkspace();
+          });
+          tabsEl.appendChild(btn);
+        });
+
+        var visibleRooms = activeStyle === 'all'
+          ? allRooms
+          : allRooms.filter(function (r) { return r.style === activeStyle; });
+
+        if (!activeNumber && visibleRooms.length) {
+          activeNumber = visibleRooms[0].number;
+        }
+
+        // Render Pins on both inline map and expanded modal map based on visible rooms
+        renderPinsInContainer(pinsEl, visibleRooms);
+        renderPinsInContainer(modalPinsEl, visibleRooms);
+
+        // Render 2-column Room Cards on the right
+        gridEl.innerHTML = '';
+        var shopLabel = lang === 'ar' ? 'تسوق الغرفة' : 'Shop the room';
+
+        visibleRooms.forEach(function (room) {
+          var card = document.createElement('div');
+          card.className = 'mdc-room-card' + (Number(activeNumber) === Number(room.number) ? ' is-active' : '');
+          card.dataset.num = String(room.number);
+
+          var media = document.createElement('div');
+          media.className = 'mdc-room-card-media';
+
+          var img = document.createElement('img');
+          img.src = 'images/' + room.file;
+          img.alt = room.alt || normalizeStyleName(room);
+          img.loading = 'lazy';
+
+          var numBadge = document.createElement('span');
+          numBadge.className = 'mdc-room-num';
+          numBadge.textContent = padTwo(room.number);
+
+          media.appendChild(img);
+          media.appendChild(numBadge);
+
+          var foot = document.createElement('div');
+          foot.className = 'mdc-room-card-foot';
+
+          var meta = document.createElement('div');
+          meta.className = 'mdc-room-meta';
+          var strong = document.createElement('strong');
+          strong.textContent = normalizeStyleName(room);
+          meta.appendChild(strong);
+
+          if (room.itemCount) {
+            meta.appendChild(document.createTextNode(' \u00B7 ' + room.itemCount + (lang === 'ar' ? ' منتجات' : ' items')));
+          } else if (room.viewsCount > 1) {
+            meta.appendChild(document.createTextNode(' \u00B7 ' + room.viewsCount + (lang === 'ar' ? ' صور' : ' photos')));
+          }
+
+          var shop = document.createElement('span');
+          shop.className = 'mdc-room-shop';
+          shop.innerHTML = shopLabel + ' <i class="fas fa-chevron-right"></i>';
+
+          foot.appendChild(meta);
+          foot.appendChild(shop);
+
+          card.appendChild(media);
+          card.appendChild(foot);
+
+          card.addEventListener('mouseenter', function () {
+            setHoveredRoom(room.number, true);
+          });
+          card.addEventListener('mouseleave', function () {
+            setHoveredRoom(room.number, false);
+          });
+          card.addEventListener('click', function () {
+            activeNumber = room.number;
+            syncSelectionUi(false);
+            openRoomGallery(room);
+          });
+
+          gridEl.appendChild(card);
+        });
+      }
+
+      // Collapse / Expand Jeddah Showroom Map Panel + Expand Map Modal
+      var collapseBtn = document.getElementById('mdcMapCollapseBtn');
+      var mapCard = document.getElementById('mdcMapCard');
+      if (collapseBtn && mapCard) {
+        collapseBtn.addEventListener('click', function () {
+          var collapsed = mapCard.classList.toggle('is-collapsed');
+          collapseBtn.classList.toggle('is-collapsed', collapsed);
+          collapseBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        });
+      }
+
+      var mapModal = document.getElementById('mdcMapModal');
+      var expandBtn = document.getElementById('mdcExpandMapBtn');
+      var modalCloseBtn = document.getElementById('mdcMapModalClose');
+      var showroomMapImg = document.getElementById('mdcShowroomMapImg');
+      var modalMapImg = document.getElementById('mdcMapModalImg');
+
+      if (expandBtn && mapModal) {
+        expandBtn.addEventListener('click', function () {
+          if (showroomMapImg && modalMapImg) {
+            modalMapImg.src = showroomMapImg.getAttribute('src');
+            modalMapImg.alt = showroomMapImg.getAttribute('alt') || 'Showroom Floorplan';
+          }
+          var visibleRooms = activeStyle === 'all'
+            ? allRooms
+            : allRooms.filter(function (r) { return r.style === activeStyle; });
+          renderPinsInContainer(document.getElementById('mdcMapModalPins'), visibleRooms);
+          mapModal.classList.add('open');
+        });
+      }
+      if (modalCloseBtn && mapModal) {
+        modalCloseBtn.addEventListener('click', function () {
+          mapModal.classList.remove('open');
+        });
+        mapModal.addEventListener('click', function (e) {
+          if (e.target === mapModal) mapModal.classList.remove('open');
+        });
+      }
+
+      // Re-render language labels cleanly when language changes via toggle or postMessage
+      window.addEventListener('message', function (event) {
+        if (event.data && event.data.type === 'CHANGE_LANGUAGE') {
+          if (event.data.language === 'ar' || event.data.language === 'en') {
+            explicitLang = event.data.language;
+          }
+          setTimeout(function () {
+            renderCategoryStrip(lastSallaItems);
+            renderWorkspace();
+          }, 0);
+        }
+      });
+      var langToggle = document.getElementById('langToggleBtn');
+      if (langToggle) {
+        langToggle.addEventListener('click', function () {
+          explicitLang = null;
+          setTimeout(function () {
+            renderCategoryStrip(lastSallaItems);
+            renderWorkspace();
+          }, 0);
+        });
+      }
+      document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+          renderCategoryStrip(lastSallaItems);
+          if (allRooms.length) renderWorkspace();
+        }, 0);
+      });
+
+      // Load rooms from gallery-manifest.json (+ optional gallery-hotspots.json)
+      Promise.all([
+        fetch('images/gallery-manifest.json?v=' + Date.now()).then(function (r) { return r.json(); }),
+        fetch('images/gallery-hotspots.json?v=' + Date.now()).then(function (r) { return r.json(); }).catch(function () { return {}; })
+      ])
+        .then(function (results) {
+          allRooms = buildRoomGroups((results[0] && results[0].items) || [], results[1] || {});
+          activeNumber = allRooms[0] ? allRooms[0].number : null;
+          renderWorkspace();
+        })
+        .catch(function () {
+          allRooms = buildRoomGroups([], {});
+          activeNumber = allRooms[0] ? allRooms[0].number : null;
+          renderWorkspace();
+        });
     })();
   </script>
 </body>
