@@ -543,6 +543,10 @@ html.embed-mode .mdc-embed-back-btn {
   color: #222;
 }
 
+html.slider-hidden-mode .mdc-details-head-wrap {
+  margin-top: 50px !important;
+}
+
 html.embed-mode .mdc-embed-back-btn:hover {
   background-color: var(--primary-color);
   border-color: var(--primary-color);

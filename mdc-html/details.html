@@ -31,6 +31,9 @@
     if (mdcParams.get('theme') === 'dark') {
       document.documentElement.classList.add('dark-mode');
     }
+    if (mdcParams.get('sliderHidden') === '1') {
+      document.documentElement.classList.add('slider-hidden-mode');
+    }
     if (mdcRoom === 'children-room' || mdcRoom === 'who-am-i') {
       document.documentElement.style.display = 'none';
       document.documentElement.classList.add('who-am-i-mode');
@@ -1428,7 +1431,12 @@
 
       // Re-render language labels cleanly when language changes via toggle or postMessage
       window.addEventListener('message', function (event) {
-        if (event.data && event.data.type === 'CHANGE_LANGUAGE') {
+        if (!event.data || typeof event.data !== 'object') return;
+        if (event.data.type === 'MDC_SLIDER_STATE') {
+          document.documentElement.classList.toggle('slider-hidden-mode', !!event.data.hidden);
+          return;
+        }
+        if (event.data.type === 'CHANGE_LANGUAGE') {
           if (event.data.language === 'ar' || event.data.language === 'en') {
             explicitLang = event.data.language;
           }
