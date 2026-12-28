@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T07:45:43.067Z",
+  "generatedAt": "2026-12-28T08:33:31.573Z",
   "items": [
     {
       "file": "bedrooms-gallery-art-deco1-2.jpg",
@@ -826,6 +826,46 @@
       "title": "Art Deco 3"
     },
     {
+      "file": "kids-gallery-art-deco4-2.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco4  2"
+    },
+    {
+      "file": "kids-gallery-art-deco4.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 4"
+    },
+    {
+      "file": "kids-gallery-art-deco5-2.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco5  2"
+    },
+    {
+      "file": "kids-gallery-art-deco5-3.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco5  3"
+    },
+    {
+      "file": "kids-gallery-art-deco5.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 5"
+    },
+    {
       "file": "kids-gallery-modern1-2.jpg",
       "room": "kids",
       "style": "modern",
@@ -888,6 +928,142 @@
       "styleEn": "Modern Style",
       "styleAr": "النمط العصري",
       "title": "Modern 4"
+    },
+    {
+      "file": "kids-gallery-modern5-2.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern5  2"
+    },
+    {
+      "file": "kids-gallery-modern5.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 5"
+    },
+    {
+      "file": "kids-gallery-modern6-2.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern6  2"
+    },
+    {
+      "file": "kids-gallery-modern6-3.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern6  3"
+    },
+    {
+      "file": "kids-gallery-modern6-4.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern6  4"
+    },
+    {
+      "file": "kids-gallery-modern6-5.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern6  5"
+    },
+    {
+      "file": "kids-gallery-modern6-6.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern6  6"
+    },
+    {
+      "file": "kids-gallery-modern6-7.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern6  7"
+    },
+    {
+      "file": "kids-gallery-modern6-8.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern6  8"
+    },
+    {
+      "file": "kids-gallery-modern6.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 6"
+    },
+    {
+      "file": "kids-gallery-modern7-2.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern7  2"
+    },
+    {
+      "file": "kids-gallery-modern7-3.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern7  3"
+    },
+    {
+      "file": "kids-gallery-modern7.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 7"
+    },
+    {
+      "file": "kids-gallery-modern8-2.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern8  2"
+    },
+    {
+      "file": "kids-gallery-modern8-3.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern8  3"
+    },
+    {
+      "file": "kids-gallery-modern8-4.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern8  4"
+    },
+    {
+      "file": "kids-gallery-modern8.jpg",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 8"
     },
     {
       "file": "living-rooms-gallery-art-deco1.jpg",
