@@ -1,6 +1,22 @@
 {
-  "generatedAt": "2026-12-28T08:33:31.573Z",
+  "generatedAt": "2026-12-28T08:45:27.276Z",
   "items": [
+    {
+      "file": "bathrooms-gallery-art-deco1.jpg",
+      "room": "bathrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 1"
+    },
+    {
+      "file": "bathrooms-gallery-modern1.jpg",
+      "room": "bathrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 1"
+    },
     {
       "file": "bedrooms-gallery-art-deco1-2.jpg",
       "room": "bedrooms",
@@ -864,6 +880,30 @@
       "styleEn": "Art Deco",
       "styleAr": "آرت ديكو",
       "title": "Art Deco 5"
+    },
+    {
+      "file": "kids-gallery-art-deco6-2.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco6  2"
+    },
+    {
+      "file": "kids-gallery-art-deco6-3.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco6  3"
+    },
+    {
+      "file": "kids-gallery-art-deco6.jpg",
+      "room": "kids",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 6"
     },
     {
       "file": "kids-gallery-modern1-2.jpg",
