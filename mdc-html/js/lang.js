@@ -13,6 +13,7 @@
     'home-decor': { en: 'Home Decor', ar: 'ديكور المنزل' },
     'cleaning-storage': { en: 'Cleaning & Storage', ar: 'التنظيف والتخزين' },
     'bathrooms': { en: 'Bathrooms', ar: 'الحمام' },
+    'bathroom': { en: 'Bathrooms', ar: 'الحمام' },
     'bedding-textiles': { en: 'Bedding & Home Textiles', ar: 'المفارش والمنسوجات المنزلية' },
     'rugs': { en: 'Rugs', ar: 'السجاد' },
     'tableware-cookware': { en: 'Tableware & Cookware', ar: 'الطبخ وتناول الطعام' },
@@ -34,6 +35,8 @@
     'kids-area': 'images/kids.jpeg',
     'dining-room': 'images/dining-room.jpeg',
     'bedroom': 'images/bedroom.jpeg',
+    'bathrooms': 'images/bedroom.jpeg',
+    'bathroom': 'images/bedroom.jpeg',
     'meeting-room': 'images/workspace.jpg',
     'workspace': 'images/workspace.jpg'
   };

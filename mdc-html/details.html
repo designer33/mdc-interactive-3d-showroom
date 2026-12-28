@@ -19,6 +19,8 @@
       'living-room',
       'kids-area',
       'bedroom',
+      'bathrooms',
+      'bathroom',
       'dining-room',
       'meeting-room',
       'workspace'
@@ -307,6 +309,8 @@
       var ROOM_GALLERY_SLUGS = {
         'living-room': 'living-rooms',
         'bedroom': 'bedrooms',
+        'bathrooms': 'bathrooms',
+        'bathroom': 'bathrooms',
         'kids-area': 'kids',
         'dining-room': 'dining-rooms',
         'meeting-room': 'workspaces',
@@ -319,6 +323,8 @@
         'living-rooms': ['living-rooms', 'living-room'],
         'bedroom': ['bedrooms', 'bedroom'],
         'bedrooms': ['bedrooms', 'bedroom'],
+        'bathroom': ['bathrooms', 'bathroom'],
+        'bathrooms': ['bathrooms', 'bathroom'],
         'kids-area': ['kids', 'kids-area'],
         'kids': ['kids', 'kids-area'],
         'dining-room': ['dining-rooms', 'dining-room'],
@@ -374,6 +380,20 @@
           { en: 'Meeting tables', ar: 'طاولات اجتماعات' },
           { en: 'Shelving', ar: 'رفوف' },
           { en: 'Lighting', ar: 'إضاءة' }
+        ],
+        'bathrooms': [
+          { en: 'Vanities', ar: 'مغاسل' },
+          { en: 'Mirrors', ar: 'مرايا' },
+          { en: 'Storage cabinets', ar: 'خزائن تخزين' },
+          { en: 'Bath accessories', ar: 'إكسسوارات الحمام' },
+          { en: 'Lighting', ar: 'إضاءة' }
+        ],
+        'bathroom': [
+          { en: 'Vanities', ar: 'مغاسل' },
+          { en: 'Mirrors', ar: 'مرايا' },
+          { en: 'Storage cabinets', ar: 'خزائن تخزين' },
+          { en: 'Bath accessories', ar: 'إكسسوارات الحمام' },
+          { en: 'Lighting', ar: 'إضاءة' }
         ]
       };
 
@@ -382,6 +402,8 @@
         'living-rooms': 'L',
         'bedroom': 'B',
         'bedrooms': 'B',
+        'bathrooms': 'T',
+        'bathroom': 'T',
         'kids': 'C',
         'kids-area': 'C',
         'dining-room': 'D',
@@ -503,6 +525,8 @@
           { x: 68, y: 68 }
         ]
       };
+      MAP_PIN_PRESETS['bathrooms'] = MAP_PIN_PRESETS['bedroom'];
+      MAP_PIN_PRESETS['bathroom'] = MAP_PIN_PRESETS['bedroom'];
 
       var FALLBACK_STYLE_ROOMS = [
         { number: 1, style: 'modern', styleEn: 'Modern', styleAr: 'مودرن', file: 'modern1.png', alt: 'Modern Style' },
