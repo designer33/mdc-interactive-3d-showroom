@@ -84,9 +84,7 @@ export function useShowroom() {
     if (typeof window === 'undefined') return;
     try {
       if (window.parent && window.parent !== window) {
-        // Send to parent window; in production can filter by document.referrer or wildcard if origin is dynamic
-        const targetOrigin = document.referrer ? new URL(document.referrer).origin : '*';
-        window.parent.postMessage(payload, targetOrigin);
+        window.parent.postMessage(payload, '*');
       }
     } catch {
       // Fallback

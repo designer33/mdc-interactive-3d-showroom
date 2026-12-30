@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
-<script>
-  if (window.parent !== window) document.documentElement.classList.add('mdc-cats-loading');
-</script>
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    if (window.parent !== window) document.documentElement.classList.add('mdc-cats-loading');
+  </script>
   <title>Living Rooms - MDC - Home Furnishings</title>
   <link href="images/mdc-favicon.svg" rel="icon" sizes="32x32" />
   <link id="bootstrapCss" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
@@ -267,24 +267,6 @@
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- Mobile Fullscreen Store Map Screen -->
-  <div id="mdcMobileMapScreen" class="mdc-mobile-map-screen" role="dialog" aria-modal="true"
-    aria-labelledby="mdcMobileMapHeading">
-    <button type="button" id="mdcMobileMapBack" class="mdc-mobile-map-back">
-      <i class="fas fa-arrow-left"></i>
-      <span id="mdcMobileMapBackLabel">Living rooms</span>
-    </button>
-    <h2 id="mdcMobileMapHeading" class="mdc-mobile-map-title" data-i18n="store_map">Store map</h2>
-    <p id="mdcMobileMapSub" class="mdc-mobile-map-sub">Living rooms · Floor plan</p>
-    <div class="mdc-mobile-map-frame">
-      <div id="mdcMobileMapStage" class="mdc-map-stage" dir="ltr">
-        <img id="mdcMobileMapImg" src="images/living-room.jpeg" alt="Showroom Floorplan" data-room-image />
-        <div id="mdcMobileMapPins"></div>
-      </div>
-    </div>
-    <div id="mdcMobileMapPreview" class="mdc-mobile-map-preview"></div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
@@ -1496,13 +1478,11 @@
         }, 0);
       });
 
-      // Load rooms from gallery-manifest.json (+ optional gallery-hotspots.json)
-      Promise.all([
-        fetch('images/gallery-manifest.json?v=' + Date.now()).then(function (r) { return r.json(); }),
-        fetch('images/gallery-hotspots.json?v=' + Date.now()).then(function (r) { return r.json(); }).catch(function () { return {}; })
-      ])
-        .then(function (results) {
-          allRooms = buildRoomGroups((results[0] && results[0].items) || [], results[1] || {});
+      // Load rooms from gallery-manifest.json
+      fetch('images/gallery-manifest.json?v=' + Date.now())
+        .then(function (r) { return r.json(); })
+        .then(function (manifest) {
+          allRooms = buildRoomGroups((manifest && manifest.items) || [], {});
           activeNumber = allRooms[0] ? allRooms[0].number : null;
           renderWorkspace();
         })
