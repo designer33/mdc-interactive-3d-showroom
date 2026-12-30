@@ -1036,15 +1036,9 @@ body.mdc-details-page .mdc-details-title {
 .mdc-map-pin:hover,
 .mdc-map-pin.is-hovered {
   background: var(--primary-color);
-  transform: translate(-50%, -50%) scale(1.14);
-  z-index: 6;
-}
-
-.mdc-map-pin.is-active {
-  background: var(--primary-color);
   box-shadow: 0 0 0 4px rgba(236, 107, 31, 0.28), 0 4px 12px rgba(0, 0, 0, 0.35);
   transform: translate(-50%, -50%) scale(1.14);
-  z-index: 7;
+  z-index: 6;
 }
 
 .mdc-expand-map-btn {
@@ -1128,7 +1122,7 @@ body.mdc-details-page .mdc-details-title {
 }
 
 .mdc-room-card:hover .mdc-room-card-media,
-.mdc-room-card.is-active .mdc-room-card-media {
+.mdc-room-card.is-hovered .mdc-room-card-media {
   border-color: var(--primary-color);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
 }
@@ -1168,7 +1162,7 @@ body.mdc-details-page .mdc-details-title {
 }
 
 .mdc-room-card:hover .mdc-room-num,
-.mdc-room-card.is-active .mdc-room-num {
+.mdc-room-card.is-hovered .mdc-room-num {
   background: var(--primary-color);
   transform: scale(1.06);
 }
@@ -1627,7 +1621,7 @@ html.dark-mode .mdc-map-modal-head {
     border: 2px solid transparent;
   }
 
-  .mdc-mobile-mini-card.is-active .mdc-mobile-mini-media {
+  .mdc-mobile-mini-card:hover .mdc-mobile-mini-media {
     border-color: var(--primary-color);
   }
 

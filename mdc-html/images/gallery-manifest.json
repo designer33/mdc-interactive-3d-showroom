@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T08:45:27.276Z",
+  "generatedAt": "2026-12-30T10:36:18.847Z",
   "items": [
     {
       "file": "bathrooms-gallery-art-deco1.jpg",
@@ -16,6 +16,22 @@
       "styleEn": "Modern Style",
       "styleAr": "النمط العصري",
       "title": "Modern 1"
+    },
+    {
+      "file": "bathrooms-gallery-modern3.jpg",
+      "room": "bathrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 3"
+    },
+    {
+      "file": "bathrooms-gallery-modern4.jpg",
+      "room": "bathrooms",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 4"
     },
     {
       "file": "bedrooms-gallery-art-deco1-2.jpg",
@@ -128,6 +144,14 @@
       "styleEn": "Art Deco",
       "styleAr": "آرت ديكو",
       "title": "Art Deco 14"
+    },
+    {
+      "file": "bedrooms-gallery-art-deco15.webp",
+      "room": "bedrooms",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 15"
     },
     {
       "file": "bedrooms-gallery-art-deco2-2.jpg",
@@ -1106,6 +1130,14 @@
       "title": "Modern 8"
     },
     {
+      "file": "kids-gallery-modern9.webp",
+      "room": "kids",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 9"
+    },
+    {
       "file": "living-rooms-gallery-art-deco1.jpg",
       "room": "living-rooms",
       "style": "art-deco",
@@ -1484,6 +1516,86 @@
     {
       "file": "who-am-i-gallery-modern4.jpg",
       "room": "who-am-i",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 4"
+    },
+    {
+      "file": "workspaces-gallery-art-deco1-2.webp",
+      "room": "workspaces",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco1  2"
+    },
+    {
+      "file": "workspaces-gallery-art-deco1.webp",
+      "room": "workspaces",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 1"
+    },
+    {
+      "file": "workspaces-gallery-art-deco2-2.webp",
+      "room": "workspaces",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco2  2"
+    },
+    {
+      "file": "workspaces-gallery-art-deco2-3.webp",
+      "room": "workspaces",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco2  3"
+    },
+    {
+      "file": "workspaces-gallery-art-deco2.webp",
+      "room": "workspaces",
+      "style": "art-deco",
+      "styleEn": "Art Deco",
+      "styleAr": "آرت ديكو",
+      "title": "Art Deco 2"
+    },
+    {
+      "file": "workspaces-gallery-modern1.webp",
+      "room": "workspaces",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 1"
+    },
+    {
+      "file": "workspaces-gallery-modern2.webp",
+      "room": "workspaces",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 2"
+    },
+    {
+      "file": "workspaces-gallery-modern3-2.webp",
+      "room": "workspaces",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern3  2"
+    },
+    {
+      "file": "workspaces-gallery-modern3.webp",
+      "room": "workspaces",
+      "style": "modern",
+      "styleEn": "Modern Style",
+      "styleAr": "النمط العصري",
+      "title": "Modern 3"
+    },
+    {
+      "file": "workspaces-gallery-modern4.webp",
+      "room": "workspaces",
       "style": "modern",
       "styleEn": "Modern Style",
       "styleAr": "النمط العصري",
