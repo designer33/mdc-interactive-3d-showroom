@@ -1777,6 +1777,7 @@ html.dark-mode .mdc-map-modal-head {
 
 .mdc-mobile-map-screen.open {
   display: flex;
+  padding-top: 50px;
 }
 
 .mdc-mobile-map-back {
