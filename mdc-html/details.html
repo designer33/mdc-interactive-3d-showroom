@@ -670,7 +670,20 @@
 
           var iconSpan = document.createElement('span');
           iconSpan.className = 'mdc-cat-chip-icon';
-          iconSpan.innerHTML = getSvgForCategory(item.name);
+          if (item.image) {
+            iconSpan.classList.add('has-img');
+            var catImg = document.createElement('img');
+            catImg.src = item.image;
+            catImg.alt = item.name || '';
+            catImg.loading = 'lazy';
+            catImg.addEventListener('error', function () {
+              iconSpan.classList.remove('has-img');
+              iconSpan.innerHTML = getSvgForCategory(item.name);
+            });
+            iconSpan.appendChild(catImg);
+          } else {
+            iconSpan.innerHTML = getSvgForCategory(item.name);
+          }
 
           var labelSpan = document.createElement('span');
           labelSpan.textContent = item.name || '';
@@ -706,6 +719,13 @@
             img.src = item.image;
             img.alt = item.name || '';
             img.loading = 'lazy';
+            img.addEventListener('error', function () {
+              media.innerHTML = '';
+              var fb = document.createElement('div');
+              fb.className = 'mdc-mobile-cat-fallback';
+              fb.innerHTML = getSvgForCategory(item.name);
+              media.appendChild(fb);
+            });
             media.appendChild(img);
           } else {
             var fb = document.createElement('div');
@@ -748,13 +768,26 @@
           var box = document.createElement('div');
           box.className = 'pro-in-box overflow-hidden position-relative rounded-1 p-3 transition d-flex align-items-center justify-content-center';
 
+          var appendBoxFallback = function () {
+            var fb = document.createElement('span');
+            fb.className = 'mdc-cat-box-fallback';
+            fb.innerHTML = getSvgForCategory(item.name);
+            box.appendChild(fb);
+          };
+
           if (item.image) {
             var img = document.createElement('img');
             img.src = item.image;
             img.alt = item.name || '';
             img.loading = 'lazy';
             img.className = 'img-fluid';
+            img.addEventListener('error', function () {
+              if (img.parentNode) img.parentNode.removeChild(img);
+              appendBoxFallback();
+            });
             box.appendChild(img);
+          } else {
+            appendBoxFallback();
           }
 
           var label = document.createElement('span');
