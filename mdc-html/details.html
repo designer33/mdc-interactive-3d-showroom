@@ -35,11 +35,7 @@
       document.documentElement.classList.add('slider-hidden-mode');
     }
     if (mdcRoom === 'children-room' || mdcRoom === 'who-am-i') {
-      document.documentElement.style.display = 'none';
       document.documentElement.classList.add('who-am-i-mode');
-      if (window.MDCGalleryUrl) {
-        window.MDCGalleryUrl.navigate(mdcRoom, 'who-am-i', '', mdcLang, true);
-      }
     } else if (mdcRoom && mdcFullLayoutRooms.indexOf(mdcRoom) === -1) {
       document.documentElement.classList.add('categories-only-mode');
     }

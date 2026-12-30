@@ -1275,6 +1275,33 @@ html.categories-only-mode .mdc-showroom-split-view {
   display: none !important;
 }
 
+/* Who am i mode: full-width 3-column gallery only (no categories bar, no showroom map) */
+html.who-am-i-mode .mdc-cat-strip,
+html.who-am-i-mode .mdc-map-col {
+  display: none !important;
+}
+
+html.who-am-i-mode .mdc-showroom-split {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+html.who-am-i-mode .mdc-explore-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 991.98px) {
+  html.who-am-i-mode .mdc-explore-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639.98px) {
+  html.who-am-i-mode .mdc-explore-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 html:not(.categories-only-mode) .mdc-categories-only-fallback {
   display: none !important;
 }
@@ -1367,6 +1394,16 @@ html.dark-mode .mdc-map-modal-head {
   html.categories-only-mode .mdc-mobile-showroom-view,
   html.categories-only-mode .mdc-mobile-store-map-btn {
     display: none !important;
+  }
+
+  html.who-am-i-mode .mdc-mobile-store-map-btn,
+  html.who-am-i-mode .mdc-mobile-tabs,
+  html.who-am-i-mode #mdcMobileCatPanel {
+    display: none !important;
+  }
+
+  html.who-am-i-mode #mdcMobileRoomPanel {
+    display: block !important;
   }
 
   .mdc-details-head-wrap {

@@ -153,15 +153,6 @@
       if (!event.data || typeof event.data !== 'object') return;
       if (event.data.type === 'MDC_ROOM_SELECTED' || event.data.type === 'MDC_ROOM_OPENED') {
         var roomId = event.data.roomId;
-        if (roomId === 'children-room' || roomId === 'who-am-i') {
-          var pageLang = new URLSearchParams(window.location.search).get('lang') === 'ar' ? 'ar' : 'en';
-          if (window.MDCGalleryUrl) {
-            window.MDCGalleryUrl.navigate(roomId, 'who-am-i', '', pageLang, false);
-          } else {
-            window.location.href = 'gallery.html?room=who-am-i&lang=' + pageLang;
-          }
-          return;
-        }
         window.location.href = roomId
           ? 'details.html?room=' + encodeURIComponent(roomId)
           : 'details.html';

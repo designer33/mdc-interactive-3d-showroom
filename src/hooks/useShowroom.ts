@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { Language, ThemeMode, ViewMode, MDCMessagePayload, MDCIncomingAction } from '../types/showroom';
 import { ROOMS, UI_TRANSLATIONS } from '../data/rooms';
-import { GALLERY_PAGE_ID, resolveRoomGalleryUrl } from '../utils/galleryUrl';
 
 // Allowed origins for iframe postMessage communication
 const ALLOWED_ORIGINS = [
@@ -106,73 +105,23 @@ export function useShowroom() {
     sendMessageToParent({ type: 'MDC_LANGUAGE_CHANGED', language: newLang });
   }, [sendMessageToParent]);
 
-  const navigateWhoAmIGallery = useCallback(() => {
-    setAutoRotate(false);
-    const localGalleryPath = window.location.pathname.indexOf('/mdc-html/') !== -1
-      ? '../gallery.html'
-      : '/mdc-html/gallery.html';
-    const target = resolveRoomGalleryUrl('who-am-i', language, theme, localGalleryPath);
-
-    if (typeof window !== 'undefined' && window.parent && window.parent !== window) {
-      try {
-        window.parent.postMessage(
-          {
-            type: 'MDC_OPEN_GALLERY',
-            roomId: 'children-room',
-            room: 'who-am-i',
-            pageId: GALLERY_PAGE_ID,
-            lang: language
-          } satisfies MDCMessagePayload,
-          '*'
-        );
-      } catch {
-        // Ignore postMessage failure; fallback timer handles navigation
-      }
-
-      if (target.isExternalStore) {
-        window.setTimeout(() => {
-          try {
-            if (window.top && window.top !== window) {
-              window.top.location.href = target.url;
-              return;
-            }
-          } catch {
-            // Top navigation blocked by sandboxed iframe
-          }
-          window.location.href = target.url;
-        }, 200);
-        return;
-      }
-    }
-
-    window.location.href = target.url;
-  }, [language, theme]);
-
   // Select room
   const selectRoom = useCallback((roomId: string | null) => {
-    if (roomId === 'children-room' || roomId === 'who-am-i') {
-      navigateWhoAmIGallery();
-      return;
-    }
     setSelectedRoomId(roomId);
     if (roomId) {
       sendMessageToParent({ type: 'MDC_ROOM_SELECTED', roomId });
       // If auto-rotate was active, pause it on user interaction
       setAutoRotate(false);
     }
-  }, [navigateWhoAmIGallery, sendMessageToParent]);
+  }, [sendMessageToParent]);
 
   // Open room exploration
   const openRoom = useCallback((roomId: string) => {
-    if (roomId === 'children-room' || roomId === 'who-am-i') {
-      navigateWhoAmIGallery();
-      return;
-    }
     setSelectedRoomId(roomId);
     setViewMode('room-detail');
     setAutoRotate(false);
     sendMessageToParent({ type: 'MDC_ROOM_OPENED', roomId });
-  }, [navigateWhoAmIGallery, sendMessageToParent]);
+  }, [sendMessageToParent]);
 
   // Back to floor plan view
   const backToFloorPlan = useCallback(() => {
