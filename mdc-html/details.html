@@ -1,5 +1,8 @@
 <!doctype html>
 <html lang="en">
+<script>
+  if (window.parent !== window) document.documentElement.classList.add('mdc-cats-loading');
+</script>
 
 <head>
   <meta charset="utf-8">
@@ -1695,6 +1698,33 @@
         }, '*');
       }
       window.addEventListener('load', function () { ask(); setTimeout(ask, 1200); });
+    })();
+  </script>
+  <script>
+    (function () {
+      if (window.parent === window) return;
+
+      function show() {
+        document.documentElement.classList.remove('mdc-cats-loading');
+      }
+
+      window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (e.source !== window.parent || !d || d.type !== 'MDC_ROOM_PRODUCTS' || !d.complete) return;
+
+        var loads = (d.items || []).map(function (it) {
+          return new Promise(function (done) {
+            var src = it.productImage || it.image;
+            if (!src) return done();
+            var img = new Image();
+            img.onload = img.onerror = done;
+            img.src = src;
+          });
+        });
+        Promise.all(loads).then(function () { setTimeout(show, 350); });
+      });
+
+      setTimeout(show, 15000); // never leave the strip hidden if something fails
     })();
   </script>
 </body>

@@ -1899,3 +1899,8 @@ html.dark-mode .mdc-mobile-map-preview {
 [dir="rtl"] .mdc-mobile-map-preview>i {
   transform: scaleX(-1);
 }
+
+html.mdc-cats-loading #mdcCatStripList,
+html.mdc-cats-loading #mdcMobileCatGrid {
+  visibility: hidden;
+}
