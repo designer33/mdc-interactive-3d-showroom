@@ -1588,6 +1588,115 @@
       }, true);
     })();
   </script>
+  <script>
+    (function () {
+      if (window.parent === window) return; // only inside the Salla iframe
+
+      var room = new URLSearchParams(location.search).get('room') || '';
+      var items = [];
+      var busy = false;
+
+      var norm = function (s) {
+        return String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9\u0600-\u06ff]/g, '');
+      };
+
+      // The area that holds the "Shop by category" strip
+      function findRoot(names) {
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        var n, el = null;
+        while ((n = walker.nextNode())) {
+          if (norm(n.nodeValue) === 'shopbycategory') { el = n.parentElement; break; }
+        }
+        if (!el) return document.body;
+        for (var i = 0; i < 6 && el.parentElement; i++) {
+          el = el.parentElement;
+          var all = norm(el.textContent), count = 0;
+          names.forEach(function (nm) { if (all.indexOf(nm) !== -1) count++; });
+          if (count >= 2) return el;
+        }
+        return document.body;
+      }
+
+      function put(textNode, pic) {
+        var key = norm(textNode.nodeValue);
+        var item = textNode.parentElement;
+        // the whole tile: the largest element that holds only this category's name
+        while (item.parentElement && norm(item.parentElement.textContent) === key) item = item.parentElement;
+        if (item.querySelector('.mdc-cat-thumb')) return;
+
+        var icon = item.querySelector('svg, img, i, [class*="icon"]');
+        var rect = icon ? icon.getBoundingClientRect() : null;
+        var size = Math.max(26, Math.min(36, rect && rect.height ? Math.round(rect.height) : 28));
+
+        var img = document.createElement('img');
+        img.className = 'mdc-cat-thumb';
+        img.src = pic;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.style.cssText = 'width:' + size + 'px;height:' + size + 'px;object-fit:cover;border-radius:6px;flex-shrink:0;';
+        img.onerror = function () {          // if the photo cannot load, bring the icon back
+          img.remove();
+          if (icon) icon.style.display = '';
+        };
+
+        if (icon) {
+          icon.style.display = 'none';
+          icon.parentNode.insertBefore(img, icon);
+        } else {
+          item.insertBefore(img, item.firstChild);
+        }
+      }
+
+      function apply() {
+        if (busy || !items.length) return;
+        busy = true;
+        try {
+          var byName = {};
+          items.forEach(function (it) {
+            var pic = it.productImage || it.image;
+            if (pic) byName[norm(it.name)] = pic;
+          });
+          var names = Object.keys(byName);
+          if (!names.length) return;
+
+          var walker = document.createTreeWalker(findRoot(names), NodeFilter.SHOW_TEXT);
+          var n, hits = [];
+          while ((n = walker.nextNode())) {
+            var key = norm(n.nodeValue);
+            if (key && byName[key]) hits.push({ node: n, pic: byName[key] });
+          }
+          hits.forEach(function (h) { put(h.node, h.pic); });
+        } finally {
+          busy = false;
+        }
+      }
+
+      window.addEventListener('message', function (e) {
+        if (e.source !== window.parent) return;
+        var d = e.data;
+        if (!d || d.type !== 'MDC_ROOM_PRODUCTS' || !d.items) return;
+        items = d.items;
+        apply();
+      });
+
+      // The page can redraw the strip: put the photos back whenever it changes
+      var timer = null;
+      new MutationObserver(function () {
+        clearTimeout(timer);
+        timer = setTimeout(apply, 250);
+      }).observe(document.body, { childList: true, subtree: true });
+
+      function ask() {
+        var titleEl = document.querySelector('h1[data-room-title]');
+        window.parent.postMessage({
+          type: 'MDC_ROOM_PRODUCTS_REQUEST',
+          roomId: room,
+          roomTitle: titleEl ? titleEl.textContent.trim() : ''
+        }, '*');
+      }
+      window.addEventListener('load', function () { ask(); setTimeout(ask, 1200); });
+    })();
+  </script>
 </body>
 
 </html>
