@@ -153,14 +153,10 @@
         <div class="mdc-cat-strip">
           <span class="mdc-cat-strip-label" data-i18n="shop_by_category">Shop by category</span>
           <div id="mdcCatStripList" class="mdc-cat-strip-list"></div>
-          <div class="mdc-cat-nav">
-            <button type="button" id="mdcCatPrevBtn" class="mdc-cat-arrow-btn d-none" aria-label="Previous categories">
-              <i class="fas fa-chevron-left"></i>
-            </button>
-            <button type="button" id="mdcCatNextBtn" class="mdc-cat-arrow-btn" aria-label="Next categories">
-              <i class="fas fa-chevron-right"></i>
-            </button>
-          </div>
+          <a id="mdcCatViewAll" href="javascript:;" class="mdc-cat-viewall">
+            <span data-i18n="view_all">View All</span>
+            <i class="fas fa-chevron-right"></i>
+          </a>
         </div>
 
         <!-- Two-Column Workspace: Left Map + Pins, Right Explore Rooms Grid -->
@@ -280,7 +276,7 @@
       var ROOM_CATEGORY_IDS = {
         'living-room': 1878813399,
         'dining-room': 1393759453,
-        'bedroom': 2126861023,
+        'bedroom': 1601030477,
         'hallway': 585164076,
         'outdoor': 2093810733,
         'kids': 410468911,
@@ -589,51 +585,31 @@
 
       /* ---------- Top Shop by Category Strip & Categories-Only Fallback ---------- */
       var lastSallaItems = null;
+      var lastSallaRoomUrl = '';
 
-      function updateCatScrollArrows() {
-        var listEl = document.getElementById('mdcCatStripList');
-        var prevBtn = document.getElementById('mdcCatPrevBtn');
-        var nextBtn = document.getElementById('mdcCatNextBtn');
-        if (!listEl || !nextBtn) return;
-
-        var overflow = listEl.scrollWidth - listEl.clientWidth > 4;
-        var atStart = Math.abs(listEl.scrollLeft) < 6;
-        if (prevBtn) {
-          prevBtn.classList.toggle('d-none', !overflow || atStart);
+      function resolveViewAllUrl() {
+        if (lastSallaRoomUrl) return safeUrl(lastSallaRoomUrl);
+        var catId = ROOM_CATEGORY_IDS[roomId];
+        var lang = getLang();
+        if (catId && document.referrer) {
+          try {
+            var ref = new URL(document.referrer);
+            var host = ref.hostname.toLowerCase();
+            var segs = ref.pathname.split('/').filter(Boolean);
+            var root = ref.origin;
+            if ((host === 'salla.sa' || host.slice(-9) === '.salla.sa') && segs[0] &&
+              !/^(en|ar|redirect|gallery|pages|-|store)$/i.test(segs[0])) {
+              root += '/' + segs[0];
+            }
+            return root + '/' + lang + '/redirect/categories/' + catId;
+          } catch (e) { }
         }
-        nextBtn.disabled = !overflow;
-        nextBtn.classList.toggle('is-disabled', !overflow);
+        return '#';
       }
-
-      function slideCategories(dir) {
-        var listEl = document.getElementById('mdcCatStripList');
-        if (!listEl) return;
-        var step = Math.max(220, Math.round(listEl.clientWidth * 0.55));
-        var isRtl = getLang() === 'ar';
-        var delta = dir * step * (isRtl ? -1 : 1);
-
-        if (dir > 0) {
-          var remaining = listEl.scrollWidth - listEl.clientWidth - Math.abs(listEl.scrollLeft);
-          if (remaining <= 6) {
-            listEl.scrollTo({ left: 0, behavior: 'smooth' });
-            return;
-          }
-        }
-        listEl.scrollBy({ left: delta, behavior: 'smooth' });
-      }
-
-      (function initCatSlideControls() {
-        var listEl = document.getElementById('mdcCatStripList');
-        var prevBtn = document.getElementById('mdcCatPrevBtn');
-        var nextBtn = document.getElementById('mdcCatNextBtn');
-        if (prevBtn) prevBtn.addEventListener('click', function () { slideCategories(-1); });
-        if (nextBtn) nextBtn.addEventListener('click', function () { slideCategories(1); });
-        if (listEl) listEl.addEventListener('scroll', updateCatScrollArrows);
-        window.addEventListener('resize', updateCatScrollArrows);
-      })();
 
       function renderCategoryStrip(items) {
         var listEl = document.getElementById('mdcCatStripList');
+        var viewAllEl = document.getElementById('mdcCatViewAll');
         if (!listEl) return;
 
         var lang = getLang();
@@ -678,7 +654,35 @@
           listEl.appendChild(chip);
         });
 
-        requestAnimationFrame(updateCatScrollArrows);
+        if (viewAllEl) {
+          var allUrl = lastSallaRoomUrl ? safeUrl(lastSallaRoomUrl) : '#';
+          if (allUrl && allUrl !== '#') {
+            viewAllEl.href = allUrl;
+            viewAllEl.target = '_top';
+            viewAllEl.onclick = null;
+          } else {
+            viewAllEl.href = 'javascript:;';
+            viewAllEl.removeAttribute('target');
+            viewAllEl.onclick = function (e) {
+              e.preventDefault();
+              var titleEl = document.querySelector('h1[data-room-title]');
+              var fallbackUrl = resolveViewAllUrl();
+              if (window.parent && window.parent !== window) {
+                window.parent.postMessage({
+                  type: 'MDC_OPEN_CATEGORY',
+                  roomId: roomId,
+                  roomTitle: titleEl ? titleEl.textContent.trim() : '',
+                  fallbackUrl: fallbackUrl !== '#' ? fallbackUrl : ''
+                }, '*');
+                return;
+              }
+              if (fallbackUrl && fallbackUrl !== '#') {
+                window.location.href = fallbackUrl;
+              }
+            };
+          }
+        }
+
         renderMobileCategories(displayItems);
       }
 
@@ -794,6 +798,7 @@
           if (event.source !== window.parent) return;
           var data = event.data;
           if (!data || data.type !== 'MDC_ROOM_PRODUCTS') return;
+          if (data.roomUrl) lastSallaRoomUrl = data.roomUrl;
           lastSallaItems = data.items || [];
           if (document.documentElement.classList.contains('categories-only-mode')) {
             renderCategoriesOnlyFallback(lastSallaItems);

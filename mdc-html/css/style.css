@@ -895,47 +895,30 @@ html.dark-mode .mdc-cat-chip-icon.has-img {
   display: block;
 }
 
-.mdc-cat-nav {
+.mdc-cat-viewall {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding-inline-start: 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #141414;
+  white-space: nowrap;
+  padding-inline-start: 0.75rem;
   border-inline-start: 1px solid #e5e3dc;
   flex-shrink: 0;
+  text-decoration: none;
+  transition: color 0.18s ease;
 }
 
-.mdc-cat-arrow-btn {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid #d4d4d8;
-  background: #ffffff;
-  color: #141414;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.18s ease;
-  padding: 0;
+.mdc-cat-viewall:hover {
+  color: var(--primary-color);
 }
 
-.mdc-cat-arrow-btn:hover:not(:disabled) {
-  border-color: var(--primary-color);
-  background: var(--primary-color);
-  color: #ffffff;
-}
-
-.mdc-cat-arrow-btn.is-disabled,
-.mdc-cat-arrow-btn:disabled {
-  opacity: 0.38;
-  cursor: default;
-}
-
-.mdc-cat-arrow-btn i {
+.mdc-cat-viewall i {
   font-size: 0.72rem;
 }
 
-[dir="rtl"] .mdc-cat-arrow-btn i,
+[dir="rtl"] .mdc-cat-viewall i,
 [dir="rtl"] .mdc-room-shop i {
   transform: scaleX(-1);
 }
@@ -1351,14 +1334,8 @@ html.dark-mode .mdc-room-shop {
 html.dark-mode .mdc-cat-strip,
 html.dark-mode .mdc-cat-strip-label,
 html.dark-mode .mdc-cat-chip,
-html.dark-mode .mdc-cat-nav {
+html.dark-mode .mdc-cat-viewall {
   border-color: rgba(255, 255, 255, 0.16) !important;
-}
-
-html.dark-mode .mdc-cat-arrow-btn {
-  background: #2b2b2e;
-  border-color: #4b5563;
-  color: #ffffff;
 }
 
 html.dark-mode .mdc-cat-chip,

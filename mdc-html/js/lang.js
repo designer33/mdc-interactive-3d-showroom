@@ -66,7 +66,7 @@
       back_to_showroom: 'Back to Showroom',
       details_products_title: 'Area Categories',
       shop_by_category: 'Shop by category',
-      view_all: 'View all',
+      view_all: 'View All',
       jeddah_showroom: 'Jeddah showroom',
       expand_map: 'Expand map',
       collapse_map: 'Collapse map',
