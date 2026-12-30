@@ -943,13 +943,9 @@
       }
 
       function syncSelectionUi(scrollCard) {
-        document.querySelectorAll('.mdc-map-pin').forEach(function (pinEl) {
-          pinEl.classList.toggle('is-active', Number(pinEl.dataset.num) === Number(activeNumber));
-        });
+        if (!scrollCard) return;
         document.querySelectorAll('.mdc-room-card').forEach(function (cardEl) {
-          var isMatch = Number(cardEl.dataset.num) === Number(activeNumber);
-          cardEl.classList.toggle('is-active', isMatch);
-          if (isMatch && scrollCard) {
+          if (Number(cardEl.dataset.num) === Number(activeNumber)) {
             cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         });
@@ -958,6 +954,9 @@
       function setHoveredRoom(num, state) {
         document.querySelectorAll('.mdc-map-pin').forEach(function (pinEl) {
           pinEl.classList.toggle('is-hovered', state && Number(pinEl.dataset.num) === Number(num));
+        });
+        document.querySelectorAll('.mdc-room-card').forEach(function (cardEl) {
+          cardEl.classList.toggle('is-hovered', state && Number(cardEl.dataset.num) === Number(num));
         });
       }
 
@@ -972,8 +971,7 @@
           var btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'mdc-map-pin' +
-            (allRooms.length > 16 ? ' is-compact' : '') +
-            (Number(activeNumber) === Number(room.number) ? ' is-active' : '');
+            (allRooms.length > 16 ? ' is-compact' : '');
           btn.dataset.num = String(room.number);
           btn.style.left = pos.x + '%';
           btn.style.top = pos.y + '%';
@@ -982,17 +980,20 @@
           btn.title = codeText + ' · ' + normalizeStyleName(room);
           btn.setAttribute('aria-label', btn.title);
 
+          btn.addEventListener('mouseenter', function () {
+            setHoveredRoom(room.number, true);
+          });
+          btn.addEventListener('mouseleave', function () {
+            setHoveredRoom(room.number, false);
+          });
+
           btn.addEventListener('click', function (ev) {
             ev.stopPropagation();
-            var alreadyActive = Number(activeNumber) === Number(room.number);
             activeNumber = room.number;
             syncSelectionUi(true);
             renderMobileMapPreview(room);
             var isMobileMapOpen = !!containerEl.closest('#mdcMobileMapScreen.open');
-            if (isMobileMapOpen) {
-              return;
-            }
-            if (alreadyActive) {
+            if (!isMobileMapOpen) {
               openRoomGallery(room);
             }
           });
@@ -1273,7 +1274,7 @@
 
         visibleRooms.forEach(function (room) {
           var card = document.createElement('div');
-          card.className = 'mdc-room-card' + (Number(activeNumber) === Number(room.number) ? ' is-active' : '');
+          card.className = 'mdc-room-card';
           card.dataset.num = String(room.number);
 
           var media = document.createElement('div');
