@@ -18,9 +18,17 @@
       }
     </style>
     <script>
-      if (new URLSearchParams(window.location.search).get('theme') === 'dark') {
-        document.documentElement.classList.add('dark');
-      }
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+        var lang = params.get('lang');
+        if (lang === 'en' || lang === 'ar') {
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        }
+      })();
     </script>
   </head>
   <body class="bg-[var(--mdc-bg)] text-gray-900 m-0 p-0 overflow-hidden w-full h-full">

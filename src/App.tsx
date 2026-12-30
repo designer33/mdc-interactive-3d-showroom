@@ -43,7 +43,7 @@ export const App: React.FC = () => {
     <div
       dir={isArabic ? 'rtl' : 'ltr'}
       style={{ backgroundColor: bgColor }}
-      className="relative w-full h-[100dvh] max-h-screen overflow-hidden select-none"
+      className="fixed inset-0 w-full h-full overflow-hidden select-none"
     >
       {/* 3D Showroom Canvas Layer */}
       <div className="absolute inset-0 z-0">

@@ -1,11 +1,61 @@
-import React, { Suspense, useRef } from 'react';
-import { Canvas } from '@react-three/fiber';
+import React, { Suspense, useEffect, useRef } from 'react';
+import { Canvas, useThree } from '@react-three/fiber';
 import { FloorPlanModel } from './FloorPlanModel';
 import { RoomHotspots, RoomLabelProjector } from './RoomHotspots';
 import { CameraController } from './CameraController';
 import { LoadingScreen } from './LoadingScreen';
 import { FLOOR_PLAN_CONFIG } from '../../data/rooms';
 import type { Language, ThemeMode } from '../../types/showroom';
+
+const CanvasResizeSync: React.FC<{ resetCameraCount: number }> = ({ resetCameraCount }) => {
+  const { gl, size, setSize, invalidate } = useThree();
+  const sizeRef = useRef(size);
+  sizeRef.current = size;
+
+  useEffect(() => {
+    const host = gl.domElement.parentElement;
+    if (!host) return;
+
+    const sync = () => {
+      const rect = host.getBoundingClientRect();
+      const width = Math.round(rect.width);
+      const height = Math.round(rect.height);
+      if (width > 0 && height > 0 && (sizeRef.current.width !== width || sizeRef.current.height !== height)) {
+        setSize(width, height, Math.round(rect.top), Math.round(rect.left));
+        invalidate();
+      }
+    };
+
+    const rafId = window.requestAnimationFrame(sync);
+    const timers = [120, 400, 900].map((ms) => window.setTimeout(sync, ms));
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(sync);
+      ro.observe(host);
+    }
+
+    window.addEventListener('resize', sync);
+    window.addEventListener('orientationchange', sync);
+    window.addEventListener('pageshow', sync);
+    document.addEventListener('visibilitychange', sync);
+    const vv = window.visualViewport;
+    if (vv) vv.addEventListener('resize', sync);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      timers.forEach((id) => window.clearTimeout(id));
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', sync);
+      window.removeEventListener('orientationchange', sync);
+      window.removeEventListener('pageshow', sync);
+      document.removeEventListener('visibilitychange', sync);
+      if (vv) vv.removeEventListener('resize', sync);
+    };
+  }, [gl, setSize, invalidate, resetCameraCount]);
+
+  return null;
+};
 
 interface ShowroomCanvasProps {
   selectedRoomId: string | null;
@@ -53,6 +103,7 @@ export const ShowroomCanvas: React.FC<ShowroomCanvasProps> = ({
       <Canvas
         shadows
         dpr={[1, 2]}
+        resize={{ scroll: true, debounce: { scroll: 50, resize: 0 } }}
         gl={{
           antialias: true,
           alpha: false,
@@ -66,6 +117,7 @@ export const ShowroomCanvas: React.FC<ShowroomCanvasProps> = ({
         }}
         className="w-full h-full touch-none select-none"
       >
+        <CanvasResizeSync resetCameraCount={resetCameraCount} />
         {/* Architectural Lighting Setup */}
         <color attach="background" args={[bgColor]} />
         <ambientLight intensity={0.9} color="#ffffff" />
