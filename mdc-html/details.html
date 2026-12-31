@@ -723,54 +723,92 @@
         });
       }
 
+      function computeCategoryRowSizes(total) {
+        if (total <= 0) return [];
+        if (total <= 5) return [total];
+
+        var preferred = [5, 4, 3];
+        for (var i = 0; i < preferred.length; i++) {
+          var c = preferred[i];
+          if (total % c === 0 && total / c <= 4) {
+            var exactRows = [];
+            for (var r = 0; r < total / c; r++) exactRows.push(c);
+            return exactRows;
+          }
+        }
+
+        var rowCount = Math.ceil(total / 5);
+        var base = Math.floor(total / rowCount);
+        var extra = total % rowCount;
+        var sizes = [];
+        for (var j = 0; j < rowCount; j++) {
+          sizes.push(base + (j < extra ? 1 : 0));
+        }
+        return sizes;
+      }
+
       function renderCategoriesOnlyFallback(items) {
         var row = document.querySelector('.mdc-categories-only-fallback .row');
         if (!row) return;
         row.textContent = '';
         if (!items || !items.length) return;
 
-        items.forEach(function (item) {
-          var col = document.createElement('div');
-          col.className = 'col-6';
+        var rowSizes = computeCategoryRowSizes(items.length);
+        var cursor = 0;
 
-          var link = document.createElement('a');
-          link.href = safeUrl(item.url);
-          link.target = '_top';
-          link.className = 'd-block text-decoration-none';
+        rowSizes.forEach(function (cols) {
+          var rowEl = document.createElement('div');
+          rowEl.className = 'mdc-cat-grid-row';
+          rowEl.style.setProperty('--mdc-cols', String(cols));
 
-          var box = document.createElement('div');
-          box.className = 'pro-in-box overflow-hidden position-relative rounded-1 p-3 transition d-flex align-items-center justify-content-center';
+          for (var c = 0; c < cols && cursor < items.length; c++, cursor++) {
+            var item = items[cursor];
+            var col = document.createElement('div');
+            col.className = 'mdc-cat-grid-cell';
 
-          var appendBoxFallback = function () {
-            var fb = document.createElement('span');
-            fb.className = 'mdc-cat-box-fallback';
-            fb.innerHTML = getSvgForCategory(item.name);
-            box.appendChild(fb);
-          };
+            var link = document.createElement('a');
+            link.href = safeUrl(item.url);
+            link.target = '_top';
+            link.className = 'd-block text-decoration-none';
 
-          if (item.image) {
-            var img = document.createElement('img');
-            img.src = item.image;
-            img.alt = item.name || '';
-            img.loading = 'lazy';
-            img.className = 'img-fluid';
-            img.addEventListener('error', function () {
-              if (img.parentNode) img.parentNode.removeChild(img);
-              appendBoxFallback();
-            });
-            box.appendChild(img);
-          } else {
-            appendBoxFallback();
+            var box = document.createElement('div');
+            box.className = 'pro-in-box overflow-hidden position-relative rounded-1 p-3 transition d-flex align-items-center justify-content-center';
+
+            (function (boxEl, catItem) {
+              var appendBoxFallback = function () {
+                var fb = document.createElement('span');
+                fb.className = 'mdc-cat-box-fallback';
+                fb.innerHTML = getSvgForCategory(catItem.name);
+                boxEl.appendChild(fb);
+              };
+
+              if (catItem.image) {
+                var img = document.createElement('img');
+                img.src = catItem.image;
+                img.alt = catItem.name || '';
+                img.loading = 'lazy';
+                img.className = 'img-fluid';
+                img.addEventListener('error', function () {
+                  if (img.parentNode) img.parentNode.removeChild(img);
+                  appendBoxFallback();
+                });
+                boxEl.appendChild(img);
+              } else {
+                appendBoxFallback();
+              }
+            })(box, item);
+
+            var label = document.createElement('span');
+            label.className = 'bg-primary transition position-absolute rounded-bottom-1 text-white text-center p-1 fw-medium bottom-0 start-0 end-0';
+            label.textContent = item.name || '';
+            box.appendChild(label);
+
+            link.appendChild(box);
+            col.appendChild(link);
+            rowEl.appendChild(col);
           }
 
-          var label = document.createElement('span');
-          label.className = 'bg-primary transition position-absolute rounded-bottom-1 text-white text-center p-1 fw-medium bottom-0 start-0 end-0';
-          label.textContent = item.name || '';
-          box.appendChild(label);
-
-          link.appendChild(box);
-          col.appendChild(link);
-          row.appendChild(col);
+          row.appendChild(rowEl);
         });
       }
 
