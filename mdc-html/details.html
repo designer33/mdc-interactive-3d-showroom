@@ -656,32 +656,15 @@
         });
 
         if (viewAllEl) {
-          var allUrl = lastSallaRoomUrl ? safeUrl(lastSallaRoomUrl) : '#';
-          if (allUrl && allUrl !== '#') {
-            viewAllEl.href = allUrl;
-            viewAllEl.target = '_top';
-            viewAllEl.onclick = null;
-          } else {
-            viewAllEl.href = 'javascript:;';
-            viewAllEl.removeAttribute('target');
-            viewAllEl.onclick = function (e) {
-              e.preventDefault();
-              var titleEl = document.querySelector('h1[data-room-title]');
-              var fallbackUrl = resolveViewAllUrl();
-              if (window.parent && window.parent !== window) {
-                window.parent.postMessage({
-                  type: 'MDC_OPEN_CATEGORY',
-                  roomId: roomId,
-                  roomTitle: titleEl ? titleEl.textContent.trim() : '',
-                  fallbackUrl: fallbackUrl !== '#' ? fallbackUrl : ''
-                }, '*');
-                return;
-              }
-              if (fallbackUrl && fallbackUrl !== '#') {
-                window.location.href = fallbackUrl;
-              }
-            };
-          }
+          viewAllEl.href = 'javascript:;';
+          viewAllEl.removeAttribute('target');
+          viewAllEl.onclick = function (e) {
+            e.preventDefault();
+            var itemsToRender = (lastSallaItems && lastSallaItems.length) ? lastSallaItems : displayItems;
+            document.documentElement.classList.add('categories-only-mode');
+            renderCategoriesOnlyFallback(itemsToRender);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          };
         }
 
         renderMobileCategories(displayItems);
