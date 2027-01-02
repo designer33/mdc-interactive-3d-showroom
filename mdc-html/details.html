@@ -723,6 +723,19 @@
         });
       }
 
+      function fitCategoryBoxLabels() {
+        document.querySelectorAll('.mdc-categories-only-fallback .pro-in-box > span.bg-primary').forEach(function (el) {
+          var size = 13.5;
+          el.style.fontSize = size + 'px';
+          while (el.scrollWidth > el.clientWidth + 1 && size > 10) {
+            size -= 0.5;
+            el.style.fontSize = size + 'px';
+          }
+        });
+      }
+
+      window.addEventListener('resize', fitCategoryBoxLabels);
+
       function renderCategoriesOnlyFallback(items) {
         var row = document.querySelector('.mdc-categories-only-fallback .row');
         if (!row) return;
@@ -739,13 +752,16 @@
           link.className = 'd-block text-decoration-none';
 
           var box = document.createElement('div');
-          box.className = 'pro-in-box overflow-hidden position-relative rounded-1 p-3 transition d-flex align-items-center justify-content-center';
+          box.className = 'pro-in-box overflow-hidden position-relative rounded-1 transition d-flex flex-column';
+
+          var media = document.createElement('div');
+          media.className = 'mdc-cat-box-media';
 
           var appendBoxFallback = function () {
             var fb = document.createElement('span');
             fb.className = 'mdc-cat-box-fallback';
             fb.innerHTML = getSvgForCategory(item.name);
-            box.appendChild(fb);
+            media.appendChild(fb);
           };
 
           if (item.image) {
@@ -758,21 +774,24 @@
               if (img.parentNode) img.parentNode.removeChild(img);
               appendBoxFallback();
             });
-            box.appendChild(img);
+            media.appendChild(img);
           } else {
             appendBoxFallback();
           }
 
           var label = document.createElement('span');
-          label.className = 'bg-primary transition position-absolute rounded-bottom-1 text-white text-center p-1 fw-medium bottom-0 start-0 end-0';
+          label.className = 'bg-primary transition text-white text-center fw-medium';
           label.textContent = item.name || '';
           label.title = item.name || '';
+          box.appendChild(media);
           box.appendChild(label);
 
           link.appendChild(box);
           col.appendChild(link);
           row.appendChild(col);
         });
+
+        requestAnimationFrame(fitCategoryBoxLabels);
       }
 
       // Render initial defaults immediately, then update live when Salla replies
