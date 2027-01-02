@@ -1,4 +1,24 @@
 {
   "buildCommand": "node scripts/generate-gallery-manifest.mjs && npm run build && node -e \"require('fs').cpSync('mdc-html','dist/mdc-html',{recursive:true})\"",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/mdc-html/images/(.+)\\.(jpg|jpeg|png|webp|avif|gif|svg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/mdc-html/images/gallery-manifest.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
+      ]
+    }
+  ]
 }
